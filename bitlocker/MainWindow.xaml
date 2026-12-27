@@ -1,8 +1,31 @@
 ﻿<Window x:Class="Bitlocker.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="BitLocker drives" Height="380" Width="525" MinHeight="300" MinWidth="480"
-        Loaded="Window_Loaded">
+        xmlns:local="clr-namespace:Bitlocker"
+        Title="BitLocker drives" Height="380" Width="610" MinHeight="300" MinWidth="610"
+        Loaded="Window_Loaded" PreviewKeyDown="Window_PreviewKeyDown">
+    <Window.Resources>
+        <DataTemplate x:Key="columnHeader" DataType="{x:Type local:DriveColumn}">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="10" Content="&#xE71C;" Padding="3,2"
+                        Background="Transparent" BorderThickness="0" Focusable="False" ToolTip="Filter"
+                        AutomationProperties.Name="{Binding Title, StringFormat=Filter {0}}" Click="ButtonFilter_Click">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                            <Setter Property="Foreground" Value="Gray"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsFiltered}" Value="True">
+                                    <Setter Property="Foreground" Value="Blue"/>
+                                    <Setter Property="FontWeight" Value="Bold"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                <TextBlock Text="{Binding HeaderText}" VerticalAlignment="Center"/>
+            </DockPanel>
+        </DataTemplate>
+    </Window.Resources>
     <Grid Margin="12">
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
@@ -11,21 +34,39 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <ListView x:Name="listDrives" SelectionMode="Single" SelectionChanged="ListDrives_SelectionChanged"
+        <ListView x:Name="listDrives" SelectionMode="Extended" SelectionChanged="ListDrives_SelectionChanged"
+                  GridViewColumnHeader.Click="ColumnHeader_Click"
                   AutomationProperties.Name="Drives">
             <ListView.View>
-                <GridView>
-                    <GridViewColumn Header="Drive" Width="70" DisplayMemberBinding="{Binding Name}"/>
-                    <GridViewColumn Header="Size" Width="80" DisplayMemberBinding="{Binding SizeText}"/>
-                    <GridViewColumn Header="Status" Width="180" DisplayMemberBinding="{Binding Status}"/>
-                    <GridViewColumn Header="Auto-unlock" Width="100" DisplayMemberBinding="{Binding AutoUnlockText}"/>
+                <GridView x:Name="gridView" ColumnHeaderTemplate="{StaticResource columnHeader}">
+                    <GridView.ColumnHeaderContainerStyle>
+                        <Style TargetType="GridViewColumnHeader">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        </Style>
+                    </GridView.ColumnHeaderContainerStyle>
+                    <GridViewColumn Width="75" DisplayMemberBinding="{Binding Name}">
+                        <local:DriveColumn Title="Drive" TextProperty="Name" SortProperty="Name"/>
+                    </GridViewColumn>
+                    <GridViewColumn Width="80" DisplayMemberBinding="{Binding SizeText}">
+                        <local:DriveColumn Title="Size" TextProperty="SizeText" SortProperty="Size"/>
+                    </GridViewColumn>
+                    <GridViewColumn Width="160" DisplayMemberBinding="{Binding Status}">
+                        <local:DriveColumn Title="Status" TextProperty="Status" SortProperty="Status"/>
+                    </GridViewColumn>
+                    <GridViewColumn Width="110" DisplayMemberBinding="{Binding AutoUnlockText}">
+                        <local:DriveColumn Title="Auto-unlock" TextProperty="AutoUnlockText" SortProperty="AutoUnlockText"/>
+                    </GridViewColumn>
+                    <GridViewColumn Width="125" DisplayMemberBinding="{Binding HasPasswordText}">
+                        <local:DriveColumn Title="Has Password" TextProperty="HasPasswordText" SortProperty="HasPasswordText"/>
+                    </GridViewColumn>
                 </GridView>
             </ListView.View>
         </ListView>
 
         <DockPanel Grid.Row="1" Margin="0,12,0,0">
             <Button x:Name="buttonUnlock" DockPanel.Dock="Right" Content="_Unlock" Width="80" Margin="8,0,0,0"
-                    IsDefault="True" Click="ButtonUnlock_Click"/>
+                    IsDefault="True" Click="ButtonUnlock_Click"
+                    ToolTip="Unlocks the selected drives that are locked. Ctrl+L selects them all." ToolTipService.ShowOnDisabled="True"/>
             <ToggleButton x:Name="buttonReveal" DockPanel.Dock="Right" Width="30" Margin="4,0,0,0"
                           FontFamily="Segoe MDL2 Assets" Content="&#xE7B3;" ToolTip="Show password"
                           AutomationProperties.Name="Show password"
@@ -48,6 +89,7 @@
 
         <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
             <Button x:Name="buttonSetPassword" Content="_Set password..." Padding="8,3" Margin="0,0,8,0"
+                    ToolTipService.ShowOnDisabled="True"
                     Click="ButtonSetPassword_Click"/>
             <Button x:Name="buttonDisableAutoUnlock" Content="_Turn off auto-unlock..." Padding="8,3" Margin="0,0,8,0"
                     Click="ButtonDisableAutoUnlock_Click"/>

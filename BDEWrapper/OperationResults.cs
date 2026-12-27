@@ -83,6 +83,10 @@
         /// </summary>
         FVE_E_INVALID_PASSWORD_FORMAT = 2150694965,
         /// <summary>
+        /// This edition of Windows does not support the requested feature, such as adding a passphrase on Windows Home.
+        /// </summary>
+        EditionNotSupported = 2150695002,
+        /// <summary>
         /// Access is denied. Lock returns this when the volume is in use.
         /// </summary>
         E_ACCESSDENIED = 2147942405,

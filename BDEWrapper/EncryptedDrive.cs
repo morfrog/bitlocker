@@ -132,7 +132,7 @@ namespace BDEWrapper
                 ManagementBaseObject oResults;
                 if (ExecuteMethod("GetKeyProtectors", oInParams, out oResults) == OperationResults.S_OK)
                 {
-                    string[] szKeyProtectors = (string[])oResults["VolumeKeyProtectorID"];
+                    string[] szKeyProtectors = (string[])oResults["VolumeKeyProtectorID"] ?? new string[0];
                     // loop each object
                     List<KeyProtector> oProtectors = new List<KeyProtector>();
                     foreach (string sProtector in szKeyProtectors)

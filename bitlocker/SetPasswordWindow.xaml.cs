@@ -19,18 +19,23 @@ namespace Bitlocker
 
 		public SecureString Password => textNew.SecurePassword;
 
+		private void Window_Loaded(object sender, RoutedEventArgs e)
+		{
+			textNew.FocusInput();
+		}
+
 		private void ButtonSet_Click(object sender, RoutedEventArgs e)
 		{
 			if (textNew.SecurePassword.Length < MinimumLength)
 			{
 				textError.Text = $"Use at least {MinimumLength} characters.";
-				textNew.Focus();
+				textNew.FocusInput();
 			}
 			else if (textNew.Password != textAgain.Password)
 			{
 				textError.Text = "The passwords don't match.";
-				textAgain.Clear();
-				textAgain.Focus();
+				textAgain.SelectAll();
+				textAgain.FocusInput();
 			}
 			else
 			{

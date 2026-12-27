@@ -8,6 +8,7 @@ using System.Management;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using BDEWrapper;
+using Microsoft.Win32;
 
 namespace BitLocker.Lib
 {
@@ -38,27 +39,27 @@ namespace BitLocker.Lib
 					// This can't be read for locked drives or the Windows drive, so it stays off for those.
 					if (!Locked && drive.IsAutoUnlockEnabled(out bool autoUnlock) == OperationResults.S_OK)
 						AutoUnlock = autoUnlock;
-					if (CanLock || AutoUnlock)
-					{
-						ILookup<KeyProtectorType, string> protectors = drive.KeyProtectors.ToLookup(k => k.Type, k => k.VolumeKeyProtectorID);
-						HasPassword = protectors.Contains(KeyProtectorType.Passphrase);
 
-						// Any one recovery key opens the drive, so prefer one that is known to be backed up.
-						List<Guid> keys = protectors[KeyProtectorType.NumericalPassword].Select(Guid.Parse).ToList();
-						if (keys.Count > 0)
-						{
-							Guid key = keys.FirstOrDefault(backups.ContainsKey);
-							if (key == Guid.Empty)
-								key = keys[0];
-							RecoveryKeyID = key.ToString().Substring(0, 8).ToUpperInvariant();
-							RecoveryKeyBackedUp = backups.TryGetValue(key, out DateTime time) ? time : (DateTime?)null;
-						}
+					// Unlike the above, these can also be read while the drive is locked.
+					ILookup<KeyProtectorType, string> protectors = drive.KeyProtectors.ToLookup(k => k.Type, k => k.VolumeKeyProtectorID);
+					HasPassword = protectors.Contains(KeyProtectorType.Passphrase);
+					HasPasswordText = DescribeHasPassword(protectors.Select(p => p.Key).ToList());
+
+					// Any one recovery key opens the drive, so prefer one that is known to be backed up.
+					List<Guid> keys = protectors[KeyProtectorType.NumericalPassword].Select(Guid.Parse).ToList();
+					if (keys.Count > 0)
+					{
+						Guid key = keys.FirstOrDefault(backups.ContainsKey);
+						if (key == Guid.Empty)
+							key = keys[0];
+						RecoveryKeyID = key.ToString().Substring(0, 8).ToUpperInvariant();
+						RecoveryKeyBackedUp = backups.TryGetValue(key, out DateTime time) ? time : (DateTime?)null;
 					}
 				}
 				catch (Exception ex) when (ex is ArgumentException || IsWmiFailure(ex))
 				{
 					// One unreadable drive should not hide the others.
-					Status = "Unknown";
+					Status = Status ?? "Unknown";
 				}
 			}
 
@@ -82,10 +83,11 @@ namespace BitLocker.Lib
 
 			public string AutoUnlockText => AutoUnlock ? "On" : "";
 
-			/// <summary>Whether the drive has a password. Only read for drives with CanLock or AutoUnlock on.</summary>
 			public bool HasPassword { get; }
 
-			/// <summary>Whether the drive has a recovery key. Only read for drives with CanLock or AutoUnlock on.</summary>
+			/// <summary>Yes or No, or blank if the drive isn't encrypted or this could not be read.</summary>
+			public string HasPasswordText { get; }
+
 			public bool HasRecoveryKey => RecoveryKeyID != null;
 
 			/// <summary>The first part of the recovery key's ID, which is how Microsoft accounts list it. Not secret.</summary>
@@ -97,7 +99,7 @@ namespace BitLocker.Lib
 			/// </summary>
 			public DateTime? RecoveryKeyBackedUp { get; }
 
-			public bool CanSetPassword => CanLock && !HasPassword;
+			public bool CanSetPassword => CanLock && !HasPassword && EditionCanAddPasswords;
 
 			/// <summary>
 			/// Unlocks the drive with either its password or its 48-digit recovery key.
@@ -136,6 +138,8 @@ namespace BitLocker.Lib
 					throw new BitlockerException("That looks like a recovery key. Choose a different password.");
 
 				OperationResults result = Invoke(() => _drive.ProtectKeyWithPassphrase(password, out _));
+				if (result == OperationResults.EditionNotSupported)
+					throw new BitlockerException("This edition of Windows can't add passwords to drives. Windows Pro can.");
 				if (result != OperationResults.S_OK)
 					throw new BitlockerException(DescribeError(result));
 			}
@@ -146,7 +150,8 @@ namespace BitLocker.Lib
 			public void DisableAutoUnlock()
 			{
 				if (!HasPassword && !HasRecoveryKey)
-					throw new BitlockerException($"{Name} has no password or recovery key, so auto-unlock is the only way to open it. Set a password first.");
+					throw new BitlockerException("This drive has no password or recovery key, so auto-unlock is the only way to open it." +
+						(CanSetPassword ? " Set a password first." : ""));
 
 				OperationResults result = Invoke(() => _drive.DisableAutoUnlock());
 				if (result != OperationResults.S_OK)
@@ -165,6 +170,14 @@ namespace BitLocker.Lib
 					throw new BitlockerException(DescribeError(result));
 			}
 		}
+
+		/// <summary>
+		/// Whether this edition of Windows can add a password to a drive. Windows Home can only unlock with one
+		/// that was added elsewhere. Its edition IDs all start with Core.
+		/// </summary>
+		public static bool EditionCanAddPasswords { get; } =
+			(Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion", "EditionID", null) as string)
+				?.StartsWith("Core", StringComparison.OrdinalIgnoreCase) != true;
 
 		/// <summary>
 		/// Reads the current state of every drive BitLocker can manage. Requires administrator rights.
@@ -226,6 +239,16 @@ namespace BitLocker.Lib
 						: "Unlocked (protection off)";
 				default: return "Unknown";
 			}
+		}
+
+		internal static string DescribeHasPassword(ICollection<KeyProtectorType> protectors)
+		{
+			if (protectors.Contains(KeyProtectorType.Passphrase))
+				return "Yes";
+			// An unreadable protector is reported as unknown, and might be a password.
+			if (protectors.Count == 0 || protectors.Contains(KeyProtectorType.UnknownOrOtherProtectorType))
+				return "";
+			return "No";
 		}
 
 		private static bool IsSystemDrive(string driveLetter)
