@@ -1,2 +1,5 @@
-/BDEWrapper/bin/Debug/*.pdb
-Debug
+bin/
+obj/
+.vs/
+TestResults/
+*.user

@@ -23,7 +23,7 @@ namespace BDEWrapper
         /// <summary>
         /// An unsigned integer that specifies the type of the key protector.
         /// </summary>
-        public KeyProtectorType Type
+        public virtual KeyProtectorType Type
         {
             get
             {
@@ -98,21 +98,10 @@ namespace BDEWrapper
         /// <returns>The Win32 Return Code</returns>
         public OperationResults ChangePassphrase(string NewPassphrase)
         {
-            // change the PIN
+            // change the passphrase. Protection stays on throughout: suspending it would write the volume's key to disk in the clear
             ManagementBaseObject oInParams = m_oEncryptedDrive.GetMethodInputParameters("ChangePassphrase");
             oInParams["VolumeKeyProtectorID"] = m_sVolumeKeyProtectorID;
             oInParams["NewPassphrase"] = NewPassphrase;
-
-            // check if the drive is currently protected
-            if (m_oEncryptedDrive.ProtectionStatus == ProtectionStatus.ProtectionOn)
-            {
-                // disable protection
-                ManagementBaseObject oDisableResults;
-                if (m_oEncryptedDrive.ExecuteMethod("DisableKeyProtectors", m_oEncryptedDrive.GetMethodInputParameters("DisableKeyProtectors"), out oDisableResults)
-                    != OperationResults.S_OK)
-                    throw new InvalidOperationException("Could not disable the key protectors.");
-                oDisableResults = null;
-            }
 
             // execute the method
             ManagementBaseObject oResults;
@@ -122,18 +111,6 @@ namespace BDEWrapper
                 // change the internal identifier
                 m_sVolumeKeyProtectorID = (string)oResults["NewProtectorID"];
             }
-
-            // check if the drive is currently protected
-            if (m_oEncryptedDrive.ProtectionStatus == ProtectionStatus.ProtectionOff)
-            {
-                // disable protection
-                ManagementBaseObject oEnableResults;
-                if (m_oEncryptedDrive.ExecuteMethod("EnableKeyProtectors", m_oEncryptedDrive.GetMethodInputParameters("EnableKeyProtectors"), out oEnableResults)
-                    != OperationResults.S_OK)
-                    throw new InvalidOperationException("Could not enable the key protectors.");
-                oEnableResults = null;
-            }
-
 
             // release and return
             oResults = null;

@@ -69,7 +69,7 @@
         /// <summary>
         /// The provided key protector already exists on this volume.
         /// </summary>
-        FVE_E_PROTECTOR_EXISTS = 2150694960,
+        FVE_E_PROTECTOR_EXISTS = 2150694961,
         /// <summary>
         /// This key protector cannot be deleted because it is being used to automatically unlock the volume.
         /// </summary>

@@ -19,6 +19,13 @@ namespace BDEWrapper
         //private int m_iProtectionStatus;
         private ManagementObject m_oWMIObj;
 
+        /// <summary>
+        /// For tests, which override the members instead of connecting to WMI.
+        /// </summary>
+        internal EncryptedDrive()
+        {
+        }
+
         /// <param name="PersistentVolumeID">A persistent identifier for the volume on this system. This identifier is exclusive to Win32_EncryptableVolume.</param>
         public EncryptedDrive(string DeviceID)
         {
@@ -45,7 +52,7 @@ namespace BDEWrapper
         /// <summary>
         /// A unique identifier for the volume on this system. Use this to associate a volume with other WMI provider classes, for example, Win32_Volume.
         /// </summary>
-        public string DeviceID
+        public virtual string DeviceID
         {
             get
             {
@@ -57,7 +64,7 @@ namespace BDEWrapper
         /// The drive letter of the volume. This identifier can be used to associate a volume with other WMI provider classes, for example Win32_Volume.
         /// </summary>
         /// <remarks>For volumes without drive letters, this value is NULL.</remarks>
-        public string DriveLetter
+        public virtual string DriveLetter
         {
             get
             {
@@ -68,7 +75,7 @@ namespace BDEWrapper
         /// <summary>
         /// Gets whether the contents of the volume are accessible from the currently running operating system.
         /// </summary>
-        public LockedStatus LockStatus
+        public virtual LockedStatus LockStatus
         {
             get
             {
@@ -90,7 +97,7 @@ namespace BDEWrapper
         /// <summary>
         /// A persistent identifier for the volume on this system. This identifier is exclusive to Win32_EncryptableVolume.
         /// </summary>
-        public string PersistentVolumeID
+        public virtual string PersistentVolumeID
         {
             get
             {
@@ -102,7 +109,7 @@ namespace BDEWrapper
         /// The status of the volume, whether or not BitLocker is protecting the volume.
         /// </summary>
         /// <remarks>It is possible for the protection status to change state between instantiation and when you check the value. To check the value of the ProtectionStatus property in real time, use the GetProtectionStatus method.</remarks>
-        public ProtectionStatus ProtectionStatus
+        public virtual ProtectionStatus ProtectionStatus
         {
             get
             {
@@ -122,7 +129,7 @@ namespace BDEWrapper
         /// <summary>
         /// Gets a list of key protectors that are associated with this instance
         /// </summary>
-        public List<KeyProtector> KeyProtectors
+        public virtual List<KeyProtector> KeyProtectors
         {
             get
             {
@@ -192,7 +199,7 @@ namespace BDEWrapper
             return rtnCode;
         }
 
-        internal OperationResults ExecuteMethod(string MethodName, ManagementBaseObject InParams, out ManagementBaseObject OutputParameters)
+        internal virtual OperationResults ExecuteMethod(string MethodName, ManagementBaseObject InParams, out ManagementBaseObject OutputParameters)
         {
             // invoke the method
             ManagementBaseObject outParams = m_oWMIObj.InvokeMethod(
@@ -206,7 +213,7 @@ namespace BDEWrapper
             return rtnCode;
         }
 
-        internal ManagementBaseObject GetMethodInputParameters(string MethodName)
+        internal virtual ManagementBaseObject GetMethodInputParameters(string MethodName)
         {
             return m_oWMIObj.GetMethodParameters(MethodName);
         }
@@ -217,7 +224,7 @@ namespace BDEWrapper
         /// </summary>
         /// <param name="Status">The encryption state; only meaningful when the result is S_OK.</param>
         /// <returns>The Win32 return code</returns>
-        public OperationResults GetConversionStatus(out ConversionStatus Status)
+        public virtual OperationResults GetConversionStatus(out ConversionStatus Status)
         {
             ManagementBaseObject oResults;
             OperationResults iResult = ExecuteMethod("GetConversionStatus", m_oWMIObj.GetMethodParameters("GetConversionStatus"), out oResults);
@@ -231,7 +238,7 @@ namespace BDEWrapper
         /// Unlocks the volume with its passphrase.
         /// </summary>
         /// <returns>The Win32 return code</returns>
-        public OperationResults UnlockWithPassphrase(string Passphrase)
+        public virtual OperationResults UnlockWithPassphrase(string Passphrase)
         {
             ManagementBaseObject oInParams = m_oWMIObj.GetMethodParameters("UnlockWithPassphrase");
             oInParams["Passphrase"] = Passphrase;
@@ -244,7 +251,7 @@ namespace BDEWrapper
         /// </summary>
         /// <param name="NumericalPassword">Eight groups of six digits, separated by hyphens.</param>
         /// <returns>The Win32 return code</returns>
-        public OperationResults UnlockWithNumericalPassword(string NumericalPassword)
+        public virtual OperationResults UnlockWithNumericalPassword(string NumericalPassword)
         {
             ManagementBaseObject oInParams = m_oWMIObj.GetMethodParameters("UnlockWithNumericalPassword");
             oInParams["NumericalPassword"] = NumericalPassword;
@@ -257,7 +264,7 @@ namespace BDEWrapper
         /// </summary>
         /// <param name="Enabled">Whether automatic unlocking is on; only meaningful when the result is S_OK.</param>
         /// <returns>The Win32 return code</returns>
-        public OperationResults IsAutoUnlockEnabled(out bool Enabled)
+        public virtual OperationResults IsAutoUnlockEnabled(out bool Enabled)
         {
             ManagementBaseObject oResults;
             OperationResults iResult = ExecuteMethod("IsAutoUnlockEnabled", m_oWMIObj.GetMethodParameters("IsAutoUnlockEnabled"), out oResults);
@@ -269,7 +276,7 @@ namespace BDEWrapper
         /// Deletes the key Windows saved to unlock this volume automatically. The volume stays encrypted and is not locked by this.
         /// </summary>
         /// <returns>The Win32 return code</returns>
-        public OperationResults DisableAutoUnlock()
+        public virtual OperationResults DisableAutoUnlock()
         {
             ManagementBaseObject oResults;
             return ExecuteMethod("DisableAutoUnlock", m_oWMIObj.GetMethodParameters("DisableAutoUnlock"), out oResults);
@@ -280,7 +287,7 @@ namespace BDEWrapper
         /// </summary>
         /// <param name="ForceDismount">Whether to dismount even if files on the volume are open.</param>
         /// <returns>The Win32 return code</returns>
-        public OperationResults Lock(bool ForceDismount)
+        public virtual OperationResults Lock(bool ForceDismount)
         {
             ManagementBaseObject oInParams = m_oWMIObj.GetMethodParameters("Lock");
             oInParams["ForceDismount"] = ForceDismount;
@@ -293,7 +300,7 @@ namespace BDEWrapper
         /// </summary>
         /// <param name="VolumeKeyProtectorID">After execution, assigns the new volume key protector ID.</param>
         /// <returns>The Win32 return code</returns>
-        public OperationResults ProtectKeyWithNumericalPassword(out string VolumeKeyProtectorID)
+        public virtual OperationResults ProtectKeyWithNumericalPassword(out string VolumeKeyProtectorID)
         {
             ManagementBaseObject oResults;
             OperationResults iResult =  ExecuteMethod("ProtectKeyWithNumericalPassword", m_oWMIObj.GetMethodParameters("ProtectKeyWithNumericalPassword"), out oResults);
@@ -306,7 +313,7 @@ namespace BDEWrapper
         /// </summary>
         /// <param name="VolumeKeyProtectorID">After execution, assigns the new volume key protector ID.</param>
         /// <returns>The Win32 return code</returns>
-        public OperationResults ProtectKeyWithPassphrase(string Passphrase, out string VolumeKeyProtectorID)
+        public virtual OperationResults ProtectKeyWithPassphrase(string Passphrase, out string VolumeKeyProtectorID)
         {
             ManagementBaseObject oInParams = m_oWMIObj.GetMethodParameters("ProtectKeyWithPassphrase");
             oInParams["Passphrase"] = Passphrase;
@@ -320,7 +327,7 @@ namespace BDEWrapper
         /// Saves all external keys and related information that is needed for recovery to the Active Directory.
         /// </summary>
         /// <returns>The Win32 return code</returns>
-        public OperationResults BackupRecoveryInformationToActiveDirectory()
+        public virtual OperationResults BackupRecoveryInformationToActiveDirectory()
         {
             OperationResults iResults = OperationResults.S_OK;
             // loop each numerical key protector

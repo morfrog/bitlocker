@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>bitlocker.tests</AssemblyName>
+    <RootNamespace>Bitlocker.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <!-- Use the installed .NET Framework 4.8 targeting pack, like the other projects. -->
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MSTest.TestAdapter" Version="3.1.1" />
+    <PackageReference Include="MSTest.TestFramework" Version="3.1.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Management" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BDEWrapper\BDEWrapper.csproj" />
+    <ProjectReference Include="..\bitlocker.lib\bitlocker.lib.csproj" />
+    <ProjectReference Include="..\bitlocker\Bitlocker.csproj" />
+  </ItemGroup>
+</Project>

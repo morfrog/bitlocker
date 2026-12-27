@@ -18,7 +18,7 @@ namespace Bitlocker
 		private readonly string _phrase;
 
 		// Replaced in tests, so they don't open a browser.
-		private Action<Uri> _openLink = OpenLink;
+		internal Action<Uri> _openLink = OpenLink;
 
 		/// <param name="drives">Drives that each have a password, a recovery key or both.</param>
 		public DisableAutoUnlockWindow(List<Drive> drives)

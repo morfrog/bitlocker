@@ -30,12 +30,12 @@ namespace Bitlocker
 		private bool _busy;
 
 		// Swaps a password that has already worked back to the fake when the user stops typing.
-		private readonly DispatcherTimer _idleTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(5) };
+		internal readonly DispatcherTimer _idleTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(5) };
 
 		// The dialogs. Replaced in tests, which can't answer them.
-		private Func<string, MessageBoxButton, MessageBoxResult> _ask;
-		private Func<string, SecureString> _askNewPassword;
-		private Func<List<Drive>, bool> _confirmDisableAutoUnlock;
+		internal Func<string, MessageBoxButton, MessageBoxResult> _ask;
+		internal Func<string, SecureString> _askNewPassword;
+		internal Func<List<Drive>, bool> _confirmDisableAutoUnlock;
 
 		public MainWindow()
 		{
@@ -55,7 +55,7 @@ namespace Bitlocker
 			UpdateControls();
 		}
 
-		private IEnumerable<DriveColumn> Columns => gridView.Columns.Select(c => (DriveColumn)c.Header);
+		internal IEnumerable<DriveColumn> Columns => gridView.Columns.Select(c => (DriveColumn)c.Header);
 
 		private List<Drive> SelectedDrives => listDrives.SelectedItems.Cast<Drive>().ToList();
 
@@ -76,7 +76,7 @@ namespace Bitlocker
 			}
 		}
 
-		private void SelectLockedDrives()
+		internal void SelectLockedDrives()
 		{
 			if (_busy || !listDrives.Items.Cast<Drive>().Any(d => d.Locked))
 				return;
@@ -307,7 +307,7 @@ namespace Bitlocker
 			UpdateControls();
 		}
 
-		private static string MakeFake(int length)
+		internal static string MakeFake(int length)
 		{
 			const string text = "password1234";
 			return string.Concat(Enumerable.Repeat(text, length / text.Length + 1)).Substring(0, length);
@@ -411,7 +411,7 @@ namespace Bitlocker
 			menu.IsOpen = true;
 		}
 
-		private ContextMenu CreateFilterMenu(DriveColumn column)
+		internal ContextMenu CreateFilterMenu(DriveColumn column)
 		{
 			var menu = new ContextMenu();
 			var drives = (List<Drive>)listDrives.ItemsSource ?? new List<Drive>();

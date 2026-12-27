@@ -175,9 +175,14 @@ namespace BitLocker.Lib
 		/// Whether this edition of Windows can add a password to a drive. Windows Home can only unlock with one
 		/// that was added elsewhere. Its edition IDs all start with Core.
 		/// </summary>
-		public static bool EditionCanAddPasswords { get; } =
+		public static bool EditionCanAddPasswords { get; internal set; } =
 			(Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion", "EditionID", null) as string)
 				?.StartsWith("Core", StringComparison.OrdinalIgnoreCase) != true;
+
+		// Where the drives' details come from. Replaced in tests.
+		internal static Func<IEnumerable<EncryptedDrive>> ReadDrives = () => new EncryptedDrives().Drives;
+		internal static Func<IDictionary<string, ulong>> ReadSizes = GetVolumeSizes;
+		internal static Func<IDictionary<Guid, DateTime>> ReadBackups = GetAccountBackups;
 
 		/// <summary>
 		/// Reads the current state of every drive BitLocker can manage. Requires administrator rights.
@@ -186,9 +191,9 @@ namespace BitLocker.Lib
 		{
 			return Invoke(() =>
 			{
-				IDictionary<string, ulong> sizes = GetVolumeSizes();
-				IDictionary<Guid, DateTime> backups = GetAccountBackups();
-				return new EncryptedDrives().Drives
+				IDictionary<string, ulong> sizes = ReadSizes();
+				IDictionary<Guid, DateTime> backups = ReadBackups();
+				return ReadDrives()
 					.Select(d => new Drive(d, sizes, backups))
 					.OrderBy(d => d.Name, StringComparer.OrdinalIgnoreCase)
 					.ToList();
