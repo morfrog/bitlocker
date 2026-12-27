@@ -9,7 +9,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>bitlocker.lib</RootNamespace>
     <AssemblyName>bitlocker.lib</AssemblyName>
-    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
@@ -44,7 +44,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\3rdParty\BDEWrapper\BDEWrapper.csproj">
+    <ProjectReference Include="..\BDEWrapper\BDEWrapper.csproj">
       <Project>{dea29711-24f7-4f1c-a9f2-cfd6d448f0ec}</Project>
       <Name>BDEWrapper</Name>
     </ProjectReference>
