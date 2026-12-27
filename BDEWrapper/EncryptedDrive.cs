@@ -213,6 +213,59 @@ namespace BDEWrapper
 
 
         /// <summary>
+        /// Gets the encryption state of the volume. Fails with FVE_E_LOCKED_VOLUME while the volume is locked.
+        /// </summary>
+        /// <param name="Status">The encryption state; only meaningful when the result is S_OK.</param>
+        /// <returns>The Win32 return code</returns>
+        public OperationResults GetConversionStatus(out ConversionStatus Status)
+        {
+            ManagementBaseObject oResults;
+            OperationResults iResult = ExecuteMethod("GetConversionStatus", m_oWMIObj.GetMethodParameters("GetConversionStatus"), out oResults);
+            Status = iResult == OperationResults.S_OK
+                ? (ConversionStatus)((uint)oResults["ConversionStatus"])
+                : ConversionStatus.FullyDecrypted;
+            return iResult;
+        }
+
+        /// <summary>
+        /// Unlocks the volume with its passphrase.
+        /// </summary>
+        /// <returns>The Win32 return code</returns>
+        public OperationResults UnlockWithPassphrase(string Passphrase)
+        {
+            ManagementBaseObject oInParams = m_oWMIObj.GetMethodParameters("UnlockWithPassphrase");
+            oInParams["Passphrase"] = Passphrase;
+            ManagementBaseObject oResults;
+            return ExecuteMethod("UnlockWithPassphrase", oInParams, out oResults);
+        }
+
+        /// <summary>
+        /// Unlocks the volume with its 48-digit recovery password.
+        /// </summary>
+        /// <param name="NumericalPassword">Eight groups of six digits, separated by hyphens.</param>
+        /// <returns>The Win32 return code</returns>
+        public OperationResults UnlockWithNumericalPassword(string NumericalPassword)
+        {
+            ManagementBaseObject oInParams = m_oWMIObj.GetMethodParameters("UnlockWithNumericalPassword");
+            oInParams["NumericalPassword"] = NumericalPassword;
+            ManagementBaseObject oResults;
+            return ExecuteMethod("UnlockWithNumericalPassword", oInParams, out oResults);
+        }
+
+        /// <summary>
+        /// Dismounts and locks the volume.
+        /// </summary>
+        /// <param name="ForceDismount">Whether to dismount even if files on the volume are open.</param>
+        /// <returns>The Win32 return code</returns>
+        public OperationResults Lock(bool ForceDismount)
+        {
+            ManagementBaseObject oInParams = m_oWMIObj.GetMethodParameters("Lock");
+            oInParams["ForceDismount"] = ForceDismount;
+            ManagementBaseObject oResults;
+            return ExecuteMethod("Lock", oInParams, out oResults);
+        }
+
+        /// <summary>
         /// Secures the volume's encryption key with a specially formatted 48-digit password
         /// </summary>
         /// <param name="VolumeKeyProtectorID">After execution, assigns the new volume key protector ID.</param>

@@ -75,6 +75,18 @@
         /// </summary>
         FVE_E_VOLUME_BOUND_ALREADY = 2150694943,
         /// <summary>
+        /// The volume cannot be unlocked with the key provided.
+        /// </summary>
+        FVE_E_FAILED_AUTHENTICATION = 2150694951,
+        /// <summary>
+        /// The format of the recovery password provided is invalid.
+        /// </summary>
+        FVE_E_INVALID_PASSWORD_FORMAT = 2150694965,
+        /// <summary>
+        /// Access is denied. Lock returns this when the volume is in use.
+        /// </summary>
+        E_ACCESSDENIED = 2147942405,
+        /// <summary>
         /// Unknown return code 2147943568. If you have details of this return code, please contact the project.
         /// </summary>
         UNKNOWN_2147943568 = 2147943568,
