@@ -1,7 +1,7 @@
 ﻿<Window x:Class="Bitlocker.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="BitLocker drives" Height="380" Width="525" MinHeight="300" MinWidth="440"
+        Title="BitLocker drives" Height="380" Width="525" MinHeight="300" MinWidth="480"
         Loaded="Window_Loaded">
     <Grid Margin="12">
         <Grid.RowDefinitions>
@@ -15,9 +15,10 @@
                   AutomationProperties.Name="Drives">
             <ListView.View>
                 <GridView>
-                    <GridViewColumn Header="Drive" Width="100" DisplayMemberBinding="{Binding Name}"/>
-                    <GridViewColumn Header="Size" Width="100" DisplayMemberBinding="{Binding SizeText}"/>
-                    <GridViewColumn Header="Status" Width="200" DisplayMemberBinding="{Binding Status}"/>
+                    <GridViewColumn Header="Drive" Width="70" DisplayMemberBinding="{Binding Name}"/>
+                    <GridViewColumn Header="Size" Width="80" DisplayMemberBinding="{Binding SizeText}"/>
+                    <GridViewColumn Header="Status" Width="180" DisplayMemberBinding="{Binding Status}"/>
+                    <GridViewColumn Header="Auto-unlock" Width="100" DisplayMemberBinding="{Binding AutoUnlockText}"/>
                 </GridView>
             </ListView.View>
         </ListView>
@@ -46,6 +47,10 @@
                    AutomationProperties.LiveSetting="Polite"/>
 
         <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="buttonSetPassword" Content="_Set password..." Padding="8,3" Margin="0,0,8,0"
+                    Click="ButtonSetPassword_Click"/>
+            <Button x:Name="buttonDisableAutoUnlock" Content="_Turn off auto-unlock..." Padding="8,3" Margin="0,0,8,0"
+                    Click="ButtonDisableAutoUnlock_Click"/>
             <Button x:Name="buttonLock" Content="_Lock" Width="80" Padding="3" Click="ButtonLock_Click"/>
             <Button x:Name="buttonRefresh" Content="_Refresh" Width="80" Padding="3" Margin="8,0,0,0" Click="ButtonRefresh_Click"/>
         </StackPanel>

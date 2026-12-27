@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics.Eventing.Reader;
 using System.IO;
 using System.Linq;
 using System.Management;
@@ -19,7 +20,7 @@ namespace BitLocker.Lib
 		{
 			private readonly EncryptedDrive _drive;
 
-			internal Drive(EncryptedDrive drive, IDictionary<string, ulong> sizes)
+			internal Drive(EncryptedDrive drive, IDictionary<string, ulong> sizes, IDictionary<Guid, DateTime> backups)
 			{
 				_drive = drive;
 				DeviceID = drive.DeviceID;
@@ -33,6 +34,26 @@ namespace BitLocker.Lib
 					CanLock = !Locked
 						&& !IsSystemDrive(drive.DriveLetter)
 						&& drive.ProtectionStatus == ProtectionStatus.ProtectionOn;
+
+					// This can't be read for locked drives or the Windows drive, so it stays off for those.
+					if (!Locked && drive.IsAutoUnlockEnabled(out bool autoUnlock) == OperationResults.S_OK)
+						AutoUnlock = autoUnlock;
+					if (CanLock || AutoUnlock)
+					{
+						ILookup<KeyProtectorType, string> protectors = drive.KeyProtectors.ToLookup(k => k.Type, k => k.VolumeKeyProtectorID);
+						HasPassword = protectors.Contains(KeyProtectorType.Passphrase);
+
+						// Any one recovery key opens the drive, so prefer one that is known to be backed up.
+						List<Guid> keys = protectors[KeyProtectorType.NumericalPassword].Select(Guid.Parse).ToList();
+						if (keys.Count > 0)
+						{
+							Guid key = keys.FirstOrDefault(backups.ContainsKey);
+							if (key == Guid.Empty)
+								key = keys[0];
+							RecoveryKeyID = key.ToString().Substring(0, 8).ToUpperInvariant();
+							RecoveryKeyBackedUp = backups.TryGetValue(key, out DateTime time) ? time : (DateTime?)null;
+						}
+					}
 				}
 				catch (Exception ex) when (ex is ArgumentException || IsWmiFailure(ex))
 				{
@@ -55,6 +76,28 @@ namespace BitLocker.Lib
 			public bool Locked { get; }
 
 			public bool CanLock { get; }
+
+			/// <summary>Whether Windows unlocks this drive by itself. Always false while the drive is locked.</summary>
+			public bool AutoUnlock { get; }
+
+			public string AutoUnlockText => AutoUnlock ? "On" : "";
+
+			/// <summary>Whether the drive has a password. Only read for drives with CanLock or AutoUnlock on.</summary>
+			public bool HasPassword { get; }
+
+			/// <summary>Whether the drive has a recovery key. Only read for drives with CanLock or AutoUnlock on.</summary>
+			public bool HasRecoveryKey => RecoveryKeyID != null;
+
+			/// <summary>The first part of the recovery key's ID, which is how Microsoft accounts list it. Not secret.</summary>
+			public string RecoveryKeyID { get; }
+
+			/// <summary>
+			/// When Windows last logged saving the recovery key to a Microsoft account, or null if there is no record.
+			/// The log is limited in size and doesn't show whether the key has since been removed from the account.
+			/// </summary>
+			public DateTime? RecoveryKeyBackedUp { get; }
+
+			public bool CanSetPassword => CanLock && !HasPassword;
 
 			/// <summary>
 			/// Unlocks the drive with either its password or its 48-digit recovery key.
@@ -84,6 +127,33 @@ namespace BitLocker.Lib
 			}
 
 			/// <summary>
+			/// Gives the drive a password. Any recovery key it has keeps working.
+			/// </summary>
+			public void SetPassword(string password)
+			{
+				// Unlock would mistake a password like this for a recovery key.
+				if (NormalizeRecoveryKey(password) != null)
+					throw new BitlockerException("That looks like a recovery key. Choose a different password.");
+
+				OperationResults result = Invoke(() => _drive.ProtectKeyWithPassphrase(password, out _));
+				if (result != OperationResults.S_OK)
+					throw new BitlockerException(DescribeError(result));
+			}
+
+			/// <summary>
+			/// Stops Windows unlocking the drive by itself. It stays open until it is next locked or Windows restarts.
+			/// </summary>
+			public void DisableAutoUnlock()
+			{
+				if (!HasPassword && !HasRecoveryKey)
+					throw new BitlockerException($"{Name} has no password or recovery key, so auto-unlock is the only way to open it. Set a password first.");
+
+				OperationResults result = Invoke(() => _drive.DisableAutoUnlock());
+				if (result != OperationResults.S_OK)
+					throw new BitlockerException(DescribeError(result));
+			}
+
+			/// <summary>
 			/// Locks the drive. Fails if any files on it are open.
 			/// </summary>
 			public void Lock()
@@ -104,8 +174,9 @@ namespace BitLocker.Lib
 			return Invoke(() =>
 			{
 				IDictionary<string, ulong> sizes = GetVolumeSizes();
+				IDictionary<Guid, DateTime> backups = GetAccountBackups();
 				return new EncryptedDrives().Drives
-					.Select(d => new Drive(d, sizes))
+					.Select(d => new Drive(d, sizes, backups))
 					.OrderBy(d => d.Name, StringComparer.OrdinalIgnoreCase)
 					.ToList();
 			});
@@ -187,6 +258,38 @@ namespace BitLocker.Lib
 				// Sizes are only informational, so carry on without them.
 			}
 			return sizes;
+		}
+
+		/// <summary>
+		/// Maps recovery key IDs to when Windows last logged saving them to a Microsoft account.
+		/// </summary>
+		private static IDictionary<Guid, DateTime> GetAccountBackups()
+		{
+			var backups = new Dictionary<Guid, DateTime>();
+			try
+			{
+				var query = new EventLogQuery("Microsoft-Windows-BitLocker/BitLocker Management", PathType.LogName,
+					"*[System[Provider[@Name='Microsoft-Windows-BitLocker-API'] and (EventID=828 or EventID=897)]]");
+				using (var reader = new EventLogReader(query))
+				using (var selector = new EventLogPropertySelector(new[] { "Event/EventData/Data[@Name='ProtectorGUID']" }))
+				{
+					// Oldest first, so the latest backup of each key wins.
+					for (EventRecord record = reader.ReadEvent(); record != null; record = reader.ReadEvent())
+					{
+						using (record)
+						{
+							object id = ((EventLogRecord)record).GetPropertyValues(selector)[0];
+							if (record.TimeCreated.HasValue && Guid.TryParse(id?.ToString(), out Guid key))
+								backups[key] = record.TimeCreated.Value;
+						}
+					}
+				}
+			}
+			catch (Exception ex) when (ex is EventLogException || ex is UnauthorizedAccessException)
+			{
+				// This is only advice, so carry on without it.
+			}
+			return backups;
 		}
 
 		private static bool IsWmiFailure(Exception ex)

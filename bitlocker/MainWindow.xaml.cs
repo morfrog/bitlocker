@@ -29,10 +29,21 @@ namespace Bitlocker
 		// Swaps a password that has already worked back to the fake when the user stops typing.
 		private readonly DispatcherTimer _idleTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(5) };
 
+		// The dialogs. Replaced in tests, which can't answer them.
+		private Func<string, MessageBoxButton, MessageBoxResult> _ask;
+		private Func<string, SecureString> _askNewPassword;
+
 		public MainWindow()
 		{
 			InitializeComponent();
 			_idleTimer.Tick += IdleTimer_Tick;
+			_ask = (text, buttons) => MessageBox.Show(this, text, Title, buttons, MessageBoxImage.Warning,
+				buttons == MessageBoxButton.YesNo ? MessageBoxResult.No : MessageBoxResult.Cancel);
+			_askNewPassword = driveName =>
+			{
+				var dialog = new SetPasswordWindow(driveName) { Owner = this };
+				return dialog.ShowDialog() == true ? dialog.Password : null;
+			};
 			UpdateControls();
 		}
 
@@ -91,6 +102,65 @@ namespace Bitlocker
 		{
 			Drive drive = SelectedDrive;
 			await RunAsync($"Locking {drive.Name}...", drive.Lock, $"{drive.Name} is locked.");
+		}
+
+		private async void ButtonSetPassword_Click(object sender, RoutedEventArgs e)
+		{
+			await SetPasswordAsync(SelectedDrive);
+		}
+
+		/// <summary>
+		/// Asks for a new password and gives it to the drive. Returns whether that and the reload succeeded.
+		/// </summary>
+		private async Task<bool> SetPasswordAsync(Drive drive)
+		{
+			SecureString password = _askNewPassword(drive.Name);
+			return password != null && await RunAsync($"Setting a password for {drive.Name}...",
+				() => drive.SetPassword(ToPlainText(password)), $"{drive.Name} now has a password.");
+		}
+
+		private async void ButtonDisableAutoUnlock_Click(object sender, RoutedEventArgs e)
+		{
+			Drive drive = SelectedDrive;
+			if (drive.CanSetPassword)
+			{
+				MessageBoxResult answer = _ask($"{drive.Name} has no password. Without auto-unlock, " +
+					(drive.HasRecoveryKey ? "you would need to type its 48-digit recovery key every time." : "there would be no way to open it.") +
+					"\n\nSet a password first?", drive.HasRecoveryKey ? MessageBoxButton.YesNoCancel : MessageBoxButton.OKCancel);
+				if (answer == MessageBoxResult.Cancel)
+					return;
+				if (answer != MessageBoxResult.No)
+				{
+					if (!await SetPasswordAsync(drive))
+						return;
+					drive = SelectedDrive; // Reloaded, and now has a password.
+				}
+			}
+
+			string key = drive.HasPassword && drive.HasRecoveryKey ? "password or recovery key"
+				: drive.HasPassword ? "password"
+				: "48-digit recovery key";
+			string warning = $"{drive.Name} will stay locked after Windows restarts until you enter its {key}. " +
+				"Programs that use files on it may not work until then.\n\n" +
+				(drive.HasPassword ? "" : "It has no password, so the recovery key is the only way in. ") +
+				$"If you don't have the {key}, you will lose access to everything on the drive.\n\n" +
+				(drive.HasRecoveryKey ? DescribeBackup(drive) + "\n\n" : "") +
+				$"Do you have the {key}, and want to turn off auto-unlock?";
+
+			// With no other way in, skip the question: DisableAutoUnlock refuses and explains why.
+			if ((drive.HasPassword || drive.HasRecoveryKey) && _ask(warning, MessageBoxButton.YesNo) != MessageBoxResult.Yes)
+				return;
+
+			await RunAsync($"Turning off auto-unlock for {drive.Name}...", drive.DisableAutoUnlock,
+				$"Auto-unlock is off for {drive.Name} and it stays open until you lock it or restart Windows.");
+		}
+
+		private static string DescribeBackup(Drive drive)
+		{
+			string found = drive.RecoveryKeyBackedUp.HasValue
+				? $"Windows saved its recovery key to a Microsoft account on {drive.RecoveryKeyBackedUp:d MMMM yyyy}. Check it's still there"
+				: "Windows has no record of saving its recovery key to a Microsoft account. Check whether it's there";
+			return $"{found}: go to account.microsoft.com/devices/recoverykey and look for key ID {drive.RecoveryKeyID}.";
 		}
 
 		private void ListDrives_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -284,6 +354,8 @@ namespace Bitlocker
 			buttonReveal.IsEnabled = !_busy;
 			buttonUnlock.IsEnabled = locked && textPassword.SecurePassword.Length > 0;
 			buttonLock.IsEnabled = !_busy && SelectedDrive?.CanLock == true;
+			buttonSetPassword.IsEnabled = !_busy && SelectedDrive?.CanSetPassword == true;
+			buttonDisableAutoUnlock.IsEnabled = !_busy && SelectedDrive?.AutoUnlock == true;
 			buttonRefresh.IsEnabled = !_busy;
 		}
 	}

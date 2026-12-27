@@ -253,6 +253,29 @@ namespace BDEWrapper
         }
 
         /// <summary>
+        /// Gets whether Windows has a key saved to unlock this volume automatically. Fails for the operating system volume.
+        /// </summary>
+        /// <param name="Enabled">Whether automatic unlocking is on; only meaningful when the result is S_OK.</param>
+        /// <returns>The Win32 return code</returns>
+        public OperationResults IsAutoUnlockEnabled(out bool Enabled)
+        {
+            ManagementBaseObject oResults;
+            OperationResults iResult = ExecuteMethod("IsAutoUnlockEnabled", m_oWMIObj.GetMethodParameters("IsAutoUnlockEnabled"), out oResults);
+            Enabled = iResult == OperationResults.S_OK && (bool)oResults["IsAutoUnlockEnabled"];
+            return iResult;
+        }
+
+        /// <summary>
+        /// Deletes the key Windows saved to unlock this volume automatically. The volume stays encrypted and is not locked by this.
+        /// </summary>
+        /// <returns>The Win32 return code</returns>
+        public OperationResults DisableAutoUnlock()
+        {
+            ManagementBaseObject oResults;
+            return ExecuteMethod("DisableAutoUnlock", m_oWMIObj.GetMethodParameters("DisableAutoUnlock"), out oResults);
+        }
+
+        /// <summary>
         /// Dismounts and locks the volume.
         /// </summary>
         /// <param name="ForceDismount">Whether to dismount even if files on the volume are open.</param>
@@ -274,6 +297,21 @@ namespace BDEWrapper
         {
             ManagementBaseObject oResults;
             OperationResults iResult =  ExecuteMethod("ProtectKeyWithNumericalPassword", m_oWMIObj.GetMethodParameters("ProtectKeyWithNumericalPassword"), out oResults);
+            VolumeKeyProtectorID = (string)oResults["VolumeKeyProtectorID"];
+            return iResult;
+        }
+
+        /// <summary>
+        /// Adds a passphrase that can unlock the volume. Existing key protectors keep working.
+        /// </summary>
+        /// <param name="VolumeKeyProtectorID">After execution, assigns the new volume key protector ID.</param>
+        /// <returns>The Win32 return code</returns>
+        public OperationResults ProtectKeyWithPassphrase(string Passphrase, out string VolumeKeyProtectorID)
+        {
+            ManagementBaseObject oInParams = m_oWMIObj.GetMethodParameters("ProtectKeyWithPassphrase");
+            oInParams["Passphrase"] = Passphrase;
+            ManagementBaseObject oResults;
+            OperationResults iResult = ExecuteMethod("ProtectKeyWithPassphrase", oInParams, out oResults);
             VolumeKeyProtectorID = (string)oResults["VolumeKeyProtectorID"];
             return iResult;
         }
