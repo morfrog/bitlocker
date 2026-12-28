@@ -1,0 +1,648 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Unlock" xml:space="preserve">
+    <value>_Entsperren</value>
+  </data>
+  <data name="PasswordLabel" xml:space="preserve">
+    <value>_Kennwort oder Wiederherstellungsschlüssel:</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>_Hilfe</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>E_instellungen...</value>
+  </data>
+  <data name="Lock" xml:space="preserve">
+    <value>_Sperren</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>_Aktualisieren</value>
+  </data>
+  <data name="UnlockTip" xml:space="preserve">
+    <value>Entsperrt die ausgewählten Laufwerke, die gesperrt sind. Strg+L wählt alle gesperrten Laufwerke aus.</value>
+  </data>
+  <data name="ShowPassword" xml:space="preserve">
+    <value>Kennwort anzeigen</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Meldung</value>
+  </data>
+  <data name="Drives" xml:space="preserve">
+    <value>Laufwerke</value>
+  </data>
+  <data name="MoreForDrives" xml:space="preserve">
+    <value>Weitere Optionen für die ausgewählten Laufwerke</value>
+  </data>
+  <data name="MoreHelp" xml:space="preserve">
+    <value>Weitere Hilfe</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>_Info...</value>
+  </data>
+  <data name="SetPasswordMenu" xml:space="preserve">
+    <value>_Kennwort festlegen...</value>
+  </data>
+  <data name="TurnOffMenu" xml:space="preserve">
+    <value>_Automatische Entsperrung deaktivieren...</value>
+  </data>
+  <data name="StopLocking" xml:space="preserve">
+    <value>_Nicht mehr beim Start sperren</value>
+  </data>
+  <data name="ColumnDrive" xml:space="preserve">
+    <value>Laufwerk</value>
+  </data>
+  <data name="ColumnSize" xml:space="preserve">
+    <value>Größe</value>
+  </data>
+  <data name="ColumnStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="ColumnAutoUnlock" xml:space="preserve">
+    <value>Auto-Entsperren</value>
+  </data>
+  <data name="ColumnHasPassword" xml:space="preserve">
+    <value>Hat Kennwort</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="FilterColumn" xml:space="preserve">
+    <value>{0} filtern</value>
+  </data>
+  <data name="Blank" xml:space="preserve">
+    <value>(Leer)</value>
+  </data>
+  <data name="ClearFilter" xml:space="preserve">
+    <value>_Filter löschen</value>
+  </data>
+  <data name="Locked" xml:space="preserve">
+    <value>Gesperrt</value>
+  </data>
+  <data name="UnlockedStatus" xml:space="preserve">
+    <value>Entsperrt</value>
+  </data>
+  <data name="UnlockedUnprotected" xml:space="preserve">
+    <value>Entsperrt (Schutz aus)</value>
+  </data>
+  <data name="NotEncrypted" xml:space="preserve">
+    <value>Nicht verschlüsselt</value>
+  </data>
+  <data name="Encrypting" xml:space="preserve">
+    <value>Wird verschlüsselt</value>
+  </data>
+  <data name="Decrypting" xml:space="preserve">
+    <value>Wird entschlüsselt</value>
+  </data>
+  <data name="EncryptionPaused" xml:space="preserve">
+    <value>Verschlüsselung angehalten</value>
+  </data>
+  <data name="DecryptionPaused" xml:space="preserve">
+    <value>Entschlüsselung angehalten</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Ein</value>
+  </data>
+  <data name="LocksAtStartup" xml:space="preserve">
+    <value>Sperrt beim Start</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>Nein</value>
+  </data>
+  <data name="ThisAppOnly" xml:space="preserve">
+    <value>Nur in dieser App</value>
+  </data>
+  <data name="NoLetter" xml:space="preserve">
+    <value>(kein Buchstabe)</value>
+  </data>
+  <data name="Size_0" xml:space="preserve">
+    <value>{0} Bytes</value>
+  </data>
+  <data name="Size_1" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="Size_2" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="Size_3" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="Size_4" xml:space="preserve">
+    <value>{0} TB</value>
+  </data>
+  <data name="Size_5" xml:space="preserve">
+    <value>{0} PB</value>
+  </data>
+  <data name="DateFormat" xml:space="preserve">
+    <value>d. MMMM yyyy</value>
+  </data>
+  <data name="ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="ReadingDrives" xml:space="preserve">
+    <value>Laufwerke werden gelesen...</value>
+  </data>
+  <data name="LockingDrives" xml:space="preserve">
+    <value>Laufwerke werden gesperrt...</value>
+  </data>
+  <data name="SavingSettings" xml:space="preserve">
+    <value>Einstellungen werden gespeichert...</value>
+  </data>
+  <data name="UnlockingNames" xml:space="preserve">
+    <value>Entsperren: {0}...</value>
+  </data>
+  <data name="LockingNames" xml:space="preserve">
+    <value>Sperren: {0}...</value>
+  </data>
+  <data name="ChangingNames" xml:space="preserve">
+    <value>Ändern: {0}...</value>
+  </data>
+  <data name="TurningOffNames" xml:space="preserve">
+    <value>Automatische Entsperrung für {0} wird deaktiviert...</value>
+  </data>
+  <data name="SettingPassword" xml:space="preserve">
+    <value>Kennwort für {0} wird festgelegt...</value>
+  </data>
+  <data name="RemovingPassword" xml:space="preserve">
+    <value>Kennwort für {0} wird entfernt...</value>
+  </data>
+  <data name="Unlocked_One" xml:space="preserve">
+    <value>{0} ist entsperrt.</value>
+  </data>
+  <data name="Unlocked_Many" xml:space="preserve">
+    <value>{0} sind entsperrt.</value>
+  </data>
+  <data name="NowLocked_One" xml:space="preserve">
+    <value>{0} ist gesperrt.</value>
+  </data>
+  <data name="NowLocked_Many" xml:space="preserve">
+    <value>{0} sind gesperrt.</value>
+  </data>
+  <data name="StoppedLocking_One" xml:space="preserve">
+    <value>{0} wird beim Start von Windows nicht mehr gesperrt und bleibt daher durch die automatische Entsperrung offen.</value>
+  </data>
+  <data name="StoppedLocking_Many" xml:space="preserve">
+    <value>{0} werden beim Start von Windows nicht mehr gesperrt und bleiben daher durch die automatische Entsperrung offen.</value>
+  </data>
+  <data name="StaysLocked_One" xml:space="preserve">
+    <value>{0} bleibt künftig nach einem Neustart gesperrt, ist aber im Moment noch offen.</value>
+  </data>
+  <data name="StaysLocked_Many" xml:space="preserve">
+    <value>{0} bleiben künftig nach einem Neustart gesperrt, sind aber im Moment noch offen.</value>
+  </data>
+  <data name="AppLocks_One" xml:space="preserve">
+    <value>{0} wird künftig bei jeder Anmeldung von dieser App gesperrt, weil Windows Home die automatische Entsperrung nicht deaktivieren kann. „Beim Start ausführen“ und „Minimiert ausführen“ sind jetzt in den Einstellungen aktiviert.</value>
+  </data>
+  <data name="AppLocks_Many" xml:space="preserve">
+    <value>{0} werden künftig bei jeder Anmeldung von dieser App gesperrt, weil Windows Home die automatische Entsperrung nicht deaktivieren kann. „Beim Start ausführen“ und „Minimiert ausführen“ sind jetzt in den Einstellungen aktiviert.</value>
+  </data>
+  <data name="ServiceLocks_One" xml:space="preserve">
+    <value>{0} wird künftig bei jedem Start von Windows gesperrt, weil Windows Home die automatische Entsperrung nicht deaktivieren kann.</value>
+  </data>
+  <data name="ServiceLocks_Many" xml:space="preserve">
+    <value>{0} werden künftig bei jedem Start von Windows gesperrt, weil Windows Home die automatische Entsperrung nicht deaktivieren kann.</value>
+  </data>
+  <data name="StartupLockFailed_One" xml:space="preserve">
+    <value>{0} konnte beim Start von Windows nicht gesperrt werden, weil das Laufwerk verwendet wurde. Sperren Sie es bei Bedarf jetzt.</value>
+  </data>
+  <data name="StartupLockFailed_Many" xml:space="preserve">
+    <value>{0} konnten beim Start von Windows nicht gesperrt werden, weil die Laufwerke verwendet wurden. Sperren Sie sie bei Bedarf jetzt.</value>
+  </data>
+  <data name="WontLock" xml:space="preserve">
+    <value>Beim Start wird Folgendes erst gesperrt, wenn Sie „Beim Start ausführen“ in den Einstellungen aktivieren: {0}</value>
+  </data>
+  <data name="PasswordSet" xml:space="preserve">
+    <value>{0} hat jetzt ein Kennwort.</value>
+  </data>
+  <data name="AppPasswordSet" xml:space="preserve">
+    <value>{0} hat jetzt ein Kennwort, das nur in dieser App funktioniert. Bewahren Sie auch den Wiederherstellungsschlüssel auf.</value>
+  </data>
+  <data name="PasswordRemoved" xml:space="preserve">
+    <value>{0} hat in dieser App kein Kennwort mehr. Verwenden Sie zum Entsperren den Wiederherstellungsschlüssel.</value>
+  </data>
+  <data name="AskRemovePassword" xml:space="preserve">
+    <value>Das ist ein Wiederherstellungsschlüssel, mit dem sich {0} bereits öffnen lässt.
+
+Möchten Sie das Kennwort entfernen, das diese App für {0} gespeichert hat? Danach benötigen Sie jedes Mal den Wiederherstellungsschlüssel.</value>
+  </data>
+  <data name="AskSetPassword_HasKey" xml:space="preserve">
+    <value>{0} hat kein Kennwort. Ohne automatische Entsperrung müssten Sie jedes Mal den 48-stelligen Wiederherstellungsschlüssel eingeben.
+
+Möchten Sie zuerst ein Kennwort festlegen?</value>
+  </data>
+  <data name="AskSetPassword_NoKey" xml:space="preserve">
+    <value>{0} hat kein Kennwort. Ohne automatische Entsperrung gäbe es keine Möglichkeit, das Laufwerk zu öffnen.
+
+Möchten Sie zuerst ein Kennwort festlegen?</value>
+  </data>
+  <data name="AskStopRunning" xml:space="preserve">
+    <value>Diese App muss beim Start ausgeführt werden, um {0} zu sperren. Wenn Sie das deaktivieren, wird nicht mehr automatisch gesperrt.
+
+Trotzdem deaktivieren?</value>
+  </data>
+  <data name="SelectADrive" xml:space="preserve">
+    <value>Wählen Sie zuerst ein Laufwerk aus.</value>
+  </data>
+  <data name="SelectOneDrive" xml:space="preserve">
+    <value>Wählen Sie jeweils nur ein Laufwerk aus.</value>
+  </data>
+  <data name="UnlockFirst" xml:space="preserve">
+    <value>Entsperren Sie zuerst das Laufwerk.</value>
+  </data>
+  <data name="AppPasswordTip" xml:space="preserve">
+    <value>Unter Windows Home funktioniert das Kennwort nur in dieser App.</value>
+  </data>
+  <data name="HasWindowsPassword" xml:space="preserve">
+    <value>Für dieses Laufwerk wurde bereits in Windows ein Kennwort festgelegt. Sie können es in der Systemsteuerung unter „BitLocker verwalten“ ändern.</value>
+  </data>
+  <data name="CantSetHere" xml:space="preserve">
+    <value>Dies ist für das Windows-Laufwerk und für Laufwerke, die noch nicht durch BitLocker geschützt sind, nicht möglich.</value>
+  </data>
+  <data name="NeedsRecoveryKey" xml:space="preserve">
+    <value>Unter Windows Home benötigt das Laufwerk zuerst einen Wiederherstellungsschlüssel.</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="RunAtStartup" xml:space="preserve">
+    <value>_Beim Start ausführen</value>
+  </data>
+  <data name="RunMinimised" xml:space="preserve">
+    <value>_Minimiert ausführen</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>_Sprache:</value>
+  </data>
+  <data name="WindowsLanguage" xml:space="preserve">
+    <value>Windows-Sprache verwenden ({0})</value>
+  </data>
+  <data name="WontRun" xml:space="preserve">
+    <value>Die App wird beim Start nicht ausgeführt.</value>
+  </data>
+  <data name="WillRun" xml:space="preserve">
+    <value>Die App wird beim Start ausgeführt.</value>
+  </data>
+  <data name="WillRunMinimised" xml:space="preserve">
+    <value>Die App wird beim Start minimiert ausgeführt.</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>_Schließen</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Hilfe zu BitLocker Manager</value>
+  </data>
+  <data name="HelpInEnglish" xml:space="preserve">
+    <value>Diese Hilfe ist nur auf Englisch verfügbar.</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Info zu BitLocker Manager</value>
+  </data>
+  <data name="AboutText" xml:space="preserve">
+    <value>Zeigt Ihre BitLocker-Laufwerke an und entsperrt oder sperrt mehrere auf einmal.</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Licence" xml:space="preserve">
+    <value>Darf unter der MIT-Lizenz kostenlos verwendet und weitergegeben werden. Enthält BDE Wrapper, ebenfalls unter der MIT-Lizenz.</value>
+  </data>
+  <data name="SetPasswordTitle" xml:space="preserve">
+    <value>Kennwort festlegen</value>
+  </data>
+  <data name="SetPasswordButton" xml:space="preserve">
+    <value>_Kennwort festlegen</value>
+  </data>
+  <data name="NewPasswordLabel" xml:space="preserve">
+    <value>_Neues Kennwort (mindestens {0} Zeichen):</value>
+  </data>
+  <data name="NewPassword" xml:space="preserve">
+    <value>Neues Kennwort</value>
+  </data>
+  <data name="AgainLabel" xml:space="preserve">
+    <value>Kennwort _erneut eingeben:</value>
+  </data>
+  <data name="Again" xml:space="preserve">
+    <value>Kennwort erneut eingeben</value>
+  </data>
+  <data name="SetPasswordIntro" xml:space="preserve">
+    <value>Mit diesem Kennwort lässt sich {0} ab jetzt entsperren. Ein vorhandener Wiederherstellungsschlüssel funktioniert weiterhin.</value>
+  </data>
+  <data name="SetAppPasswordIntro" xml:space="preserve">
+    <value>Mit diesem Kennwort lässt sich {0} in dieser App auf diesem PC entsperren. Der Explorer und andere PCs fragen weiterhin nach dem Wiederherstellungsschlüssel.
+
+Stellen Sie sicher, dass Sie den Wiederherstellungsschlüssel an einem anderen Ort gespeichert haben (Schlüssel-ID {1}). Wenn Sie dieses Kennwort vergessen, ist der Wiederherstellungsschlüssel die einzige Möglichkeit, das Laufwerk zu öffnen.</value>
+  </data>
+  <data name="ProofLabel_PasswordOrKey" xml:space="preserve">
+    <value>_Aktuelles Kennwort oder Wiederherstellungsschlüssel (Schlüssel-ID {0}):</value>
+  </data>
+  <data name="ProofLabel_Password" xml:space="preserve">
+    <value>_Aktuelles Kennwort:</value>
+  </data>
+  <data name="ProofLabel_Key" xml:space="preserve">
+    <value>_Wiederherstellungsschlüssel (Schlüssel-ID {0}):</value>
+  </data>
+  <data name="Proof" xml:space="preserve">
+    <value>Aktuelles Kennwort oder Wiederherstellungsschlüssel</value>
+  </data>
+  <data name="EnterPasswordOrKey" xml:space="preserve">
+    <value>Geben Sie das aktuelle Kennwort oder den Wiederherstellungsschlüssel ein.</value>
+  </data>
+  <data name="EnterKey" xml:space="preserve">
+    <value>Geben Sie den Wiederherstellungsschlüssel ein.</value>
+  </data>
+  <data name="UseAtLeast" xml:space="preserve">
+    <value>Verwenden Sie mindestens {0} Zeichen.</value>
+  </data>
+  <data name="PasswordsDontMatch" xml:space="preserve">
+    <value>Die Kennwörter stimmen nicht überein.</value>
+  </data>
+  <data name="OwnerTitle" xml:space="preserve">
+    <value>Bestätigen, dass es Ihr Laufwerk ist</value>
+  </data>
+  <data name="OwnerIntro_Password" xml:space="preserve">
+    <value>{0} bleibt nach dem Start von Windows für alle offen, die diesen PC verwenden. Geben Sie das Kennwort oder den Wiederherstellungsschlüssel ein, um zu bestätigen, dass es Ihr Laufwerk ist.</value>
+  </data>
+  <data name="OwnerIntro_Key" xml:space="preserve">
+    <value>{0} bleibt nach dem Start von Windows für alle offen, die diesen PC verwenden. Geben Sie den Wiederherstellungsschlüssel ein, um zu bestätigen, dass es Ihr Laufwerk ist.</value>
+  </data>
+  <data name="TurnOffTitle" xml:space="preserve">
+    <value>Automatische Entsperrung deaktivieren</value>
+  </data>
+  <data name="TurnOffButton" xml:space="preserve">
+    <value>_Automatische Entsperrung deaktivieren</value>
+  </data>
+  <data name="TurnOff_App" xml:space="preserve">
+    <value>{0} bleibt nach einem Neustart von Windows gesperrt, bis Sie das Kennwort in dieser App oder den Wiederherstellungsschlüssel eingeben. Programme, die Dateien auf dem Laufwerk verwenden, funktionieren bis dahin möglicherweise nicht.</value>
+  </data>
+  <data name="TurnOff_PasswordOrKey" xml:space="preserve">
+    <value>{0} bleibt nach einem Neustart von Windows gesperrt, bis Sie das Kennwort oder den Wiederherstellungsschlüssel eingeben. Programme, die Dateien auf dem Laufwerk verwenden, funktionieren bis dahin möglicherweise nicht.</value>
+  </data>
+  <data name="TurnOff_Password" xml:space="preserve">
+    <value>{0} bleibt nach einem Neustart von Windows gesperrt, bis Sie das Kennwort eingeben. Programme, die Dateien auf dem Laufwerk verwenden, funktionieren bis dahin möglicherweise nicht.</value>
+  </data>
+  <data name="TurnOff_Key" xml:space="preserve">
+    <value>{0} bleibt nach einem Neustart von Windows gesperrt, bis Sie den 48-stelligen Wiederherstellungsschlüssel eingeben. Programme, die Dateien auf dem Laufwerk verwenden, funktionieren bis dahin möglicherweise nicht.</value>
+  </data>
+  <data name="TurnOff_Many" xml:space="preserve">
+    <value>{0} bleiben nach einem Neustart von Windows gesperrt, bis Sie sie entsperren. Programme, die Dateien auf diesen Laufwerken verwenden, funktionieren bis dahin möglicherweise nicht.
+
+Jedes Laufwerk hat einen eigenen Schlüssel. Sie verlieren den Zugriff auf alle Daten auf jedem Laufwerk, für das Sie den Schlüssel nicht haben:</value>
+  </data>
+  <data name="AppPasswordNote" xml:space="preserve">
+    <value>Das Kennwort funktioniert nur in dieser App. Stellen Sie daher sicher, dass Sie auch den Wiederherstellungsschlüssel haben.</value>
+  </data>
+  <data name="NoPasswordNote" xml:space="preserve">
+    <value>Das Laufwerk hat kein Kennwort. Es lässt sich daher nur mit dem Wiederherstellungsschlüssel öffnen.</value>
+  </data>
+  <data name="Lose_PasswordOrKey" xml:space="preserve">
+    <value>Wenn Sie weder das Kennwort noch den Wiederherstellungsschlüssel haben, verlieren Sie den Zugriff auf alle Daten auf dem Laufwerk.</value>
+  </data>
+  <data name="Lose_Password" xml:space="preserve">
+    <value>Wenn Sie das Kennwort nicht haben, verlieren Sie den Zugriff auf alle Daten auf dem Laufwerk.</value>
+  </data>
+  <data name="Lose_Key" xml:space="preserve">
+    <value>Wenn Sie den Wiederherstellungsschlüssel nicht haben, verlieren Sie den Zugriff auf alle Daten auf dem Laufwerk.</value>
+  </data>
+  <data name="Opens_App" xml:space="preserve">
+    <value>Kennwort in dieser App oder Wiederherstellungsschlüssel</value>
+  </data>
+  <data name="Opens_PasswordOrKey" xml:space="preserve">
+    <value>Kennwort oder Wiederherstellungsschlüssel</value>
+  </data>
+  <data name="Opens_Password" xml:space="preserve">
+    <value>Kennwort</value>
+  </data>
+  <data name="Opens_Key" xml:space="preserve">
+    <value>48-stelliger Wiederherstellungsschlüssel</value>
+  </data>
+  <data name="DriveKey" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="DriveKeySaved" xml:space="preserve">
+    <value>{0} {1} (Schlüssel-ID {2}, am {3} in einem Microsoft-Konto gespeichert)</value>
+  </data>
+  <data name="DriveKeyNotSaved" xml:space="preserve">
+    <value>{0} {1} (Schlüssel-ID {2}, keine Aufzeichnung über eine Speicherung in einem Microsoft-Konto)</value>
+  </data>
+  <data name="KeySaved" xml:space="preserve">
+    <value>Windows hat den Wiederherstellungsschlüssel am {0} in einem Microsoft-Konto gespeichert. Prüfen Sie, ob er dort noch vorhanden ist:</value>
+  </data>
+  <data name="KeyNotSaved" xml:space="preserve">
+    <value>Windows hat keine Aufzeichnung darüber, dass der Wiederherstellungsschlüssel in einem Microsoft-Konto gespeichert wurde. Prüfen Sie, ob er dort vorhanden ist:</value>
+  </data>
+  <data name="CheckKeys" xml:space="preserve">
+    <value>Prüfen Sie, ob die Wiederherstellungsschlüssel dort vorhanden sind:</value>
+  </data>
+  <data name="AccountLink" xml:space="preserve">
+    <value>Wiederherstellungsschlüssel in Ihrem Microsoft-Konto öffnen</value>
+  </data>
+  <data name="LookForKey" xml:space="preserve">
+    <value>und nach der Schlüssel-ID {0} suchen.</value>
+  </data>
+  <data name="LookForKeys" xml:space="preserve">
+    <value>und nach jeder Schlüssel-ID suchen.</value>
+  </data>
+  <data name="ToContinue" xml:space="preserve">
+    <value>Geben Sie zum Fortfahren Folgendes ein: {0}</value>
+  </data>
+  <data name="PhraseKey" xml:space="preserve">
+    <value>Ich habe den Schlüssel</value>
+  </data>
+  <data name="PhrasePassword" xml:space="preserve">
+    <value>Ich habe das Kennwort</value>
+  </data>
+  <data name="PhraseKeys" xml:space="preserve">
+    <value>Ich habe alle Schlüssel</value>
+  </data>
+  <data name="ServiceWillLock" xml:space="preserve">
+    <value>Windows Home kann die automatische Entsperrung nicht deaktivieren. Stattdessen sperrt der BitLocker Manager-Dienst {0} bei jedem Start von Windows und bei jeder Anmeldung eines Benutzers.</value>
+  </data>
+  <data name="AppWillLock" xml:space="preserve">
+    <value>Windows Home kann die automatische Entsperrung nicht deaktivieren. Stattdessen sperrt diese App {0} bei jeder Ihrer Anmeldungen. Dazu aktiviert sie „Beim Start ausführen“ und „Minimiert ausführen“ in den Einstellungen.</value>
+  </data>
+  <data name="WillAskForRights" xml:space="preserve">
+    <value>Windows fragt jedes Mal nach Administratorrechten.</value>
+  </data>
+  <data name="OthersFirst" xml:space="preserve">
+    <value>Wenn sich jemand anderes zuerst anmeldet, kann diese Person auf die Daten zugreifen.</value>
+  </data>
+  <data name="OpenBriefly" xml:space="preserve">
+    <value>Windows öffnet Laufwerke zunächst für einige Sekunden. Ein Laufwerk bleibt offen, wenn es dann bereits von einem Programm verwendet wird.</value>
+  </data>
+  <data name="WrongPassword" xml:space="preserve">
+    <value>Das Kennwort ist falsch.</value>
+  </data>
+  <data name="WrongKey" xml:space="preserve">
+    <value>Dieser Wiederherstellungsschlüssel passt nicht zu diesem Laufwerk.</value>
+  </data>
+  <data name="NoKeyOnDrive" xml:space="preserve">
+    <value>Dieses Laufwerk hat keinen Wiederherstellungsschlüssel.</value>
+  </data>
+  <data name="NoPasswordOnDrive" xml:space="preserve">
+    <value>Dieses Laufwerk hat kein Kennwort. Versuchen Sie es mit dem 48-stelligen Wiederherstellungsschlüssel.</value>
+  </data>
+  <data name="SavedKeyOutdated" xml:space="preserve">
+    <value>Das Kennwort ist richtig, aber der damit gespeicherte Wiederherstellungsschlüssel öffnet dieses Laufwerk nicht mehr. Verwenden Sie den aktuellen Wiederherstellungsschlüssel, und legen Sie das Kennwort dann erneut fest.</value>
+  </data>
+  <data name="LooksLikeKey" xml:space="preserve">
+    <value>Das sieht wie ein Wiederherstellungsschlüssel aus. Wählen Sie ein anderes Kennwort.</value>
+  </data>
+  <data name="MistypedGroups" xml:space="preserve">
+    <value>Wenn es ein Wiederherstellungsschlüssel ist, geben Sie ihn als acht Gruppen mit je sechs Ziffern ein.</value>
+  </data>
+  <data name="MistypedDigits" xml:space="preserve">
+    <value>Wenn es ein Wiederherstellungsschlüssel ist, muss er 48 Ziffern haben. Eingegebene Ziffern: {0}.</value>
+  </data>
+  <data name="EditionCantAdd" xml:space="preserve">
+    <value>Diese Windows-Edition kann Laufwerken keine Kennwörter hinzufügen. Windows Pro kann es.</value>
+  </data>
+  <data name="AppPasswordNeedsKey" xml:space="preserve">
+    <value>Dieses Laufwerk hat keinen Wiederherstellungsschlüssel. Für ein Kennwort in dieser App ist aber einer erforderlich.</value>
+  </data>
+  <data name="KeyNotReturned" xml:space="preserve">
+    <value>Windows hat den Wiederherstellungsschlüssel des Laufwerks nicht zurückgegeben.</value>
+  </data>
+  <data name="CantProveOwner" xml:space="preserve">
+    <value>Dieses Laufwerk hat weder ein Kennwort noch einen Wiederherstellungsschlüssel. Daher lässt sich nicht bestätigen, dass es Ihnen gehört. Verwenden Sie stattdessen „BitLocker verwalten“ in Windows.</value>
+  </data>
+  <data name="EnterProof" xml:space="preserve">
+    <value>Geben Sie das Kennwort oder den Wiederherstellungsschlüssel des Laufwerks ein.</value>
+  </data>
+  <data name="CantCheckPassword" xml:space="preserve">
+    <value>Windows kann das Kennwort dieses Laufwerks nur prüfen, während es gesperrt ist. Verwenden Sie den 48-stelligen Wiederherstellungsschlüssel, oder sperren Sie das Laufwerk zuerst.</value>
+  </data>
+  <data name="UseRecoveryKey" xml:space="preserve">
+    <value>Verwenden Sie den 48-stelligen Wiederherstellungsschlüssel dieses Laufwerks.</value>
+  </data>
+  <data name="NoOtherWayIn" xml:space="preserve">
+    <value>Dieses Laufwerk hat weder ein Kennwort noch einen Wiederherstellungsschlüssel. Es lässt sich daher nur durch die automatische Entsperrung öffnen.</value>
+  </data>
+  <data name="SetPasswordFirst" xml:space="preserve">
+    <value>Legen Sie zuerst ein Kennwort fest.</value>
+  </data>
+  <data name="ChipFailed" xml:space="preserve">
+    <value>Das Kennwort wurde nicht gespeichert, weil der Sicherheitschip (TPM) dieses PCs nicht verwendet werden konnte: {0}</value>
+  </data>
+  <data name="PasswordNotSaved" xml:space="preserve">
+    <value>Das Kennwort konnte nicht gespeichert werden: {0}</value>
+  </data>
+  <data name="SavedPasswordUnreadable" xml:space="preserve">
+    <value>Das für dieses Laufwerk gespeicherte Kennwort konnte nicht gelesen werden. Verwenden Sie den 48-stelligen Wiederherstellungsschlüssel.</value>
+  </data>
+  <data name="ChipCantOpen" xml:space="preserve">
+    <value>Der Sicherheitschip (TPM) dieses PCs konnte das für dieses Laufwerk gespeicherte Kennwort nicht öffnen. Verwenden Sie den 48-stelligen Wiederherstellungsschlüssel, und legen Sie das Kennwort dann erneut fest.</value>
+  </data>
+  <data name="PasswordNotDeleted" xml:space="preserve">
+    <value>Das alte Kennwort für diese App konnte nicht gelöscht werden: {0}</value>
+  </data>
+  <data name="NotEnoughMemory" xml:space="preserve">
+    <value>Es ist nicht genügend Arbeitsspeicher frei, um das Kennwort zu prüfen. Schließen Sie einige Programme, und versuchen Sie es erneut.</value>
+  </data>
+  <data name="DriveInUse" xml:space="preserve">
+    <value>Das Laufwerk wird verwendet. Schließen Sie alle Dateien und Fenster, die darauf geöffnet sind, und versuchen Sie es erneut.</value>
+  </data>
+  <data name="NeedsAdministrator" xml:space="preserve">
+    <value>Zum Verwalten von BitLocker-Laufwerken sind Administratorrechte erforderlich.</value>
+  </data>
+  <data name="NotAvailable" xml:space="preserve">
+    <value>BitLocker ist auf diesem PC nicht verfügbar.</value>
+  </data>
+  <data name="Disconnected" xml:space="preserve">
+    <value>Das Laufwerk ist nicht mehr angeschlossen.</value>
+  </data>
+  <data name="WindowsFailed" xml:space="preserve">
+    <value>Windows konnte die Anforderung nicht ausführen: {0}</value>
+  </data>
+  <data name="TaskSchedulerFailed" xml:space="preserve">
+    <value>In der Aufgabenplanung ist ein Problem aufgetreten: {0}</value>
+  </data>
+  <data name="OtherAccount" xml:space="preserve">
+    <value>Die App kann nicht beim Start ausgeführt werden, weil Sie die Administratorrechte über ein anderes Konto erteilt haben. Melden Sie sich mit diesem anderen Konto an, oder installieren Sie stattdessen den Dienst.</value>
+  </data>
+  <data name="StartupNotChanged" xml:space="preserve">
+    <value>„Beim Start ausführen“ konnte nicht geändert werden: {0}</value>
+  </data>
+  <data name="LanguageNotSaved" xml:space="preserve">
+    <value>Die Sprache konnte nicht gespeichert werden: {0}</value>
+  </data>
+  <data name="StartupListUnreadable" xml:space="preserve">
+    <value>Die Liste der Laufwerke, die beim Start gesperrt werden sollen, konnte nicht gelesen werden: {0}</value>
+  </data>
+  <data name="StartupListNotSaved" xml:space="preserve">
+    <value>Die Liste der Laufwerke, die beim Start gesperrt werden sollen, konnte nicht gespeichert werden: {0}</value>
+  </data>
+  <data name="ServiceImpostor" xml:space="preserve">
+    <value>Ein anderes Programm gibt sich als BitLocker Manager-Dienst aus. Daher wurde nichts an dieses Programm gesendet.</value>
+  </data>
+  <data name="ServiceNoResponse" xml:space="preserve">
+    <value>Der BitLocker Manager-Dienst hat nicht geantwortet: {0}</value>
+  </data>
+  <data name="ServiceNotInstalled" xml:space="preserve">
+    <value>Der BitLocker Manager-Dienst ist nicht installiert.</value>
+  </data>
+  <data name="ServiceNotRunning" xml:space="preserve">
+    <value>Der BitLocker Manager-Dienst wird nicht ausgeführt.</value>
+  </data>
+  <data name="NotInstalledCopy" xml:space="preserve">
+    <value>Dies ist nicht die installierte Kopie der App.</value>
+  </data>
+  <data name="ServiceRefused" xml:space="preserve">
+    <value>Der BitLocker Manager-Dienst nimmt nur Anforderungen von der eigenen App an.</value>
+  </data>
+  <data name="SetupFailed" xml:space="preserve">
+    <value>Der BitLocker Manager-Dienst konnte nicht eingerichtet werden.
+
+{0}</value>
+  </data>
+  <data name="ServiceProblem" xml:space="preserve">
+    <value>Im BitLocker Manager-Dienst ist ein Problem aufgetreten: {0}</value>
+  </data>
+  <data name="ServiceOutdated" xml:space="preserve">
+    <value>Der Dienst kennt diese Funktion nicht. Installieren Sie die App erneut.</value>
+  </data>
+  <data name="AskStartService" xml:space="preserve">
+    <value>Der BitLocker Manager-Dienst wird nicht ausgeführt. Jetzt starten?</value>
+  </data>
+  <data name="AskReplace" xml:space="preserve">
+    <value>BitLocker Manager ist bereits installiert, und der Dienst funktioniert nur mit der installierten App.
+
+Ja: Installierte App und Dienst durch diese Kopie ersetzen.
+Nein: Installierte App öffnen.</value>
+  </data>
+  <data name="AskInstall" xml:space="preserve">
+    <value>Möchten Sie den BitLocker Manager-Dienst installieren?
+
+Ja: Dienst installieren. Danach benötigt die App keine Administratorrechte mehr.
+Nein: Ohne Dienst ausführen. Die App benötigt dann jedes Mal Administratorrechte.</value>
+  </data>
+  <data name="Crash" xml:space="preserve">
+    <value>BitLocker Manager muss wegen eines unerwarteten Fehlers geschlossen werden. Der Zustand Ihrer Laufwerke ändert sich dadurch nicht.
+
+{0}
+
+Drücken Sie Strg+C, um diese Meldung zu kopieren. Alle Details finden Sie in der Ereignisanzeige unter „Windows-Protokolle“ &gt; „Anwendung“.</value>
+  </data>
+</root>

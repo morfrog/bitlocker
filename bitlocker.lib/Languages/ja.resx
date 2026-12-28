@@ -1,0 +1,648 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Unlock" xml:space="preserve">
+    <value>ロック解除(_U)</value>
+  </data>
+  <data name="PasswordLabel" xml:space="preserve">
+    <value>パスワードまたは回復キー(_P):</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>ヘルプ(_H)</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>設定(_I)...</value>
+  </data>
+  <data name="Lock" xml:space="preserve">
+    <value>ロック(_L)</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>更新(_R)</value>
+  </data>
+  <data name="UnlockTip" xml:space="preserve">
+    <value>選択したドライブのうち、ロックされているものを解除します。Ctrl+L を押すと、ロックされているドライブをすべて選択できます。</value>
+  </data>
+  <data name="ShowPassword" xml:space="preserve">
+    <value>パスワードを表示</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>メッセージ</value>
+  </data>
+  <data name="Drives" xml:space="preserve">
+    <value>ドライブ</value>
+  </data>
+  <data name="MoreForDrives" xml:space="preserve">
+    <value>選択したドライブのその他の操作</value>
+  </data>
+  <data name="MoreHelp" xml:space="preserve">
+    <value>その他のヘルプ</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>バージョン情報(_A)...</value>
+  </data>
+  <data name="SetPasswordMenu" xml:space="preserve">
+    <value>パスワードを設定(_S)...</value>
+  </data>
+  <data name="TurnOffMenu" xml:space="preserve">
+    <value>自動ロック解除をオフにする(_T)...</value>
+  </data>
+  <data name="StopLocking" xml:space="preserve">
+    <value>起動時のロックをやめる(_T)</value>
+  </data>
+  <data name="ColumnDrive" xml:space="preserve">
+    <value>ドライブ</value>
+  </data>
+  <data name="ColumnSize" xml:space="preserve">
+    <value>サイズ</value>
+  </data>
+  <data name="ColumnStatus" xml:space="preserve">
+    <value>状態</value>
+  </data>
+  <data name="ColumnAutoUnlock" xml:space="preserve">
+    <value>自動ロック解除</value>
+  </data>
+  <data name="ColumnHasPassword" xml:space="preserve">
+    <value>パスワード</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>フィルター</value>
+  </data>
+  <data name="FilterColumn" xml:space="preserve">
+    <value>{0}のフィルター</value>
+  </data>
+  <data name="Blank" xml:space="preserve">
+    <value>(空白)</value>
+  </data>
+  <data name="ClearFilter" xml:space="preserve">
+    <value>フィルターをクリア(_C)</value>
+  </data>
+  <data name="Locked" xml:space="preserve">
+    <value>ロック</value>
+  </data>
+  <data name="UnlockedStatus" xml:space="preserve">
+    <value>ロック解除済み</value>
+  </data>
+  <data name="UnlockedUnprotected" xml:space="preserve">
+    <value>ロック解除済み (保護オフ)</value>
+  </data>
+  <data name="NotEncrypted" xml:space="preserve">
+    <value>暗号化なし</value>
+  </data>
+  <data name="Encrypting" xml:space="preserve">
+    <value>暗号化中</value>
+  </data>
+  <data name="Decrypting" xml:space="preserve">
+    <value>暗号化の解除中</value>
+  </data>
+  <data name="EncryptionPaused" xml:space="preserve">
+    <value>暗号化を一時停止中</value>
+  </data>
+  <data name="DecryptionPaused" xml:space="preserve">
+    <value>暗号化の解除を一時停止中</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>不明</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>オン</value>
+  </data>
+  <data name="LocksAtStartup" xml:space="preserve">
+    <value>起動時にロック</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>あり</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="ThisAppOnly" xml:space="preserve">
+    <value>このアプリのみ</value>
+  </data>
+  <data name="NoLetter" xml:space="preserve">
+    <value>(文字なし)</value>
+  </data>
+  <data name="Size_0" xml:space="preserve">
+    <value>{0} バイト</value>
+  </data>
+  <data name="Size_1" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="Size_2" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="Size_3" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="Size_4" xml:space="preserve">
+    <value>{0} TB</value>
+  </data>
+  <data name="Size_5" xml:space="preserve">
+    <value>{0} PB</value>
+  </data>
+  <data name="DateFormat" xml:space="preserve">
+    <value>yyyy年M月d日</value>
+  </data>
+  <data name="ListSeparator" xml:space="preserve">
+    <value>、</value>
+  </data>
+  <data name="ReadingDrives" xml:space="preserve">
+    <value>ドライブを読み込んでいます...</value>
+  </data>
+  <data name="LockingDrives" xml:space="preserve">
+    <value>ドライブをロックしています...</value>
+  </data>
+  <data name="SavingSettings" xml:space="preserve">
+    <value>設定を保存しています...</value>
+  </data>
+  <data name="UnlockingNames" xml:space="preserve">
+    <value>{0} のロックを解除しています...</value>
+  </data>
+  <data name="LockingNames" xml:space="preserve">
+    <value>{0} をロックしています...</value>
+  </data>
+  <data name="ChangingNames" xml:space="preserve">
+    <value>{0} の設定を変更しています...</value>
+  </data>
+  <data name="TurningOffNames" xml:space="preserve">
+    <value>{0} の自動ロック解除をオフにしています...</value>
+  </data>
+  <data name="SettingPassword" xml:space="preserve">
+    <value>{0} のパスワードを設定しています...</value>
+  </data>
+  <data name="RemovingPassword" xml:space="preserve">
+    <value>{0} のパスワードを削除しています...</value>
+  </data>
+  <data name="Unlocked_One" xml:space="preserve">
+    <value>{0} のロックを解除しました。</value>
+  </data>
+  <data name="Unlocked_Many" xml:space="preserve">
+    <value>{0} のロックを解除しました。</value>
+  </data>
+  <data name="NowLocked_One" xml:space="preserve">
+    <value>{0} をロックしました。</value>
+  </data>
+  <data name="NowLocked_Many" xml:space="preserve">
+    <value>{0} をロックしました。</value>
+  </data>
+  <data name="StoppedLocking_One" xml:space="preserve">
+    <value>Windows の起動時に {0} をロックしないようにしました。今後は自動ロック解除により、ロックが解除されたままになります。</value>
+  </data>
+  <data name="StoppedLocking_Many" xml:space="preserve">
+    <value>Windows の起動時に {0} をロックしないようにしました。今後は自動ロック解除により、どれもロックが解除されたままになります。</value>
+  </data>
+  <data name="StaysLocked_One" xml:space="preserve">
+    <value>{0} は、再起動後にロックされたままになるように設定されました。今はロックが解除されています。</value>
+  </data>
+  <data name="StaysLocked_Many" xml:space="preserve">
+    <value>{0} は、再起動後にロックされたままになるように設定されました。今はどれもロックが解除されています。</value>
+  </data>
+  <data name="AppLocks_One" xml:space="preserve">
+    <value>Windows Home では自動ロック解除をオフにできないため、サインインするたびにこのアプリが {0} をロックするように設定しました。[設定] の [Windows 起動時に実行] と [最小化して実行] がオンになりました。</value>
+  </data>
+  <data name="AppLocks_Many" xml:space="preserve">
+    <value>Windows Home では自動ロック解除をオフにできないため、サインインするたびにこのアプリが {0} をロックするように設定しました。[設定] の [Windows 起動時に実行] と [最小化して実行] がオンになりました。</value>
+  </data>
+  <data name="ServiceLocks_One" xml:space="preserve">
+    <value>Windows Home では自動ロック解除をオフにできないため、Windows が起動するたびに {0} をロックするように設定しました。</value>
+  </data>
+  <data name="ServiceLocks_Many" xml:space="preserve">
+    <value>Windows Home では自動ロック解除をオフにできないため、Windows が起動するたびに {0} をロックするように設定しました。</value>
+  </data>
+  <data name="StartupLockFailed_One" xml:space="preserve">
+    <value>{0} は使用中だったため、Windows の起動時にロックできませんでした。必要な場合は、今ロックしてください。</value>
+  </data>
+  <data name="StartupLockFailed_Many" xml:space="preserve">
+    <value>{0} は使用中だったため、Windows の起動時にロックできませんでした。必要な場合は、今ロックしてください。</value>
+  </data>
+  <data name="WontLock" xml:space="preserve">
+    <value>[設定] の [Windows 起動時に実行] をオンにするまで、{0} は起動時にロックされません。</value>
+  </data>
+  <data name="PasswordSet" xml:space="preserve">
+    <value>{0} にパスワードを設定しました。</value>
+  </data>
+  <data name="AppPasswordSet" xml:space="preserve">
+    <value>{0} に、このアプリでのみ使えるパスワードを設定しました。回復キーも引き続き保管してください。</value>
+  </data>
+  <data name="PasswordRemoved" xml:space="preserve">
+    <value>このアプリから {0} のパスワードを削除しました。ロックを解除するには、回復キーを使ってください。</value>
+  </data>
+  <data name="AskRemovePassword" xml:space="preserve">
+    <value>入力されたのは回復キーです。{0} のロックは、このキーで解除できます。
+
+このアプリに保存されている {0} のパスワードを削除しますか? 削除すると、今後は毎回、回復キーが必要になります。</value>
+  </data>
+  <data name="AskSetPassword_HasKey" xml:space="preserve">
+    <value>{0} にはパスワードがありません。自動ロック解除を使わない場合、毎回 48 桁の回復キーを入力する必要があります。
+
+先にパスワードを設定しますか?</value>
+  </data>
+  <data name="AskSetPassword_NoKey" xml:space="preserve">
+    <value>{0} にはパスワードがありません。自動ロック解除を使わない場合、ロックを解除する方法がなくなります。
+
+先にパスワードを設定しますか?</value>
+  </data>
+  <data name="AskStopRunning" xml:space="preserve">
+    <value>{0} をロックするには、このアプリを起動時に実行する必要があります。オフにすると、ロックされなくなります。
+
+オフにしますか?</value>
+  </data>
+  <data name="SelectADrive" xml:space="preserve">
+    <value>先にドライブを選択してください。</value>
+  </data>
+  <data name="SelectOneDrive" xml:space="preserve">
+    <value>ドライブは 1 つずつ選択してください。</value>
+  </data>
+  <data name="UnlockFirst" xml:space="preserve">
+    <value>先にドライブのロックを解除してください。</value>
+  </data>
+  <data name="AppPasswordTip" xml:space="preserve">
+    <value>Windows Home では、パスワードはこのアプリでのみ使えます。</value>
+  </data>
+  <data name="HasWindowsPassword" xml:space="preserve">
+    <value>このドライブには、Windows でパスワードが設定されています。変更するには、コントロール パネルの [BitLocker の管理] を使ってください。</value>
+  </data>
+  <data name="CantSetHere" xml:space="preserve">
+    <value>Windows がインストールされているドライブや、まだ BitLocker で保護されていないドライブには設定できません。</value>
+  </data>
+  <data name="NeedsRecoveryKey" xml:space="preserve">
+    <value>Windows Home では、先にドライブの回復キーが必要です。</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="RunAtStartup" xml:space="preserve">
+    <value>Windows 起動時に実行(_R)</value>
+  </data>
+  <data name="RunMinimised" xml:space="preserve">
+    <value>最小化して実行(_M)</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>言語(_L):</value>
+  </data>
+  <data name="WindowsLanguage" xml:space="preserve">
+    <value>Windows の言語を使用 ({0})</value>
+  </data>
+  <data name="WontRun" xml:space="preserve">
+    <value>アプリは Windows 起動時に実行されません。</value>
+  </data>
+  <data name="WillRun" xml:space="preserve">
+    <value>アプリは Windows 起動時に実行されます。</value>
+  </data>
+  <data name="WillRunMinimised" xml:space="preserve">
+    <value>アプリは Windows 起動時に最小化して実行されます。</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>閉じる(_C)</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>BitLocker Manager のヘルプ</value>
+  </data>
+  <data name="HelpInEnglish" xml:space="preserve">
+    <value>このヘルプは英語のみです。</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>BitLocker Manager のバージョン情報</value>
+  </data>
+  <data name="AboutText" xml:space="preserve">
+    <value>BitLocker ドライブを一覧表示し、複数のドライブをまとめてロックまたはロック解除できます。</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>バージョン {0}</value>
+  </data>
+  <data name="Licence" xml:space="preserve">
+    <value>MIT ライセンスに基づき、無料で使用および共有できます。同じく MIT ライセンスの BDE Wrapper を含みます。</value>
+  </data>
+  <data name="SetPasswordTitle" xml:space="preserve">
+    <value>パスワードを設定</value>
+  </data>
+  <data name="SetPasswordButton" xml:space="preserve">
+    <value>パスワードを設定(_S)</value>
+  </data>
+  <data name="NewPasswordLabel" xml:space="preserve">
+    <value>新しいパスワード ({0} 文字以上)(_N):</value>
+  </data>
+  <data name="NewPassword" xml:space="preserve">
+    <value>新しいパスワード</value>
+  </data>
+  <data name="AgainLabel" xml:space="preserve">
+    <value>もう一度入力(_T):</value>
+  </data>
+  <data name="Again" xml:space="preserve">
+    <value>もう一度入力</value>
+  </data>
+  <data name="SetPasswordIntro" xml:space="preserve">
+    <value>今後は、このパスワードで {0} のロックを解除できます。回復キーがある場合は、引き続き使えます。</value>
+  </data>
+  <data name="SetAppPasswordIntro" xml:space="preserve">
+    <value>このパスワードで {0} のロックを解除できるのは、この PC のこのアプリだけです。エクスプローラーやほかの PC では、引き続き回復キーが必要です。
+
+回復キー (キー ID {1}) が別の場所に保存されていることを確認してください。このパスワードを忘れた場合、ロックを解除する方法は回復キーだけです。</value>
+  </data>
+  <data name="ProofLabel_PasswordOrKey" xml:space="preserve">
+    <value>現在のパスワードまたは回復キー (キー ID {0})(_C):</value>
+  </data>
+  <data name="ProofLabel_Password" xml:space="preserve">
+    <value>現在のパスワード(_C):</value>
+  </data>
+  <data name="ProofLabel_Key" xml:space="preserve">
+    <value>回復キー (キー ID {0})(_R):</value>
+  </data>
+  <data name="Proof" xml:space="preserve">
+    <value>現在のパスワードまたは回復キー</value>
+  </data>
+  <data name="EnterPasswordOrKey" xml:space="preserve">
+    <value>現在のパスワードまたは回復キーを入力してください。</value>
+  </data>
+  <data name="EnterKey" xml:space="preserve">
+    <value>回復キーを入力してください。</value>
+  </data>
+  <data name="UseAtLeast" xml:space="preserve">
+    <value>{0} 文字以上にしてください。</value>
+  </data>
+  <data name="PasswordsDontMatch" xml:space="preserve">
+    <value>パスワードが一致しません。</value>
+  </data>
+  <data name="OwnerTitle" xml:space="preserve">
+    <value>ドライブの所有者の確認</value>
+  </data>
+  <data name="OwnerIntro_Password" xml:space="preserve">
+    <value>Windows の起動後、{0} はロックが解除されたままになり、この PC を使う人ならだれでも開けるようになります。自分のドライブであることを示すため、パスワードまたは回復キーを入力してください。</value>
+  </data>
+  <data name="OwnerIntro_Key" xml:space="preserve">
+    <value>Windows の起動後、{0} はロックが解除されたままになり、この PC を使う人ならだれでも開けるようになります。自分のドライブであることを示すため、回復キーを入力してください。</value>
+  </data>
+  <data name="TurnOffTitle" xml:space="preserve">
+    <value>自動ロック解除をオフにする</value>
+  </data>
+  <data name="TurnOffButton" xml:space="preserve">
+    <value>自動ロック解除をオフにする(_T)</value>
+  </data>
+  <data name="TurnOff_App" xml:space="preserve">
+    <value>Windows の再起動後、{0} は、このアプリでパスワードを入力するか、回復キーを入力するまでロックされたままになります。それまでは、ドライブ内のファイルを使うプログラムが動作しないことがあります。</value>
+  </data>
+  <data name="TurnOff_PasswordOrKey" xml:space="preserve">
+    <value>Windows の再起動後、{0} は、パスワードまたは回復キーを入力するまでロックされたままになります。それまでは、ドライブ内のファイルを使うプログラムが動作しないことがあります。</value>
+  </data>
+  <data name="TurnOff_Password" xml:space="preserve">
+    <value>Windows の再起動後、{0} は、パスワードを入力するまでロックされたままになります。それまでは、ドライブ内のファイルを使うプログラムが動作しないことがあります。</value>
+  </data>
+  <data name="TurnOff_Key" xml:space="preserve">
+    <value>Windows の再起動後、{0} は、48 桁の回復キーを入力するまでロックされたままになります。それまでは、ドライブ内のファイルを使うプログラムが動作しないことがあります。</value>
+  </data>
+  <data name="TurnOff_Many" xml:space="preserve">
+    <value>Windows の再起動後、{0} は、ロックを解除するまでロックされたままになります。それまでは、ドライブ内のファイルを使うプログラムが動作しないことがあります。
+
+キーはドライブごとに異なります。キーがないドライブでは、中のデータすべてにアクセスできなくなります:</value>
+  </data>
+  <data name="AppPasswordNote" xml:space="preserve">
+    <value>パスワードはこのアプリでのみ使えます。回復キーも手元にあることを確認してください。</value>
+  </data>
+  <data name="NoPasswordNote" xml:space="preserve">
+    <value>パスワードがないため、ロックを解除する方法は回復キーだけです。</value>
+  </data>
+  <data name="Lose_PasswordOrKey" xml:space="preserve">
+    <value>パスワードも回復キーもない場合、ドライブ内のデータすべてにアクセスできなくなります。</value>
+  </data>
+  <data name="Lose_Password" xml:space="preserve">
+    <value>パスワードがない場合、ドライブ内のデータすべてにアクセスできなくなります。</value>
+  </data>
+  <data name="Lose_Key" xml:space="preserve">
+    <value>回復キーがない場合、ドライブ内のデータすべてにアクセスできなくなります。</value>
+  </data>
+  <data name="Opens_App" xml:space="preserve">
+    <value>このアプリでのパスワード、または回復キー</value>
+  </data>
+  <data name="Opens_PasswordOrKey" xml:space="preserve">
+    <value>パスワードまたは回復キー</value>
+  </data>
+  <data name="Opens_Password" xml:space="preserve">
+    <value>パスワード</value>
+  </data>
+  <data name="Opens_Key" xml:space="preserve">
+    <value>48 桁の回復キー</value>
+  </data>
+  <data name="DriveKey" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="DriveKeySaved" xml:space="preserve">
+    <value>{0} {1} (キー ID {2}、{3}に Microsoft アカウントへ保存)</value>
+  </data>
+  <data name="DriveKeyNotSaved" xml:space="preserve">
+    <value>{0} {1} (キー ID {2}、Microsoft アカウントへの保存記録なし)</value>
+  </data>
+  <data name="KeySaved" xml:space="preserve">
+    <value>{0}に、Windows が回復キーを Microsoft アカウントに保存しました。今も残っていることを確認してください:</value>
+  </data>
+  <data name="KeyNotSaved" xml:space="preserve">
+    <value>回復キーを Microsoft アカウントに保存した記録が Windows にありません。保存されているかどうかを確認してください:</value>
+  </data>
+  <data name="CheckKeys" xml:space="preserve">
+    <value>回復キーが保存されていることを確認してください:</value>
+  </data>
+  <data name="AccountLink" xml:space="preserve">
+    <value>Microsoft アカウントの回復キーを開く</value>
+  </data>
+  <data name="LookForKey" xml:space="preserve">
+    <value>次に、キー ID {0} を探してください。</value>
+  </data>
+  <data name="LookForKeys" xml:space="preserve">
+    <value>次に、それぞれのキー ID を探してください。</value>
+  </data>
+  <data name="ToContinue" xml:space="preserve">
+    <value>続行するには、次のとおり入力してください: {0}</value>
+  </data>
+  <data name="PhraseKey" xml:space="preserve">
+    <value>キーを持っています</value>
+  </data>
+  <data name="PhrasePassword" xml:space="preserve">
+    <value>パスワードを持っています</value>
+  </data>
+  <data name="PhraseKeys" xml:space="preserve">
+    <value>すべてのキーを持っています</value>
+  </data>
+  <data name="ServiceWillLock" xml:space="preserve">
+    <value>Windows Home では自動ロック解除をオフにできません。代わりに、Windows が起動するたび、またはだれかがサインインするたびに、BitLocker Manager サービスが {0} をロックします。</value>
+  </data>
+  <data name="AppWillLock" xml:space="preserve">
+    <value>Windows Home では自動ロック解除をオフにできません。代わりに、サインインするたびにこのアプリが {0} をロックします。そのために、[設定] の [Windows 起動時に実行] と [最小化して実行] をオンにします。</value>
+  </data>
+  <data name="WillAskForRights" xml:space="preserve">
+    <value>毎回、Windows から管理者権限を求められます。</value>
+  </data>
+  <data name="OthersFirst" xml:space="preserve">
+    <value>ほかの人が先にサインインした場合、その人はドライブの中身を開くことができます。</value>
+  </data>
+  <data name="OpenBriefly" xml:space="preserve">
+    <value>最初の数秒間は、Windows によってドライブのロックが解除されます。すでにプログラムがドライブを使っている場合は、ロックが解除されたままになります。</value>
+  </data>
+  <data name="WrongPassword" xml:space="preserve">
+    <value>パスワードが正しくありません。</value>
+  </data>
+  <data name="WrongKey" xml:space="preserve">
+    <value>回復キーがこのドライブのものと一致しません。</value>
+  </data>
+  <data name="NoKeyOnDrive" xml:space="preserve">
+    <value>このドライブには回復キーがありません。</value>
+  </data>
+  <data name="NoPasswordOnDrive" xml:space="preserve">
+    <value>このドライブにはパスワードがありません。48 桁の回復キーを試してください。</value>
+  </data>
+  <data name="SavedKeyOutdated" xml:space="preserve">
+    <value>パスワードは正しいですが、一緒に保存されている回復キーではこのドライブのロックを解除できなくなりました。現在の回復キーを使ってから、パスワードを設定し直してください。</value>
+  </data>
+  <data name="LooksLikeKey" xml:space="preserve">
+    <value>回復キーのようです。別のパスワードを指定してください。</value>
+  </data>
+  <data name="MistypedGroups" xml:space="preserve">
+    <value>回復キーの場合は、6 桁ずつ 8 つのグループに分けて入力してください。</value>
+  </data>
+  <data name="MistypedDigits" xml:space="preserve">
+    <value>回復キーは 48 桁ですが、入力されたのは {0} 桁です。</value>
+  </data>
+  <data name="EditionCantAdd" xml:space="preserve">
+    <value>このエディションの Windows では、ドライブにパスワードを追加できません。Windows Pro では追加できます。</value>
+  </data>
+  <data name="AppPasswordNeedsKey" xml:space="preserve">
+    <value>このドライブには回復キーがありません。このアプリ用のパスワードを設定するには、回復キーが必要です。</value>
+  </data>
+  <data name="KeyNotReturned" xml:space="preserve">
+    <value>Windows からドライブの回復キーを取得できませんでした。</value>
+  </data>
+  <data name="CantProveOwner" xml:space="preserve">
+    <value>このドライブにはパスワードも回復キーもないため、自分のドライブであることを確認できません。代わりに、Windows の [BitLocker の管理] を使ってください。</value>
+  </data>
+  <data name="EnterProof" xml:space="preserve">
+    <value>ドライブのパスワードまたは回復キーを入力してください。</value>
+  </data>
+  <data name="CantCheckPassword" xml:space="preserve">
+    <value>Windows がこのドライブのパスワードを確認できるのは、ロックされているときだけです。48 桁の回復キーを使うか、先にドライブをロックしてください。</value>
+  </data>
+  <data name="UseRecoveryKey" xml:space="preserve">
+    <value>このドライブの 48 桁の回復キーを使ってください。</value>
+  </data>
+  <data name="NoOtherWayIn" xml:space="preserve">
+    <value>このドライブにはパスワードも回復キーもないため、ロックを解除する方法は自動ロック解除だけです。</value>
+  </data>
+  <data name="SetPasswordFirst" xml:space="preserve">
+    <value>先にパスワードを設定してください。</value>
+  </data>
+  <data name="ChipFailed" xml:space="preserve">
+    <value>この PC のセキュリティ チップ (TPM) を使用できなかったため、パスワードは保存されませんでした: {0}</value>
+  </data>
+  <data name="PasswordNotSaved" xml:space="preserve">
+    <value>パスワードを保存できませんでした: {0}</value>
+  </data>
+  <data name="SavedPasswordUnreadable" xml:space="preserve">
+    <value>このドライブ用に保存されているパスワードを読み取れませんでした。48 桁の回復キーを使ってください。</value>
+  </data>
+  <data name="ChipCantOpen" xml:space="preserve">
+    <value>この PC のセキュリティ チップ (TPM) で、このドライブ用に保存されているパスワードを開けませんでした。48 桁の回復キーを使ってから、パスワードを設定し直してください。</value>
+  </data>
+  <data name="PasswordNotDeleted" xml:space="preserve">
+    <value>このアプリ用の古いパスワードを削除できませんでした: {0}</value>
+  </data>
+  <data name="NotEnoughMemory" xml:space="preserve">
+    <value>空きメモリが不足しているため、パスワードを確認できません。いくつかのプログラムを閉じてから、もう一度お試しください。</value>
+  </data>
+  <data name="DriveInUse" xml:space="preserve">
+    <value>ドライブは使用中です。ドライブ内の開いているファイルやウィンドウを閉じてから、もう一度お試しください。</value>
+  </data>
+  <data name="NeedsAdministrator" xml:space="preserve">
+    <value>BitLocker ドライブを管理するには、管理者権限が必要です。</value>
+  </data>
+  <data name="NotAvailable" xml:space="preserve">
+    <value>この PC では BitLocker を利用できません。</value>
+  </data>
+  <data name="Disconnected" xml:space="preserve">
+    <value>ドライブが接続されていません。</value>
+  </data>
+  <data name="WindowsFailed" xml:space="preserve">
+    <value>Windows が要求を完了できませんでした: {0}</value>
+  </data>
+  <data name="TaskSchedulerFailed" xml:space="preserve">
+    <value>タスク スケジューラで問題が発生しました: {0}</value>
+  </data>
+  <data name="OtherAccount" xml:space="preserve">
+    <value>別のアカウントで管理者権限を許可したため、このアプリを起動時に実行できません。そのアカウントでサインインするか、代わりにサービスをインストールしてください。</value>
+  </data>
+  <data name="StartupNotChanged" xml:space="preserve">
+    <value>[Windows 起動時に実行] を変更できませんでした: {0}</value>
+  </data>
+  <data name="LanguageNotSaved" xml:space="preserve">
+    <value>言語を保存できませんでした: {0}</value>
+  </data>
+  <data name="StartupListUnreadable" xml:space="preserve">
+    <value>起動時にロックするドライブの一覧を読み取れませんでした: {0}</value>
+  </data>
+  <data name="StartupListNotSaved" xml:space="preserve">
+    <value>起動時にロックするドライブの一覧を保存できませんでした: {0}</value>
+  </data>
+  <data name="ServiceImpostor" xml:space="preserve">
+    <value>別のプログラムが BitLocker Manager サービスになりすましているため、何も送信しませんでした。</value>
+  </data>
+  <data name="ServiceNoResponse" xml:space="preserve">
+    <value>BitLocker Manager サービスが応答しませんでした: {0}</value>
+  </data>
+  <data name="ServiceNotInstalled" xml:space="preserve">
+    <value>BitLocker Manager サービスがインストールされていません。</value>
+  </data>
+  <data name="ServiceNotRunning" xml:space="preserve">
+    <value>BitLocker Manager サービスが実行されていません。</value>
+  </data>
+  <data name="NotInstalledCopy" xml:space="preserve">
+    <value>これは、インストールされているアプリではありません。</value>
+  </data>
+  <data name="ServiceRefused" xml:space="preserve">
+    <value>BitLocker Manager サービスは、専用のアプリからの要求のみを受け付けます。</value>
+  </data>
+  <data name="SetupFailed" xml:space="preserve">
+    <value>BitLocker Manager サービスをセットアップできませんでした。
+
+{0}</value>
+  </data>
+  <data name="ServiceProblem" xml:space="preserve">
+    <value>BitLocker Manager サービスで問題が発生しました: {0}</value>
+  </data>
+  <data name="ServiceOutdated" xml:space="preserve">
+    <value>サービスがこの操作に対応していません。アプリをもう一度インストールしてください。</value>
+  </data>
+  <data name="AskStartService" xml:space="preserve">
+    <value>BitLocker Manager サービスが実行されていません。今すぐ開始しますか?</value>
+  </data>
+  <data name="AskReplace" xml:space="preserve">
+    <value>BitLocker Manager は既にインストールされています。サービスは、インストールされているアプリでのみ動作します。
+
+はい: インストールされているアプリとサービスを、このアプリで置き換えます。
+いいえ: インストールされているアプリを開きます。</value>
+  </data>
+  <data name="AskInstall" xml:space="preserve">
+    <value>BitLocker Manager サービスをインストールしますか?
+
+はい: インストールします。以後、アプリに管理者権限は必要ありません。
+いいえ: サービスなしで実行します。アプリには毎回、管理者権限が必要です。</value>
+  </data>
+  <data name="Crash" xml:space="preserve">
+    <value>予期しないエラーが発生したため、BitLocker Manager を終了します。ドライブの状態は変わりません。
+
+{0}
+
+この内容をコピーするには、Ctrl+C を押してください。詳細については、イベント ビューアーの [Windows ログ] &gt; [Application] を確認してください。</value>
+  </data>
+</root>

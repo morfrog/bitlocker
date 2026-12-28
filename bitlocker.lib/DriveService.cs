@@ -59,7 +59,7 @@ namespace BitLocker.Lib
 		{
 			Bitlocker.Drive drive = Find(deviceID);
 			if (password.Length < drive.MinimumPasswordLength)
-				throw new BitlockerException($"Use at least {drive.MinimumPasswordLength} characters.");
+				throw new BitlockerException(Strings.Get("UseAtLeast", drive.MinimumPasswordLength));
 			CheckOwner(drive, proof);
 			drive.SetPassword(password);
 		}
@@ -84,7 +84,7 @@ namespace BitLocker.Lib
 		private static Bitlocker.Drive Find(string deviceID)
 		{
 			return Bitlocker.GetDrives().FirstOrDefault(d => string.Equals(d.DeviceID, deviceID, StringComparison.OrdinalIgnoreCase))
-				?? throw new BitlockerException("The drive is no longer connected.");
+				?? throw new BitlockerException(Strings.Get("Disconnected"));
 		}
 	}
 }

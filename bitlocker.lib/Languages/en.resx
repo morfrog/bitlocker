@@ -1,0 +1,851 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Unlock" xml:space="preserve">
+    <value>_Unlock</value>
+    <comment>Main window. An underscore marks the letter that works with Alt. It must be different for each of these six: Unlock, PasswordLabel, Help, Settings, Lock, Refresh.</comment>
+  </data>
+  <data name="PasswordLabel" xml:space="preserve">
+    <value>_Password or recovery key:</value>
+    <comment>Main window. An underscore marks the letter that works with Alt. It must be different for each of these six: Unlock, PasswordLabel, Help, Settings, Lock, Refresh.</comment>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>_Help</value>
+    <comment>Main window. An underscore marks the letter that works with Alt. It must be different for each of these six: Unlock, PasswordLabel, Help, Settings, Lock, Refresh.</comment>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Sett_ings...</value>
+    <comment>Main window. An underscore marks the letter that works with Alt. It must be different for each of these six: Unlock, PasswordLabel, Help, Settings, Lock, Refresh.</comment>
+  </data>
+  <data name="Lock" xml:space="preserve">
+    <value>_Lock</value>
+    <comment>Main window. An underscore marks the letter that works with Alt. It must be different for each of these six: Unlock, PasswordLabel, Help, Settings, Lock, Refresh.</comment>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>_Refresh</value>
+    <comment>Main window. An underscore marks the letter that works with Alt. It must be different for each of these six: Unlock, PasswordLabel, Help, Settings, Lock, Refresh.</comment>
+  </data>
+  <data name="UnlockTip" xml:space="preserve">
+    <value>Unlocks the selected drives that are locked. Ctrl+L selects them all.</value>
+    <comment>Main window. An underscore marks the letter that works with Alt. It must be different for each of these six: Unlock, PasswordLabel, Help, Settings, Lock, Refresh.</comment>
+  </data>
+  <data name="ShowPassword" xml:space="preserve">
+    <value>Show password</value>
+    <comment>Main window. An underscore marks the letter that works with Alt. It must be different for each of these six: Unlock, PasswordLabel, Help, Settings, Lock, Refresh.</comment>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Message</value>
+    <comment>Main window. An underscore marks the letter that works with Alt. It must be different for each of these six: Unlock, PasswordLabel, Help, Settings, Lock, Refresh.</comment>
+  </data>
+  <data name="Drives" xml:space="preserve">
+    <value>Drives</value>
+    <comment>Main window. An underscore marks the letter that works with Alt. It must be different for each of these six: Unlock, PasswordLabel, Help, Settings, Lock, Refresh.</comment>
+  </data>
+  <data name="MoreForDrives" xml:space="preserve">
+    <value>More for the selected drives</value>
+    <comment>Main window. An underscore marks the letter that works with Alt. It must be different for each of these six: Unlock, PasswordLabel, Help, Settings, Lock, Refresh.</comment>
+  </data>
+  <data name="MoreHelp" xml:space="preserve">
+    <value>More help</value>
+    <comment>Main window. An underscore marks the letter that works with Alt. It must be different for each of these six: Unlock, PasswordLabel, Help, Settings, Lock, Refresh.</comment>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>_About...</value>
+    <comment>Main window. An underscore marks the letter that works with Alt. It must be different for each of these six: Unlock, PasswordLabel, Help, Settings, Lock, Refresh.</comment>
+  </data>
+  <data name="SetPasswordMenu" xml:space="preserve">
+    <value>_Set password...</value>
+    <comment>Menu items. They need different Alt letters. StopLocking takes the place of TurnOffMenu.</comment>
+  </data>
+  <data name="TurnOffMenu" xml:space="preserve">
+    <value>_Turn off auto-unlock...</value>
+    <comment>Menu items. They need different Alt letters. StopLocking takes the place of TurnOffMenu.</comment>
+  </data>
+  <data name="StopLocking" xml:space="preserve">
+    <value>S_top locking at startup</value>
+    <comment>Menu items. They need different Alt letters. StopLocking takes the place of TurnOffMenu.</comment>
+  </data>
+  <data name="ColumnDrive" xml:space="preserve">
+    <value>Drive</value>
+    <comment>Column headers. Keep these to about 14 characters.</comment>
+  </data>
+  <data name="ColumnSize" xml:space="preserve">
+    <value>Size</value>
+    <comment>Column headers. Keep these to about 14 characters.</comment>
+  </data>
+  <data name="ColumnStatus" xml:space="preserve">
+    <value>Status</value>
+    <comment>Column headers. Keep these to about 14 characters.</comment>
+  </data>
+  <data name="ColumnAutoUnlock" xml:space="preserve">
+    <value>Auto-unlock</value>
+    <comment>Column headers. Keep these to about 14 characters.</comment>
+  </data>
+  <data name="ColumnHasPassword" xml:space="preserve">
+    <value>Has Password</value>
+    <comment>Column headers. Keep these to about 14 characters.</comment>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>Filter</value>
+    <comment>Column headers. Keep these to about 14 characters.</comment>
+  </data>
+  <data name="FilterColumn" xml:space="preserve">
+    <value>Filter {0}</value>
+    <comment>Read out for the filter button. {0} is the column.</comment>
+  </data>
+  <data name="Blank" xml:space="preserve">
+    <value>(Blank)</value>
+    <comment>Read out for the filter button. {0} is the column.</comment>
+  </data>
+  <data name="ClearFilter" xml:space="preserve">
+    <value>_Clear filter</value>
+    <comment>Read out for the filter button. {0} is the column.</comment>
+  </data>
+  <data name="Locked" xml:space="preserve">
+    <value>Locked</value>
+    <comment>Status column. Keep these to about 26 characters.</comment>
+  </data>
+  <data name="UnlockedStatus" xml:space="preserve">
+    <value>Unlocked</value>
+    <comment>Status column. Keep these to about 26 characters.</comment>
+  </data>
+  <data name="UnlockedUnprotected" xml:space="preserve">
+    <value>Unlocked (protection off)</value>
+    <comment>Status column. Keep these to about 26 characters.</comment>
+  </data>
+  <data name="NotEncrypted" xml:space="preserve">
+    <value>Not encrypted</value>
+    <comment>Status column. Keep these to about 26 characters.</comment>
+  </data>
+  <data name="Encrypting" xml:space="preserve">
+    <value>Encrypting</value>
+    <comment>Status column. Keep these to about 26 characters.</comment>
+  </data>
+  <data name="Decrypting" xml:space="preserve">
+    <value>Decrypting</value>
+    <comment>Status column. Keep these to about 26 characters.</comment>
+  </data>
+  <data name="EncryptionPaused" xml:space="preserve">
+    <value>Encryption paused</value>
+    <comment>Status column. Keep these to about 26 characters.</comment>
+  </data>
+  <data name="DecryptionPaused" xml:space="preserve">
+    <value>Decryption paused</value>
+    <comment>Status column. Keep these to about 26 characters.</comment>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Unknown</value>
+    <comment>Status column. Keep these to about 26 characters.</comment>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>On</value>
+    <comment>Auto-unlock column. Keep these to about 17 characters.</comment>
+  </data>
+  <data name="LocksAtStartup" xml:space="preserve">
+    <value>Locks at startup</value>
+    <comment>Auto-unlock column. Keep these to about 17 characters.</comment>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Yes</value>
+    <comment>Has Password column. Keep these to about 18 characters.</comment>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>No</value>
+    <comment>Has Password column. Keep these to about 18 characters.</comment>
+  </data>
+  <data name="ThisAppOnly" xml:space="preserve">
+    <value>This app only</value>
+    <comment>Has Password column. Keep these to about 18 characters.</comment>
+  </data>
+  <data name="NoLetter" xml:space="preserve">
+    <value>(no letter)</value>
+    <comment>Has Password column. Keep these to about 18 characters.</comment>
+  </data>
+  <data name="Size_0" xml:space="preserve">
+    <value>{0} bytes</value>
+    <comment>Has Password column. Keep these to about 18 characters.</comment>
+  </data>
+  <data name="Size_1" xml:space="preserve">
+    <value>{0} KB</value>
+    <comment>Has Password column. Keep these to about 18 characters.</comment>
+  </data>
+  <data name="Size_2" xml:space="preserve">
+    <value>{0} MB</value>
+    <comment>Has Password column. Keep these to about 18 characters.</comment>
+  </data>
+  <data name="Size_3" xml:space="preserve">
+    <value>{0} GB</value>
+    <comment>Has Password column. Keep these to about 18 characters.</comment>
+  </data>
+  <data name="Size_4" xml:space="preserve">
+    <value>{0} TB</value>
+    <comment>Has Password column. Keep these to about 18 characters.</comment>
+  </data>
+  <data name="Size_5" xml:space="preserve">
+    <value>{0} PB</value>
+    <comment>Has Password column. Keep these to about 18 characters.</comment>
+  </data>
+  <data name="DateFormat" xml:space="preserve">
+    <value>d MMMM yyyy</value>
+    <comment>How to write a date, as a .NET date format.</comment>
+  </data>
+  <data name="ListSeparator" xml:space="preserve">
+    <value>, </value>
+    <comment>Goes between drive letters in a list.</comment>
+  </data>
+  <data name="ReadingDrives" xml:space="preserve">
+    <value>Reading drives...</value>
+    <comment>Shown while working. {0} is one or more drives.</comment>
+  </data>
+  <data name="LockingDrives" xml:space="preserve">
+    <value>Locking drives...</value>
+    <comment>Shown while working. {0} is one or more drives.</comment>
+  </data>
+  <data name="SavingSettings" xml:space="preserve">
+    <value>Saving settings...</value>
+    <comment>Shown while working. {0} is one or more drives.</comment>
+  </data>
+  <data name="UnlockingNames" xml:space="preserve">
+    <value>Unlocking {0}...</value>
+    <comment>Shown while working. {0} is one or more drives.</comment>
+  </data>
+  <data name="LockingNames" xml:space="preserve">
+    <value>Locking {0}...</value>
+    <comment>Shown while working. {0} is one or more drives.</comment>
+  </data>
+  <data name="ChangingNames" xml:space="preserve">
+    <value>Changing {0}...</value>
+    <comment>Shown while working. {0} is one or more drives.</comment>
+  </data>
+  <data name="TurningOffNames" xml:space="preserve">
+    <value>Turning off auto-unlock for {0}...</value>
+    <comment>Shown while working. {0} is one or more drives.</comment>
+  </data>
+  <data name="SettingPassword" xml:space="preserve">
+    <value>Setting a password for {0}...</value>
+    <comment>Shown while working. {0} is one or more drives.</comment>
+  </data>
+  <data name="RemovingPassword" xml:space="preserve">
+    <value>Removing the password for {0}...</value>
+    <comment>Shown while working. {0} is one or more drives.</comment>
+  </data>
+  <data name="Unlocked_One" xml:space="preserve">
+    <value>{0} is unlocked.</value>
+    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
+  </data>
+  <data name="Unlocked_Many" xml:space="preserve">
+    <value>{0} are unlocked.</value>
+    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
+  </data>
+  <data name="NowLocked_One" xml:space="preserve">
+    <value>{0} is locked.</value>
+    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
+  </data>
+  <data name="NowLocked_Many" xml:space="preserve">
+    <value>{0} are locked.</value>
+    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
+  </data>
+  <data name="StoppedLocking_One" xml:space="preserve">
+    <value>{0} is no longer locked when Windows starts, so auto-unlock will leave it open.</value>
+    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
+  </data>
+  <data name="StoppedLocking_Many" xml:space="preserve">
+    <value>{0} are no longer locked when Windows starts, so auto-unlock will leave them open.</value>
+    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
+  </data>
+  <data name="StaysLocked_One" xml:space="preserve">
+    <value>{0} is set to stay locked after a restart, but open for now.</value>
+    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
+  </data>
+  <data name="StaysLocked_Many" xml:space="preserve">
+    <value>{0} are set to stay locked after a restart, but open for now.</value>
+    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
+  </data>
+  <data name="AppLocks_One" xml:space="preserve">
+    <value>{0} is set to be locked by this app each time you sign in, because Windows Home can't turn off auto-unlock. Run at startup and Run minimised are now on in Settings.</value>
+    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
+  </data>
+  <data name="AppLocks_Many" xml:space="preserve">
+    <value>{0} are set to be locked by this app each time you sign in, because Windows Home can't turn off auto-unlock. Run at startup and Run minimised are now on in Settings.</value>
+    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
+  </data>
+  <data name="ServiceLocks_One" xml:space="preserve">
+    <value>{0} is set to be locked each time Windows starts, because Windows Home can't turn off auto-unlock.</value>
+    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
+  </data>
+  <data name="ServiceLocks_Many" xml:space="preserve">
+    <value>{0} are set to be locked each time Windows starts, because Windows Home can't turn off auto-unlock.</value>
+    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
+  </data>
+  <data name="StartupLockFailed_One" xml:space="preserve">
+    <value>{0} couldn't be locked when Windows started, because something was using it. Lock it now if you need to.</value>
+    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
+  </data>
+  <data name="StartupLockFailed_Many" xml:space="preserve">
+    <value>{0} couldn't be locked when Windows started, because something was using them. Lock them now if you need to.</value>
+    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
+  </data>
+  <data name="WontLock" xml:space="preserve">
+    <value>{0} won't be locked at startup until you turn on Run at startup in Settings.</value>
+    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
+  </data>
+  <data name="PasswordSet" xml:space="preserve">
+    <value>{0} now has a password.</value>
+    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
+  </data>
+  <data name="AppPasswordSet" xml:space="preserve">
+    <value>{0} now has a password that works in this app only. Keep its recovery key too.</value>
+    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
+  </data>
+  <data name="PasswordRemoved" xml:space="preserve">
+    <value>{0} no longer has a password in this app. Use its recovery key to unlock it.</value>
+    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
+  </data>
+  <data name="AskRemovePassword" xml:space="preserve">
+    <value>That's a recovery key, which already opens {0}.
+
+Remove the password this app saved for {0}? After that, you will need the recovery key every time.</value>
+    <comment>Questions. {0} is a drive.</comment>
+  </data>
+  <data name="AskSetPassword_HasKey" xml:space="preserve">
+    <value>{0} has no password. Without auto-unlock, you would need to type its 48-digit recovery key every time.
+
+Set a password first?</value>
+    <comment>Questions. {0} is a drive.</comment>
+  </data>
+  <data name="AskSetPassword_NoKey" xml:space="preserve">
+    <value>{0} has no password. Without auto-unlock, there would be no way to open it.
+
+Set a password first?</value>
+    <comment>Questions. {0} is a drive.</comment>
+  </data>
+  <data name="AskStopRunning" xml:space="preserve">
+    <value>This app needs to run at startup to lock {0}. If you turn it off, it will stop locking them.
+
+Turn it off anyway?</value>
+    <comment>Questions. {0} is a drive.</comment>
+  </data>
+  <data name="SelectADrive" xml:space="preserve">
+    <value>Select a drive first.</value>
+    <comment>Why a password can't be set, or what kind it will be.</comment>
+  </data>
+  <data name="SelectOneDrive" xml:space="preserve">
+    <value>Select one drive at a time.</value>
+    <comment>Why a password can't be set, or what kind it will be.</comment>
+  </data>
+  <data name="UnlockFirst" xml:space="preserve">
+    <value>Unlock the drive first.</value>
+    <comment>Why a password can't be set, or what kind it will be.</comment>
+  </data>
+  <data name="AppPasswordTip" xml:space="preserve">
+    <value>On Windows Home, the password works in this app only.</value>
+    <comment>Why a password can't be set, or what kind it will be.</comment>
+  </data>
+  <data name="HasWindowsPassword" xml:space="preserve">
+    <value>This drive already has a password set in Windows. To change it, use Manage BitLocker in Control Panel.</value>
+    <comment>Why a password can't be set, or what kind it will be.</comment>
+  </data>
+  <data name="CantSetHere" xml:space="preserve">
+    <value>This can't be set on the Windows drive, or on one that BitLocker isn't protecting yet.</value>
+    <comment>Why a password can't be set, or what kind it will be.</comment>
+  </data>
+  <data name="NeedsRecoveryKey" xml:space="preserve">
+    <value>On Windows Home, the drive needs a recovery key first.</value>
+    <comment>Why a password can't be set, or what kind it will be.</comment>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Settings</value>
+    <comment>Settings window. The three with an underscore need different Alt letters.</comment>
+  </data>
+  <data name="RunAtStartup" xml:space="preserve">
+    <value>_Run at startup</value>
+    <comment>Settings window. The three with an underscore need different Alt letters.</comment>
+  </data>
+  <data name="RunMinimised" xml:space="preserve">
+    <value>Run _minimised</value>
+    <comment>Settings window. The three with an underscore need different Alt letters.</comment>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>_Language:</value>
+    <comment>Settings window. The three with an underscore need different Alt letters.</comment>
+  </data>
+  <data name="WindowsLanguage" xml:space="preserve">
+    <value>Use Windows language ({0})</value>
+    <comment>{0} is the name of a language.</comment>
+  </data>
+  <data name="WontRun" xml:space="preserve">
+    <value>The app won't run at startup.</value>
+    <comment>{0} is the name of a language.</comment>
+  </data>
+  <data name="WillRun" xml:space="preserve">
+    <value>The app will run at startup.</value>
+    <comment>{0} is the name of a language.</comment>
+  </data>
+  <data name="WillRunMinimised" xml:space="preserve">
+    <value>The app will run at startup, minimised.</value>
+    <comment>{0} is the name of a language.</comment>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+    <comment>{0} is the name of a language.</comment>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+    <comment>{0} is the name of a language.</comment>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>_Close</value>
+    <comment>{0} is the name of a language.</comment>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>BitLocker Manager help</value>
+    <comment>Help and About windows.</comment>
+  </data>
+  <data name="HelpInEnglish" xml:space="preserve">
+    <value>This help is only available in English.</value>
+    <comment>Help and About windows.</comment>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>About BitLocker Manager</value>
+    <comment>Help and About windows.</comment>
+  </data>
+  <data name="AboutText" xml:space="preserve">
+    <value>Lists your BitLocker drives, and unlocks or locks several at once.</value>
+    <comment>Help and About windows.</comment>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>Version {0}</value>
+    <comment>Help and About windows.</comment>
+  </data>
+  <data name="Licence" xml:space="preserve">
+    <value>Free to use and share under the MIT License. Includes BDE Wrapper, also under the MIT License.</value>
+    <comment>Help and About windows.</comment>
+  </data>
+  <data name="SetPasswordTitle" xml:space="preserve">
+    <value>Set password</value>
+    <comment>Set password window. ProofLabel_, NewPasswordLabel, AgainLabel and SetPasswordButton need different Alt letters.</comment>
+  </data>
+  <data name="SetPasswordButton" xml:space="preserve">
+    <value>_Set password</value>
+    <comment>Set password window. ProofLabel_, NewPasswordLabel, AgainLabel and SetPasswordButton need different Alt letters.</comment>
+  </data>
+  <data name="NewPasswordLabel" xml:space="preserve">
+    <value>_New password (at least {0} characters):</value>
+    <comment>{0} is the smallest number of characters.</comment>
+  </data>
+  <data name="NewPassword" xml:space="preserve">
+    <value>New password</value>
+    <comment>{0} is the smallest number of characters.</comment>
+  </data>
+  <data name="AgainLabel" xml:space="preserve">
+    <value>_Type it again:</value>
+    <comment>{0} is the smallest number of characters.</comment>
+  </data>
+  <data name="Again" xml:space="preserve">
+    <value>Type it again</value>
+    <comment>{0} is the smallest number of characters.</comment>
+  </data>
+  <data name="SetPasswordIntro" xml:space="preserve">
+    <value>This password will unlock {0} from now on. Any recovery key it has will still work.</value>
+    <comment>{0} is the smallest number of characters.</comment>
+  </data>
+  <data name="SetAppPasswordIntro" xml:space="preserve">
+    <value>This password will unlock {0} in this app, on this PC. File Explorer and other PCs will still ask for its recovery key.
+
+Make sure you have the recovery key saved somewhere else (key ID {1}). If you forget this password, it's the only way in.</value>
+    <comment>{0} is a drive and {1} is a recovery key ID.</comment>
+  </data>
+  <data name="ProofLabel_PasswordOrKey" xml:space="preserve">
+    <value>_Current password or recovery key (key ID {0}):</value>
+    <comment>{0} is a recovery key ID.</comment>
+  </data>
+  <data name="ProofLabel_Password" xml:space="preserve">
+    <value>_Current password:</value>
+    <comment>{0} is a recovery key ID.</comment>
+  </data>
+  <data name="ProofLabel_Key" xml:space="preserve">
+    <value>_Recovery key (key ID {0}):</value>
+    <comment>{0} is a recovery key ID.</comment>
+  </data>
+  <data name="Proof" xml:space="preserve">
+    <value>Current password or recovery key</value>
+    <comment>{0} is a recovery key ID.</comment>
+  </data>
+  <data name="EnterPasswordOrKey" xml:space="preserve">
+    <value>Enter the current password or recovery key.</value>
+    <comment>{0} is a recovery key ID.</comment>
+  </data>
+  <data name="EnterKey" xml:space="preserve">
+    <value>Enter the recovery key.</value>
+    <comment>{0} is a recovery key ID.</comment>
+  </data>
+  <data name="UseAtLeast" xml:space="preserve">
+    <value>Use at least {0} characters.</value>
+    <comment>{0} is a recovery key ID.</comment>
+  </data>
+  <data name="PasswordsDontMatch" xml:space="preserve">
+    <value>The passwords don't match.</value>
+    <comment>{0} is a recovery key ID.</comment>
+  </data>
+  <data name="OwnerTitle" xml:space="preserve">
+    <value>Check it's your drive</value>
+    <comment>Window that checks who owns a drive.</comment>
+  </data>
+  <data name="OwnerIntro_Password" xml:space="preserve">
+    <value>{0} will stay open after Windows starts, for anyone using this PC. To show that it's your drive, enter its password or recovery key.</value>
+    <comment>Window that checks who owns a drive.</comment>
+  </data>
+  <data name="OwnerIntro_Key" xml:space="preserve">
+    <value>{0} will stay open after Windows starts, for anyone using this PC. To show that it's your drive, enter its recovery key.</value>
+    <comment>Window that checks who owns a drive.</comment>
+  </data>
+  <data name="TurnOffTitle" xml:space="preserve">
+    <value>Turn off auto-unlock</value>
+    <comment>Turn off auto-unlock window. {0} is a drive.</comment>
+  </data>
+  <data name="TurnOffButton" xml:space="preserve">
+    <value>_Turn off auto-unlock</value>
+    <comment>Turn off auto-unlock window. {0} is a drive.</comment>
+  </data>
+  <data name="TurnOff_App" xml:space="preserve">
+    <value>{0} will stay locked after Windows restarts until you enter its password in this app, or its recovery key. Programs that use files on it may not work until then.</value>
+    <comment>Turn off auto-unlock window. {0} is a drive.</comment>
+  </data>
+  <data name="TurnOff_PasswordOrKey" xml:space="preserve">
+    <value>{0} will stay locked after Windows restarts until you enter its password or recovery key. Programs that use files on it may not work until then.</value>
+    <comment>Turn off auto-unlock window. {0} is a drive.</comment>
+  </data>
+  <data name="TurnOff_Password" xml:space="preserve">
+    <value>{0} will stay locked after Windows restarts until you enter its password. Programs that use files on it may not work until then.</value>
+    <comment>Turn off auto-unlock window. {0} is a drive.</comment>
+  </data>
+  <data name="TurnOff_Key" xml:space="preserve">
+    <value>{0} will stay locked after Windows restarts until you enter its 48-digit recovery key. Programs that use files on it may not work until then.</value>
+    <comment>Turn off auto-unlock window. {0} is a drive.</comment>
+  </data>
+  <data name="TurnOff_Many" xml:space="preserve">
+    <value>{0} will stay locked after Windows restarts until you unlock them. Programs that use files on them may not work until then.
+
+Each drive has its own key. You will lose access to everything on any drive you don't have the key for:</value>
+    <comment>Turn off auto-unlock window. {0} is a drive.</comment>
+  </data>
+  <data name="AppPasswordNote" xml:space="preserve">
+    <value>Its password works in this app only, so make sure you have the recovery key as well.</value>
+    <comment>Turn off auto-unlock window. {0} is a drive.</comment>
+  </data>
+  <data name="NoPasswordNote" xml:space="preserve">
+    <value>It has no password, so the recovery key is the only way in.</value>
+    <comment>Turn off auto-unlock window. {0} is a drive.</comment>
+  </data>
+  <data name="Lose_PasswordOrKey" xml:space="preserve">
+    <value>If you don't have the password or recovery key, you will lose access to everything on the drive.</value>
+    <comment>Turn off auto-unlock window. {0} is a drive.</comment>
+  </data>
+  <data name="Lose_Password" xml:space="preserve">
+    <value>If you don't have the password, you will lose access to everything on the drive.</value>
+    <comment>Turn off auto-unlock window. {0} is a drive.</comment>
+  </data>
+  <data name="Lose_Key" xml:space="preserve">
+    <value>If you don't have the recovery key, you will lose access to everything on the drive.</value>
+    <comment>Turn off auto-unlock window. {0} is a drive.</comment>
+  </data>
+  <data name="Opens_App" xml:space="preserve">
+    <value>password in this app, or its recovery key</value>
+    <comment>What opens a drive, in a list like "E: password or recovery key".</comment>
+  </data>
+  <data name="Opens_PasswordOrKey" xml:space="preserve">
+    <value>password or recovery key</value>
+    <comment>What opens a drive, in a list like "E: password or recovery key".</comment>
+  </data>
+  <data name="Opens_Password" xml:space="preserve">
+    <value>password</value>
+    <comment>What opens a drive, in a list like "E: password or recovery key".</comment>
+  </data>
+  <data name="Opens_Key" xml:space="preserve">
+    <value>48-digit recovery key</value>
+    <comment>What opens a drive, in a list like "E: password or recovery key".</comment>
+  </data>
+  <data name="DriveKey" xml:space="preserve">
+    <value>{0} {1}</value>
+    <comment>{0} is a drive, {1} is one of the four above, {2} is a recovery key ID and {3} is a date.</comment>
+  </data>
+  <data name="DriveKeySaved" xml:space="preserve">
+    <value>{0} {1} (key ID {2}, saved to a Microsoft account on {3})</value>
+    <comment>{0} is a drive, {1} is one of the four above, {2} is a recovery key ID and {3} is a date.</comment>
+  </data>
+  <data name="DriveKeyNotSaved" xml:space="preserve">
+    <value>{0} {1} (key ID {2}, no record of being saved to a Microsoft account)</value>
+    <comment>{0} is a drive, {1} is one of the four above, {2} is a recovery key ID and {3} is a date.</comment>
+  </data>
+  <data name="KeySaved" xml:space="preserve">
+    <value>Windows saved its recovery key to a Microsoft account on {0}. Check it's still there:</value>
+    <comment>Before the link AccountLink. {0} is a date.</comment>
+  </data>
+  <data name="KeyNotSaved" xml:space="preserve">
+    <value>Windows has no record of saving its recovery key to a Microsoft account. Check whether it's there:</value>
+    <comment>Before the link AccountLink. {0} is a date.</comment>
+  </data>
+  <data name="CheckKeys" xml:space="preserve">
+    <value>Check the recovery keys are there:</value>
+    <comment>Before the link AccountLink. {0} is a date.</comment>
+  </data>
+  <data name="AccountLink" xml:space="preserve">
+    <value>Open your Microsoft account's recovery keys</value>
+    <comment>Before the link AccountLink. {0} is a date.</comment>
+  </data>
+  <data name="LookForKey" xml:space="preserve">
+    <value>and look for key ID {0}.</value>
+    <comment>After the link. {0} is a recovery key ID.</comment>
+  </data>
+  <data name="LookForKeys" xml:space="preserve">
+    <value>and look for each key ID.</value>
+    <comment>After the link. {0} is a recovery key ID.</comment>
+  </data>
+  <data name="ToContinue" xml:space="preserve">
+    <value>To continue, type: {0}</value>
+    <comment>{0} is one of the three phrases below, which the user has to type.</comment>
+  </data>
+  <data name="PhraseKey" xml:space="preserve">
+    <value>I have the key</value>
+    <comment>{0} is one of the three phrases below, which the user has to type.</comment>
+  </data>
+  <data name="PhrasePassword" xml:space="preserve">
+    <value>I have the password</value>
+    <comment>{0} is one of the three phrases below, which the user has to type.</comment>
+  </data>
+  <data name="PhraseKeys" xml:space="preserve">
+    <value>I have all the keys</value>
+    <comment>{0} is one of the three phrases below, which the user has to type.</comment>
+  </data>
+  <data name="ServiceWillLock" xml:space="preserve">
+    <value>Windows Home can't turn off auto-unlock. Instead, the BitLocker Manager service will lock {0} each time Windows starts or someone signs in.</value>
+    <comment>{0} is one or more drives.</comment>
+  </data>
+  <data name="AppWillLock" xml:space="preserve">
+    <value>Windows Home can't turn off auto-unlock. Instead, this app will lock {0} each time you sign in. To do that, it will turn on Run at startup and Run minimised in Settings.</value>
+    <comment>{0} is one or more drives.</comment>
+  </data>
+  <data name="WillAskForRights" xml:space="preserve">
+    <value>Windows will ask for administrator rights each time.</value>
+    <comment>{0} is one or more drives.</comment>
+  </data>
+  <data name="OthersFirst" xml:space="preserve">
+    <value>If someone else signs in first, they can open what's on it.</value>
+    <comment>{0} is one or more drives.</comment>
+  </data>
+  <data name="OpenBriefly" xml:space="preserve">
+    <value>Windows opens drives for a few seconds first, and a drive stays open if a program is already using it.</value>
+    <comment>{0} is one or more drives.</comment>
+  </data>
+  <data name="WrongPassword" xml:space="preserve">
+    <value>That password is incorrect.</value>
+    <comment>Errors about passwords and recovery keys.</comment>
+  </data>
+  <data name="WrongKey" xml:space="preserve">
+    <value>That recovery key doesn't match this drive.</value>
+    <comment>Errors about passwords and recovery keys.</comment>
+  </data>
+  <data name="NoKeyOnDrive" xml:space="preserve">
+    <value>This drive doesn't have a recovery key.</value>
+    <comment>Errors about passwords and recovery keys.</comment>
+  </data>
+  <data name="NoPasswordOnDrive" xml:space="preserve">
+    <value>This drive doesn't have a password. Try its 48-digit recovery key.</value>
+    <comment>Errors about passwords and recovery keys.</comment>
+  </data>
+  <data name="SavedKeyOutdated" xml:space="preserve">
+    <value>The password is right, but the recovery key saved with it no longer opens this drive. Use the current recovery key, then set the password again.</value>
+    <comment>Errors about passwords and recovery keys.</comment>
+  </data>
+  <data name="LooksLikeKey" xml:space="preserve">
+    <value>That looks like a recovery key. Choose a different password.</value>
+    <comment>Errors about passwords and recovery keys.</comment>
+  </data>
+  <data name="MistypedGroups" xml:space="preserve">
+    <value>If it's a recovery key, type it as eight groups of six digits.</value>
+    <comment>Errors about passwords and recovery keys.</comment>
+  </data>
+  <data name="MistypedDigits" xml:space="preserve">
+    <value>If it's a recovery key, it should have 48 digits, but this has {0}.</value>
+    <comment>Errors about passwords and recovery keys.</comment>
+  </data>
+  <data name="EditionCantAdd" xml:space="preserve">
+    <value>This edition of Windows can't add passwords to drives. Windows Pro can.</value>
+    <comment>Errors about passwords and recovery keys.</comment>
+  </data>
+  <data name="AppPasswordNeedsKey" xml:space="preserve">
+    <value>This drive has no recovery key, which a password for this app needs.</value>
+    <comment>Errors about passwords and recovery keys.</comment>
+  </data>
+  <data name="KeyNotReturned" xml:space="preserve">
+    <value>Windows didn't return the drive's recovery key.</value>
+    <comment>Errors about passwords and recovery keys.</comment>
+  </data>
+  <data name="CantProveOwner" xml:space="preserve">
+    <value>This drive has no password or recovery key, so nothing can show that it's yours. Use Manage BitLocker in Windows instead.</value>
+    <comment>Errors about passwords and recovery keys.</comment>
+  </data>
+  <data name="EnterProof" xml:space="preserve">
+    <value>Enter the drive's password or recovery key.</value>
+    <comment>Errors about passwords and recovery keys.</comment>
+  </data>
+  <data name="CantCheckPassword" xml:space="preserve">
+    <value>Windows can only check this drive's password while it's locked. Use its 48-digit recovery key, or lock it first.</value>
+    <comment>Errors about passwords and recovery keys.</comment>
+  </data>
+  <data name="UseRecoveryKey" xml:space="preserve">
+    <value>Use this drive's 48-digit recovery key.</value>
+    <comment>Errors about passwords and recovery keys.</comment>
+  </data>
+  <data name="NoOtherWayIn" xml:space="preserve">
+    <value>This drive has no password or recovery key, so auto-unlock is the only way to open it.</value>
+    <comment>Errors about passwords and recovery keys.</comment>
+  </data>
+  <data name="SetPasswordFirst" xml:space="preserve">
+    <value>Set a password first.</value>
+    <comment>Errors about passwords and recovery keys.</comment>
+  </data>
+  <data name="ChipFailed" xml:space="preserve">
+    <value>The password wasn't saved, because this PC's security chip (TPM) couldn't be used: {0}</value>
+    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+  </data>
+  <data name="PasswordNotSaved" xml:space="preserve">
+    <value>The password couldn't be saved: {0}</value>
+    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+  </data>
+  <data name="SavedPasswordUnreadable" xml:space="preserve">
+    <value>The password saved for this drive couldn't be read. Use its 48-digit recovery key.</value>
+    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+  </data>
+  <data name="ChipCantOpen" xml:space="preserve">
+    <value>This PC's security chip (TPM) couldn't open the password saved for this drive. Use its 48-digit recovery key, then set the password again.</value>
+    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+  </data>
+  <data name="PasswordNotDeleted" xml:space="preserve">
+    <value>The old password for this app couldn't be deleted: {0}</value>
+    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+  </data>
+  <data name="NotEnoughMemory" xml:space="preserve">
+    <value>There isn't enough free memory to check the password. Close some programs and try again.</value>
+    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+  </data>
+  <data name="DriveInUse" xml:space="preserve">
+    <value>The drive is in use. Close any files or windows open on it and try again.</value>
+    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+  </data>
+  <data name="NeedsAdministrator" xml:space="preserve">
+    <value>Administrator rights are needed to manage BitLocker drives.</value>
+    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+  </data>
+  <data name="NotAvailable" xml:space="preserve">
+    <value>BitLocker isn't available on this PC.</value>
+    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+  </data>
+  <data name="Disconnected" xml:space="preserve">
+    <value>The drive is no longer connected.</value>
+    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+  </data>
+  <data name="WindowsFailed" xml:space="preserve">
+    <value>Windows couldn't complete the request: {0}</value>
+    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+  </data>
+  <data name="TaskSchedulerFailed" xml:space="preserve">
+    <value>Task Scheduler had a problem: {0}</value>
+    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+  </data>
+  <data name="OtherAccount" xml:space="preserve">
+    <value>The app can't run at startup, because you gave administrator rights from a different account. Sign in to that account, or install the service instead.</value>
+    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+  </data>
+  <data name="StartupNotChanged" xml:space="preserve">
+    <value>Run at startup couldn't be changed: {0}</value>
+    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+  </data>
+  <data name="LanguageNotSaved" xml:space="preserve">
+    <value>The language couldn't be saved: {0}</value>
+    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+  </data>
+  <data name="StartupListUnreadable" xml:space="preserve">
+    <value>The list of drives to lock at startup couldn't be read: {0}</value>
+    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+  </data>
+  <data name="StartupListNotSaved" xml:space="preserve">
+    <value>The list of drives to lock at startup couldn't be saved: {0}</value>
+    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+  </data>
+  <data name="ServiceImpostor" xml:space="preserve">
+    <value>Another program is pretending to be the BitLocker Manager service, so nothing was sent to it.</value>
+    <comment>Errors about the service, which works in the background.</comment>
+  </data>
+  <data name="ServiceNoResponse" xml:space="preserve">
+    <value>The BitLocker Manager service didn't respond: {0}</value>
+    <comment>Errors about the service, which works in the background.</comment>
+  </data>
+  <data name="ServiceNotInstalled" xml:space="preserve">
+    <value>The BitLocker Manager service isn't installed.</value>
+    <comment>Errors about the service, which works in the background.</comment>
+  </data>
+  <data name="ServiceNotRunning" xml:space="preserve">
+    <value>The BitLocker Manager service isn't running.</value>
+    <comment>Errors about the service, which works in the background.</comment>
+  </data>
+  <data name="NotInstalledCopy" xml:space="preserve">
+    <value>This isn't the installed copy of the app.</value>
+    <comment>Errors about the service, which works in the background.</comment>
+  </data>
+  <data name="ServiceRefused" xml:space="preserve">
+    <value>The BitLocker Manager service only accepts requests from its own app.</value>
+    <comment>Errors about the service, which works in the background.</comment>
+  </data>
+  <data name="SetupFailed" xml:space="preserve">
+    <value>The BitLocker Manager service couldn't be set up.
+
+{0}</value>
+    <comment>Errors about the service, which works in the background.</comment>
+  </data>
+  <data name="ServiceProblem" xml:space="preserve">
+    <value>The BitLocker Manager service had a problem: {0}</value>
+    <comment>Errors about the service, which works in the background.</comment>
+  </data>
+  <data name="ServiceOutdated" xml:space="preserve">
+    <value>The service doesn't know how to do that. Install the app again.</value>
+    <comment>Errors about the service, which works in the background.</comment>
+  </data>
+  <data name="AskStartService" xml:space="preserve">
+    <value>The BitLocker Manager service isn't running. Start it now?</value>
+    <comment>Questions when the app opens. The message box has buttons for Yes, No and Cancel.</comment>
+  </data>
+  <data name="AskReplace" xml:space="preserve">
+    <value>BitLocker Manager is already installed, and its service only works with the installed app.
+
+Yes: replace the installed app and service with this copy.
+No: open the installed app.</value>
+    <comment>Questions when the app opens. The message box has buttons for Yes, No and Cancel.</comment>
+  </data>
+  <data name="AskInstall" xml:space="preserve">
+    <value>Install the BitLocker Manager service?
+
+Yes: install it. After that, the app doesn't need administrator rights.
+No: run without it. The app needs administrator rights every time.</value>
+    <comment>Questions when the app opens. The message box has buttons for Yes, No and Cancel.</comment>
+  </data>
+  <data name="Crash" xml:space="preserve">
+    <value>BitLocker Manager has to close because of an unexpected error. Your drives stay as they are.
+
+{0}
+
+Press Ctrl+C to copy this. For the full details, look in Event Viewer under Windows Logs &gt; Application.</value>
+    <comment>{0} is the technical details, in English.</comment>
+  </data>
+</root>

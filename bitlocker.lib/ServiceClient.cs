@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Globalization;
 using System.IO;
 using System.IO.Pipes;
 using System.Security.Principal;
@@ -62,6 +63,9 @@ namespace BitLocker.Lib
 
 		private Response Send(Request request)
 		{
+			// So that its messages can be shown as they are.
+			request.Language = UserLanguage.Current;
+			request.Formats = CultureInfo.CurrentCulture.Name;
 			Response response;
 			try
 			{
@@ -73,7 +77,7 @@ namespace BitLocker.Lib
 					pipe.Connect(ConnectTimeout);
 					// Another program could have made a pipe with this name first, to collect passwords.
 					if (InstalledService.GetServerProcessID(pipe.SafePipeHandle) != service)
-						throw new BitlockerException("Another program is pretending to be the BitLocker Manager service, so nothing was sent to it.");
+						throw new BitlockerException(Strings.Get("ServiceImpostor"));
 
 					response = Task.Run(async () =>
 					{
@@ -86,7 +90,7 @@ namespace BitLocker.Lib
 			}
 			catch (Exception ex) when (ex is IOException || ex is TimeoutException || ex is UnauthorizedAccessException || ex is Win32Exception)
 			{
-				throw new BitlockerException("The BitLocker Manager service didn't respond: " + ex.Message.Trim(), ex);
+				throw new BitlockerException(Strings.Get("ServiceNoResponse", ex.Message.Trim()), ex);
 			}
 			if (response.Error != null)
 				throw new BitlockerException(response.Error);
@@ -97,12 +101,12 @@ namespace BitLocker.Lib
 		{
 			int? id = InstalledService.GetProcessID();
 			if (id == null)
-				throw new ServiceUnavailableException("The BitLocker Manager service isn't installed.");
+				throw new ServiceUnavailableException(Strings.Get("ServiceNotInstalled"));
 			if (id == 0)
-				throw new ServiceUnavailableException("The BitLocker Manager service isn't running.");
+				throw new ServiceUnavailableException(Strings.Get("ServiceNotRunning"));
 			// The service refuses any other copy, so explain why before trying.
 			if (!InstalledService.IsInstalledCopy)
-				throw new ServiceUnavailableException("This isn't the installed copy of the app.");
+				throw new ServiceUnavailableException(Strings.Get("NotInstalledCopy"));
 			return id.Value;
 		}
 	}

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.IO;
 using System.Windows;
+using BitLocker.Lib;
 
 namespace Bitlocker
 {
@@ -20,6 +21,8 @@ namespace Bitlocker
 			InitializeComponent();
 			Contents = new MarkdownDocument(ReadHelp(), uri => _openLink(uri));
 			viewer.Document = Contents.Document;
+			if (UserLanguage.Current == UserLanguage.English)
+				textEnglish.Visibility = Visibility.Collapsed;
 		}
 
 		internal MarkdownDocument Contents { get; }

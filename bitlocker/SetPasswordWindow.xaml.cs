@@ -1,6 +1,7 @@
 ﻿using System.Security;
 using System.Windows;
 using Drive = BitLocker.Lib.DriveDetails;
+using BitLocker.Lib;
 
 namespace Bitlocker
 {
@@ -12,23 +13,24 @@ namespace Bitlocker
 		private readonly int _minimumLength;
 
 		private readonly bool _needsProof;
+		private readonly bool _hasPassword;
 
 		/// <param name="needsProof">Whether to ask for the current password or recovery key as well.</param>
 		public SetPasswordWindow(Drive drive, bool needsProof = false)
 		{
 			InitializeComponent();
 			_needsProof = needsProof;
+			_hasPassword = drive.HasPasswordOrAppPassword;
 			if (needsProof)
 			{
 				panelProof.Visibility = Visibility.Visible;
 				labelProof.Content = ConfirmOwnerWindow.DescribeProof(drive);
 			}
 			_minimumLength = drive.MinimumPasswordLength;
-			labelNew.Content = $"_New password (at least {_minimumLength} characters):";
+			labelNew.Content = Strings.Get("NewPasswordLabel", _minimumLength);
 			textIntro.Text = BitLocker.Lib.Bitlocker.EditionCanAddPasswords
-				? $"This password will unlock {drive.Name} from now on. Any recovery key it has will still work."
-				: $"This password will unlock {drive.Name} in this app, on this PC. File Explorer and other PCs will still ask for its recovery key." +
-					$"\n\nMake sure you have the recovery key saved somewhere else (key ID {drive.RecoveryKeyID}). If you forget this password, it's the only way in.";
+				? Strings.Get("SetPasswordIntro", drive.Name)
+				: Strings.Get("SetAppPasswordIntro", drive.Name, drive.RecoveryKeyID);
 		}
 
 		public SecureString Password => textNew.SecurePassword;
@@ -54,17 +56,17 @@ namespace Bitlocker
 			// A recovery key entered as the new password is its own proof.
 			if (_needsProof && textProof.SecurePassword.Length == 0 && !BitLocker.Lib.Bitlocker.IsRecoveryKey(textNew.Password))
 			{
-				textError.Text = "Enter the " + labelProof.Content.ToString().TrimStart('_').TrimEnd(':').ToLowerInvariant().Split('(')[0].Trim() + ".";
+				textError.Text = Strings.Get(_hasPassword ? "EnterPasswordOrKey" : "EnterKey");
 				textProof.FocusInput();
 			}
 			else if (textNew.SecurePassword.Length < _minimumLength)
 			{
-				textError.Text = $"Use at least {_minimumLength} characters.";
+				textError.Text = Strings.Get("UseAtLeast", _minimumLength);
 				textNew.FocusInput();
 			}
 			else if (textNew.Password != textAgain.Password)
 			{
-				textError.Text = "The passwords don't match.";
+				textError.Text = Strings.Get("PasswordsDontMatch");
 				textAgain.SelectAll();
 				textAgain.FocusInput();
 			}

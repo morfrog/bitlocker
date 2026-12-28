@@ -1,0 +1,648 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Unlock" xml:space="preserve">
+    <value>_Desbloquear</value>
+  </data>
+  <data name="PasswordLabel" xml:space="preserve">
+    <value>_Senha ou chave de recuperação:</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>_Ajuda</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>_Configurações...</value>
+  </data>
+  <data name="Lock" xml:space="preserve">
+    <value>_Bloquear</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>At_ualizar</value>
+  </data>
+  <data name="UnlockTip" xml:space="preserve">
+    <value>Desbloqueia as unidades selecionadas que estão bloqueadas. Ctrl+L seleciona todas elas.</value>
+  </data>
+  <data name="ShowPassword" xml:space="preserve">
+    <value>Mostrar senha</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Mensagem</value>
+  </data>
+  <data name="Drives" xml:space="preserve">
+    <value>Unidades</value>
+  </data>
+  <data name="MoreForDrives" xml:space="preserve">
+    <value>Mais opções para as unidades selecionadas</value>
+  </data>
+  <data name="MoreHelp" xml:space="preserve">
+    <value>Mais opções de ajuda</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>_Sobre...</value>
+  </data>
+  <data name="SetPasswordMenu" xml:space="preserve">
+    <value>Definir _senha...</value>
+  </data>
+  <data name="TurnOffMenu" xml:space="preserve">
+    <value>_Desativar desbloqueio automático...</value>
+  </data>
+  <data name="StopLocking" xml:space="preserve">
+    <value>_Parar de bloquear na inicialização</value>
+  </data>
+  <data name="ColumnDrive" xml:space="preserve">
+    <value>Unidade</value>
+  </data>
+  <data name="ColumnSize" xml:space="preserve">
+    <value>Tamanho</value>
+  </data>
+  <data name="ColumnStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="ColumnAutoUnlock" xml:space="preserve">
+    <value>Desbloq. auto.</value>
+  </data>
+  <data name="ColumnHasPassword" xml:space="preserve">
+    <value>Tem senha</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>Filtrar</value>
+  </data>
+  <data name="FilterColumn" xml:space="preserve">
+    <value>Filtrar {0}</value>
+  </data>
+  <data name="Blank" xml:space="preserve">
+    <value>(Em branco)</value>
+  </data>
+  <data name="ClearFilter" xml:space="preserve">
+    <value>_Limpar filtro</value>
+  </data>
+  <data name="Locked" xml:space="preserve">
+    <value>Bloqueada</value>
+  </data>
+  <data name="UnlockedStatus" xml:space="preserve">
+    <value>Desbloqueada</value>
+  </data>
+  <data name="UnlockedUnprotected" xml:space="preserve">
+    <value>Desbloqueada (sem proteção)</value>
+  </data>
+  <data name="NotEncrypted" xml:space="preserve">
+    <value>Não criptografada</value>
+  </data>
+  <data name="Encrypting" xml:space="preserve">
+    <value>Criptografando</value>
+  </data>
+  <data name="Decrypting" xml:space="preserve">
+    <value>Descriptografando</value>
+  </data>
+  <data name="EncryptionPaused" xml:space="preserve">
+    <value>Criptografia em pausa</value>
+  </data>
+  <data name="DecryptionPaused" xml:space="preserve">
+    <value>Descriptografia em pausa</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Desconhecido</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Ativado</value>
+  </data>
+  <data name="LocksAtStartup" xml:space="preserve">
+    <value>Bloq. ao iniciar</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Sim</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>Não</value>
+  </data>
+  <data name="ThisAppOnly" xml:space="preserve">
+    <value>Só neste app</value>
+  </data>
+  <data name="NoLetter" xml:space="preserve">
+    <value>(sem letra)</value>
+  </data>
+  <data name="Size_0" xml:space="preserve">
+    <value>{0} bytes</value>
+  </data>
+  <data name="Size_1" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="Size_2" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="Size_3" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="Size_4" xml:space="preserve">
+    <value>{0} TB</value>
+  </data>
+  <data name="Size_5" xml:space="preserve">
+    <value>{0} PB</value>
+  </data>
+  <data name="DateFormat" xml:space="preserve">
+    <value>d 'de' MMMM 'de' yyyy</value>
+  </data>
+  <data name="ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="ReadingDrives" xml:space="preserve">
+    <value>Lendo as unidades...</value>
+  </data>
+  <data name="LockingDrives" xml:space="preserve">
+    <value>Bloqueando as unidades...</value>
+  </data>
+  <data name="SavingSettings" xml:space="preserve">
+    <value>Salvando as configurações...</value>
+  </data>
+  <data name="UnlockingNames" xml:space="preserve">
+    <value>Desbloqueando {0}...</value>
+  </data>
+  <data name="LockingNames" xml:space="preserve">
+    <value>Bloqueando {0}...</value>
+  </data>
+  <data name="ChangingNames" xml:space="preserve">
+    <value>Alterando {0}...</value>
+  </data>
+  <data name="TurningOffNames" xml:space="preserve">
+    <value>Desativando o desbloqueio automático de {0}...</value>
+  </data>
+  <data name="SettingPassword" xml:space="preserve">
+    <value>Definindo uma senha para {0}...</value>
+  </data>
+  <data name="RemovingPassword" xml:space="preserve">
+    <value>Removendo a senha de {0}...</value>
+  </data>
+  <data name="Unlocked_One" xml:space="preserve">
+    <value>{0} está desbloqueada.</value>
+  </data>
+  <data name="Unlocked_Many" xml:space="preserve">
+    <value>{0} estão desbloqueadas.</value>
+  </data>
+  <data name="NowLocked_One" xml:space="preserve">
+    <value>{0} está bloqueada.</value>
+  </data>
+  <data name="NowLocked_Many" xml:space="preserve">
+    <value>{0} estão bloqueadas.</value>
+  </data>
+  <data name="StoppedLocking_One" xml:space="preserve">
+    <value>{0} não será mais bloqueada quando o Windows iniciar, então o desbloqueio automático a deixará aberta.</value>
+  </data>
+  <data name="StoppedLocking_Many" xml:space="preserve">
+    <value>{0} não serão mais bloqueadas quando o Windows iniciar, então o desbloqueio automático as deixará abertas.</value>
+  </data>
+  <data name="StaysLocked_One" xml:space="preserve">
+    <value>{0} ficará bloqueada após uma reinicialização, mas está aberta por enquanto.</value>
+  </data>
+  <data name="StaysLocked_Many" xml:space="preserve">
+    <value>{0} ficarão bloqueadas após uma reinicialização, mas estão abertas por enquanto.</value>
+  </data>
+  <data name="AppLocks_One" xml:space="preserve">
+    <value>{0} será bloqueada por este app sempre que você entrar no Windows, porque o Windows Home não consegue desativar o desbloqueio automático. “Executar na inicialização” e “Executar minimizado” agora estão ativados em Configurações.</value>
+  </data>
+  <data name="AppLocks_Many" xml:space="preserve">
+    <value>{0} serão bloqueadas por este app sempre que você entrar no Windows, porque o Windows Home não consegue desativar o desbloqueio automático. “Executar na inicialização” e “Executar minimizado” agora estão ativados em Configurações.</value>
+  </data>
+  <data name="ServiceLocks_One" xml:space="preserve">
+    <value>{0} será bloqueada sempre que o Windows iniciar, porque o Windows Home não consegue desativar o desbloqueio automático.</value>
+  </data>
+  <data name="ServiceLocks_Many" xml:space="preserve">
+    <value>{0} serão bloqueadas sempre que o Windows iniciar, porque o Windows Home não consegue desativar o desbloqueio automático.</value>
+  </data>
+  <data name="StartupLockFailed_One" xml:space="preserve">
+    <value>{0} não pôde ser bloqueada quando o Windows iniciou, porque estava em uso. Bloqueie-a agora, se precisar.</value>
+  </data>
+  <data name="StartupLockFailed_Many" xml:space="preserve">
+    <value>{0} não puderam ser bloqueadas quando o Windows iniciou, porque estavam em uso. Bloqueie-as agora, se precisar.</value>
+  </data>
+  <data name="WontLock" xml:space="preserve">
+    <value>O app não bloqueará {0} na inicialização até você ativar “Executar na inicialização” em Configurações.</value>
+  </data>
+  <data name="PasswordSet" xml:space="preserve">
+    <value>{0} agora tem uma senha.</value>
+  </data>
+  <data name="AppPasswordSet" xml:space="preserve">
+    <value>{0} agora tem uma senha que funciona somente neste app. Guarde também a chave de recuperação.</value>
+  </data>
+  <data name="PasswordRemoved" xml:space="preserve">
+    <value>{0} não tem mais uma senha neste app. Use a chave de recuperação para desbloqueá-la.</value>
+  </data>
+  <data name="AskRemovePassword" xml:space="preserve">
+    <value>Essa é uma chave de recuperação, que já abre {0}.
+
+Remover a senha que este app salvou para {0}? Depois disso, você precisará da chave de recuperação todas as vezes.</value>
+  </data>
+  <data name="AskSetPassword_HasKey" xml:space="preserve">
+    <value>{0} não tem senha. Sem o desbloqueio automático, você precisaria digitar a chave de recuperação de 48 dígitos todas as vezes.
+
+Definir uma senha primeiro?</value>
+  </data>
+  <data name="AskSetPassword_NoKey" xml:space="preserve">
+    <value>{0} não tem senha. Sem o desbloqueio automático, não haveria como abri-la.
+
+Definir uma senha primeiro?</value>
+  </data>
+  <data name="AskStopRunning" xml:space="preserve">
+    <value>Este app precisa ser executado na inicialização para bloquear {0}. Se você desativar essa opção, ele deixará de fazer esse bloqueio.
+
+Desativar mesmo assim?</value>
+  </data>
+  <data name="SelectADrive" xml:space="preserve">
+    <value>Selecione uma unidade primeiro.</value>
+  </data>
+  <data name="SelectOneDrive" xml:space="preserve">
+    <value>Selecione uma unidade por vez.</value>
+  </data>
+  <data name="UnlockFirst" xml:space="preserve">
+    <value>Desbloqueie a unidade primeiro.</value>
+  </data>
+  <data name="AppPasswordTip" xml:space="preserve">
+    <value>No Windows Home, a senha funciona somente neste app.</value>
+  </data>
+  <data name="HasWindowsPassword" xml:space="preserve">
+    <value>Esta unidade já tem uma senha definida no Windows. Para alterá-la, use Gerenciar BitLocker no Painel de Controle.</value>
+  </data>
+  <data name="CantSetHere" xml:space="preserve">
+    <value>Não é possível definir isso na unidade do Windows nem em uma unidade que o BitLocker ainda não esteja protegendo.</value>
+  </data>
+  <data name="NeedsRecoveryKey" xml:space="preserve">
+    <value>No Windows Home, a unidade precisa primeiro de uma chave de recuperação.</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="RunAtStartup" xml:space="preserve">
+    <value>_Executar na inicialização</value>
+  </data>
+  <data name="RunMinimised" xml:space="preserve">
+    <value>Executar _minimizado</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>_Idioma:</value>
+  </data>
+  <data name="WindowsLanguage" xml:space="preserve">
+    <value>Usar o idioma do Windows ({0})</value>
+  </data>
+  <data name="WontRun" xml:space="preserve">
+    <value>O app não será executado na inicialização.</value>
+  </data>
+  <data name="WillRun" xml:space="preserve">
+    <value>O app será executado na inicialização.</value>
+  </data>
+  <data name="WillRunMinimised" xml:space="preserve">
+    <value>O app será executado na inicialização, minimizado.</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>_Fechar</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Ajuda do BitLocker Manager</value>
+  </data>
+  <data name="HelpInEnglish" xml:space="preserve">
+    <value>Esta ajuda está disponível somente em inglês.</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Sobre o BitLocker Manager</value>
+  </data>
+  <data name="AboutText" xml:space="preserve">
+    <value>Lista suas unidades do BitLocker e desbloqueia ou bloqueia várias de uma vez.</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>Versão {0}</value>
+  </data>
+  <data name="Licence" xml:space="preserve">
+    <value>Livre para usar e compartilhar sob a Licença MIT. Inclui o BDE Wrapper, também sob a Licença MIT.</value>
+  </data>
+  <data name="SetPasswordTitle" xml:space="preserve">
+    <value>Definir senha</value>
+  </data>
+  <data name="SetPasswordButton" xml:space="preserve">
+    <value>Definir _senha</value>
+  </data>
+  <data name="NewPasswordLabel" xml:space="preserve">
+    <value>_Nova senha (pelo menos {0} caracteres):</value>
+  </data>
+  <data name="NewPassword" xml:space="preserve">
+    <value>Nova senha</value>
+  </data>
+  <data name="AgainLabel" xml:space="preserve">
+    <value>_Digite novamente:</value>
+  </data>
+  <data name="Again" xml:space="preserve">
+    <value>Digite novamente</value>
+  </data>
+  <data name="SetPasswordIntro" xml:space="preserve">
+    <value>Esta senha desbloqueará {0} de agora em diante. Se houver uma chave de recuperação, ela continuará funcionando.</value>
+  </data>
+  <data name="SetAppPasswordIntro" xml:space="preserve">
+    <value>Esta senha desbloqueará {0} neste app, neste PC. O Explorador de Arquivos e outros PCs ainda pedirão a chave de recuperação.
+
+Verifique se você tem a chave de recuperação salva em outro lugar (ID da chave {1}). Se você esquecer esta senha, a chave será a única forma de acesso.</value>
+  </data>
+  <data name="ProofLabel_PasswordOrKey" xml:space="preserve">
+    <value>Senha _atual ou chave de recuperação (ID da chave {0}):</value>
+  </data>
+  <data name="ProofLabel_Password" xml:space="preserve">
+    <value>Senha _atual:</value>
+  </data>
+  <data name="ProofLabel_Key" xml:space="preserve">
+    <value>_Chave de recuperação (ID da chave {0}):</value>
+  </data>
+  <data name="Proof" xml:space="preserve">
+    <value>Senha atual ou chave de recuperação</value>
+  </data>
+  <data name="EnterPasswordOrKey" xml:space="preserve">
+    <value>Insira a senha atual ou a chave de recuperação.</value>
+  </data>
+  <data name="EnterKey" xml:space="preserve">
+    <value>Insira a chave de recuperação.</value>
+  </data>
+  <data name="UseAtLeast" xml:space="preserve">
+    <value>Use pelo menos {0} caracteres.</value>
+  </data>
+  <data name="PasswordsDontMatch" xml:space="preserve">
+    <value>As senhas não coincidem.</value>
+  </data>
+  <data name="OwnerTitle" xml:space="preserve">
+    <value>Confirme que a unidade é sua</value>
+  </data>
+  <data name="OwnerIntro_Password" xml:space="preserve">
+    <value>{0} ficará aberta depois que o Windows iniciar, para qualquer pessoa que use este PC. Para mostrar que a unidade é sua, insira a senha ou a chave de recuperação dela.</value>
+  </data>
+  <data name="OwnerIntro_Key" xml:space="preserve">
+    <value>{0} ficará aberta depois que o Windows iniciar, para qualquer pessoa que use este PC. Para mostrar que a unidade é sua, insira a chave de recuperação dela.</value>
+  </data>
+  <data name="TurnOffTitle" xml:space="preserve">
+    <value>Desativar desbloqueio automático</value>
+  </data>
+  <data name="TurnOffButton" xml:space="preserve">
+    <value>_Desativar desbloqueio automático</value>
+  </data>
+  <data name="TurnOff_App" xml:space="preserve">
+    <value>{0} ficará bloqueada depois que o Windows reiniciar, até você inserir a senha dela neste app ou a chave de recuperação. Programas que usam arquivos dessa unidade podem não funcionar até lá.</value>
+  </data>
+  <data name="TurnOff_PasswordOrKey" xml:space="preserve">
+    <value>{0} ficará bloqueada depois que o Windows reiniciar, até você inserir a senha ou a chave de recuperação dela. Programas que usam arquivos dessa unidade podem não funcionar até lá.</value>
+  </data>
+  <data name="TurnOff_Password" xml:space="preserve">
+    <value>{0} ficará bloqueada depois que o Windows reiniciar, até você inserir a senha dela. Programas que usam arquivos dessa unidade podem não funcionar até lá.</value>
+  </data>
+  <data name="TurnOff_Key" xml:space="preserve">
+    <value>{0} ficará bloqueada depois que o Windows reiniciar, até você inserir a chave de recuperação de 48 dígitos dela. Programas que usam arquivos dessa unidade podem não funcionar até lá.</value>
+  </data>
+  <data name="TurnOff_Many" xml:space="preserve">
+    <value>{0} ficarão bloqueadas depois que o Windows reiniciar, até você desbloqueá-las. Programas que usam arquivos dessas unidades podem não funcionar até lá.
+
+Cada unidade tem sua própria chave. Você perderá o acesso a tudo o que estiver em qualquer unidade cuja chave você não tenha:</value>
+  </data>
+  <data name="AppPasswordNote" xml:space="preserve">
+    <value>A senha dela funciona somente neste app, então verifique se você também tem a chave de recuperação.</value>
+  </data>
+  <data name="NoPasswordNote" xml:space="preserve">
+    <value>Ela não tem senha, então a chave de recuperação é a única forma de acesso.</value>
+  </data>
+  <data name="Lose_PasswordOrKey" xml:space="preserve">
+    <value>Se você não tiver a senha nem a chave de recuperação, perderá o acesso a tudo o que está na unidade.</value>
+  </data>
+  <data name="Lose_Password" xml:space="preserve">
+    <value>Se você não tiver a senha, perderá o acesso a tudo o que está na unidade.</value>
+  </data>
+  <data name="Lose_Key" xml:space="preserve">
+    <value>Se você não tiver a chave de recuperação, perderá o acesso a tudo o que está na unidade.</value>
+  </data>
+  <data name="Opens_App" xml:space="preserve">
+    <value>senha neste app ou chave de recuperação</value>
+  </data>
+  <data name="Opens_PasswordOrKey" xml:space="preserve">
+    <value>senha ou chave de recuperação</value>
+  </data>
+  <data name="Opens_Password" xml:space="preserve">
+    <value>senha</value>
+  </data>
+  <data name="Opens_Key" xml:space="preserve">
+    <value>chave de recuperação de 48 dígitos</value>
+  </data>
+  <data name="DriveKey" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="DriveKeySaved" xml:space="preserve">
+    <value>{0} {1} (ID da chave {2}, chave salva em uma conta Microsoft em {3})</value>
+  </data>
+  <data name="DriveKeyNotSaved" xml:space="preserve">
+    <value>{0} {1} (ID da chave {2}, sem registro de que a chave foi salva em uma conta Microsoft)</value>
+  </data>
+  <data name="KeySaved" xml:space="preserve">
+    <value>O Windows salvou a chave de recuperação dela em uma conta Microsoft em {0}. Verifique se ela ainda está lá:</value>
+  </data>
+  <data name="KeyNotSaved" xml:space="preserve">
+    <value>O Windows não tem registro de ter salvado a chave de recuperação dela em uma conta Microsoft. Verifique se ela está lá:</value>
+  </data>
+  <data name="CheckKeys" xml:space="preserve">
+    <value>Verifique se as chaves de recuperação estão lá:</value>
+  </data>
+  <data name="AccountLink" xml:space="preserve">
+    <value>Abra as chaves de recuperação da sua conta Microsoft</value>
+  </data>
+  <data name="LookForKey" xml:space="preserve">
+    <value>e procure o ID da chave {0}.</value>
+  </data>
+  <data name="LookForKeys" xml:space="preserve">
+    <value>e procure o ID de cada chave.</value>
+  </data>
+  <data name="ToContinue" xml:space="preserve">
+    <value>Para continuar, digite: {0}</value>
+  </data>
+  <data name="PhraseKey" xml:space="preserve">
+    <value>Tenho a chave</value>
+  </data>
+  <data name="PhrasePassword" xml:space="preserve">
+    <value>Tenho a senha</value>
+  </data>
+  <data name="PhraseKeys" xml:space="preserve">
+    <value>Tenho todas as chaves</value>
+  </data>
+  <data name="ServiceWillLock" xml:space="preserve">
+    <value>O Windows Home não consegue desativar o desbloqueio automático. Em vez disso, o serviço do BitLocker Manager bloqueará {0} sempre que o Windows iniciar ou alguém entrar.</value>
+  </data>
+  <data name="AppWillLock" xml:space="preserve">
+    <value>O Windows Home não consegue desativar o desbloqueio automático. Em vez disso, este app bloqueará {0} sempre que você entrar no Windows. Para isso, ele ativará “Executar na inicialização” e “Executar minimizado” em Configurações.</value>
+  </data>
+  <data name="WillAskForRights" xml:space="preserve">
+    <value>O Windows pedirá direitos de administrador todas as vezes.</value>
+  </data>
+  <data name="OthersFirst" xml:space="preserve">
+    <value>Se outra pessoa entrar no Windows antes, ela poderá abrir o que está na unidade.</value>
+  </data>
+  <data name="OpenBriefly" xml:space="preserve">
+    <value>Primeiro, o Windows abre as unidades por alguns segundos, e uma unidade continuará aberta se um programa já a estiver usando.</value>
+  </data>
+  <data name="WrongPassword" xml:space="preserve">
+    <value>Essa senha está incorreta.</value>
+  </data>
+  <data name="WrongKey" xml:space="preserve">
+    <value>Essa chave de recuperação não corresponde a esta unidade.</value>
+  </data>
+  <data name="NoKeyOnDrive" xml:space="preserve">
+    <value>Esta unidade não tem uma chave de recuperação.</value>
+  </data>
+  <data name="NoPasswordOnDrive" xml:space="preserve">
+    <value>Esta unidade não tem uma senha. Tente a chave de recuperação de 48 dígitos.</value>
+  </data>
+  <data name="SavedKeyOutdated" xml:space="preserve">
+    <value>A senha está certa, mas a chave de recuperação salva com ela não abre mais esta unidade. Use a chave de recuperação atual e depois defina a senha novamente.</value>
+  </data>
+  <data name="LooksLikeKey" xml:space="preserve">
+    <value>Isso parece uma chave de recuperação. Escolha outra senha.</value>
+  </data>
+  <data name="MistypedGroups" xml:space="preserve">
+    <value>Se for uma chave de recuperação, digite-a em oito grupos de seis dígitos.</value>
+  </data>
+  <data name="MistypedDigits" xml:space="preserve">
+    <value>Se for uma chave de recuperação, ela deve ter 48 dígitos, mas esta tem {0}.</value>
+  </data>
+  <data name="EditionCantAdd" xml:space="preserve">
+    <value>Esta edição do Windows não consegue adicionar senhas a unidades. O Windows Pro consegue.</value>
+  </data>
+  <data name="AppPasswordNeedsKey" xml:space="preserve">
+    <value>Esta unidade não tem uma chave de recuperação, que é necessária para criar uma senha para este app.</value>
+  </data>
+  <data name="KeyNotReturned" xml:space="preserve">
+    <value>O Windows não retornou a chave de recuperação da unidade.</value>
+  </data>
+  <data name="CantProveOwner" xml:space="preserve">
+    <value>Esta unidade não tem senha nem chave de recuperação, então nada pode mostrar que ela é sua. Use Gerenciar BitLocker no Windows.</value>
+  </data>
+  <data name="EnterProof" xml:space="preserve">
+    <value>Insira a senha ou a chave de recuperação da unidade.</value>
+  </data>
+  <data name="CantCheckPassword" xml:space="preserve">
+    <value>O Windows só consegue verificar a senha desta unidade enquanto ela está bloqueada. Use a chave de recuperação de 48 dígitos ou bloqueie a unidade primeiro.</value>
+  </data>
+  <data name="UseRecoveryKey" xml:space="preserve">
+    <value>Use a chave de recuperação de 48 dígitos desta unidade.</value>
+  </data>
+  <data name="NoOtherWayIn" xml:space="preserve">
+    <value>Esta unidade não tem senha nem chave de recuperação, então o desbloqueio automático é a única forma de abri-la.</value>
+  </data>
+  <data name="SetPasswordFirst" xml:space="preserve">
+    <value>Defina uma senha primeiro.</value>
+  </data>
+  <data name="ChipFailed" xml:space="preserve">
+    <value>A senha não foi salva, porque não foi possível usar o chip de segurança (TPM) deste PC: {0}</value>
+  </data>
+  <data name="PasswordNotSaved" xml:space="preserve">
+    <value>Não foi possível salvar a senha: {0}</value>
+  </data>
+  <data name="SavedPasswordUnreadable" xml:space="preserve">
+    <value>Não foi possível ler a senha salva para esta unidade. Use a chave de recuperação de 48 dígitos.</value>
+  </data>
+  <data name="ChipCantOpen" xml:space="preserve">
+    <value>O chip de segurança (TPM) deste PC não conseguiu abrir a senha salva para esta unidade. Use a chave de recuperação de 48 dígitos e depois defina a senha novamente.</value>
+  </data>
+  <data name="PasswordNotDeleted" xml:space="preserve">
+    <value>Não foi possível excluir a senha antiga deste app: {0}</value>
+  </data>
+  <data name="NotEnoughMemory" xml:space="preserve">
+    <value>Não há memória livre suficiente para verificar a senha. Feche alguns programas e tente novamente.</value>
+  </data>
+  <data name="DriveInUse" xml:space="preserve">
+    <value>A unidade está em uso. Feche os arquivos ou janelas dela que estiverem abertos e tente novamente.</value>
+  </data>
+  <data name="NeedsAdministrator" xml:space="preserve">
+    <value>São necessários direitos de administrador para gerenciar unidades do BitLocker.</value>
+  </data>
+  <data name="NotAvailable" xml:space="preserve">
+    <value>O BitLocker não está disponível neste PC.</value>
+  </data>
+  <data name="Disconnected" xml:space="preserve">
+    <value>A unidade não está mais conectada.</value>
+  </data>
+  <data name="WindowsFailed" xml:space="preserve">
+    <value>O Windows não conseguiu concluir a solicitação: {0}</value>
+  </data>
+  <data name="TaskSchedulerFailed" xml:space="preserve">
+    <value>O Agendador de Tarefas teve um problema: {0}</value>
+  </data>
+  <data name="OtherAccount" xml:space="preserve">
+    <value>O app não pode ser executado na inicialização, porque você concedeu direitos de administrador usando outra conta. Entre nessa conta ou instale o serviço.</value>
+  </data>
+  <data name="StartupNotChanged" xml:space="preserve">
+    <value>Não foi possível alterar “Executar na inicialização”: {0}</value>
+  </data>
+  <data name="LanguageNotSaved" xml:space="preserve">
+    <value>Não foi possível salvar o idioma: {0}</value>
+  </data>
+  <data name="StartupListUnreadable" xml:space="preserve">
+    <value>Não foi possível ler a lista de unidades a bloquear na inicialização: {0}</value>
+  </data>
+  <data name="StartupListNotSaved" xml:space="preserve">
+    <value>Não foi possível salvar a lista de unidades a bloquear na inicialização: {0}</value>
+  </data>
+  <data name="ServiceImpostor" xml:space="preserve">
+    <value>Outro programa está se passando pelo serviço do BitLocker Manager, então nada foi enviado a ele.</value>
+  </data>
+  <data name="ServiceNoResponse" xml:space="preserve">
+    <value>O serviço do BitLocker Manager não respondeu: {0}</value>
+  </data>
+  <data name="ServiceNotInstalled" xml:space="preserve">
+    <value>O serviço do BitLocker Manager não está instalado.</value>
+  </data>
+  <data name="ServiceNotRunning" xml:space="preserve">
+    <value>O serviço do BitLocker Manager não está em execução.</value>
+  </data>
+  <data name="NotInstalledCopy" xml:space="preserve">
+    <value>Esta não é a cópia instalada do app.</value>
+  </data>
+  <data name="ServiceRefused" xml:space="preserve">
+    <value>O serviço do BitLocker Manager só aceita solicitações do próprio app.</value>
+  </data>
+  <data name="SetupFailed" xml:space="preserve">
+    <value>Não foi possível configurar o serviço BitLocker Manager.
+
+{0}</value>
+  </data>
+  <data name="ServiceProblem" xml:space="preserve">
+    <value>O serviço do BitLocker Manager teve um problema: {0}</value>
+  </data>
+  <data name="ServiceOutdated" xml:space="preserve">
+    <value>O serviço não sabe como fazer isso. Instale o app novamente.</value>
+  </data>
+  <data name="AskStartService" xml:space="preserve">
+    <value>O serviço do BitLocker Manager não está em execução. Iniciar agora?</value>
+  </data>
+  <data name="AskReplace" xml:space="preserve">
+    <value>O BitLocker Manager já está instalado, e o serviço dele só funciona com o app instalado.
+
+Sim: substituir o app e o serviço instalados por esta cópia.
+Não: abrir o app instalado.</value>
+  </data>
+  <data name="AskInstall" xml:space="preserve">
+    <value>Instalar o serviço do BitLocker Manager?
+
+Sim: instalar. Depois disso, o app não precisará de direitos de administrador.
+Não: executar sem ele. O app precisará de direitos de administrador todas as vezes.</value>
+  </data>
+  <data name="Crash" xml:space="preserve">
+    <value>O BitLocker Manager precisa ser fechado devido a um erro inesperado. Suas unidades continuam como estão.
+
+{0}
+
+Pressione Ctrl+C para copiar esta mensagem. Para ver todos os detalhes, procure no Visualizador de Eventos, em Logs do Windows &gt; Aplicativo.</value>
+  </data>
+</root>

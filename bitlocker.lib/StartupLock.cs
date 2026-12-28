@@ -147,7 +147,7 @@ namespace BitLocker.Lib
 			}
 			catch (Exception ex) when (ProtectedFolder.IsFileFailure(ex) || ex is XmlException)
 			{
-				throw new BitlockerException("The list of drives to lock at startup couldn't be read: " + ex.Message.Trim(), ex);
+				throw new BitlockerException(Strings.Get("StartupListUnreadable", ex.Message.Trim()), ex);
 			}
 		}
 
@@ -163,7 +163,7 @@ namespace BitLocker.Lib
 				}
 				catch (Exception ex) when (ProtectedFolder.IsFileFailure(ex))
 				{
-					throw new BitlockerException("The list of drives to lock at startup couldn't be saved: " + ex.Message.Trim(), ex);
+					throw new BitlockerException(Strings.Get("StartupListNotSaved", ex.Message.Trim()), ex);
 				}
 			}
 		}

@@ -59,6 +59,7 @@ namespace Bitlocker
 					return;
 				}
 
+				UserLanguage.Use(UserLanguage.Saved);
 				bool atStartup = args.Contains(Autostart.StartupOption);
 				bool minimised = args.Contains(Autostart.MinimisedOption);
 				string name = SingleInstance.GetName(Program);
@@ -69,7 +70,7 @@ namespace Bitlocker
 					app.Shutdown();
 				else
 				{
-					instance.Watch(window);
+					Watch(window, instance);
 					if (minimised)
 						window.WindowState = WindowState.Minimized;
 					window.Show();
@@ -80,6 +81,19 @@ namespace Bitlocker
 				MessageBox.Show(ex.Message, Title, MessageBoxButton.OK, MessageBoxImage.Error);
 				app.Shutdown(1);
 			}
+		}
+
+		private static void Watch(MainWindow window, SingleInstance instance)
+		{
+			instance.Watch(window);
+			window._languageChanged = () =>
+			{
+				UserLanguage.Use(UserLanguage.Saved);
+				MainWindow next = window.Reopen();
+				Watch(next, instance);
+				next.Show();
+				window.Close();
+			};
 		}
 
 		internal static LaunchMode Choose(int? serviceProcessID, bool isInstalledCopy, bool isAdministrator, bool standaloneInstalled,
@@ -134,14 +148,13 @@ namespace Bitlocker
 					return null;
 
 				case LaunchMode.AskToStartService:
-					if (Ask("The BitLocker Manager service isn't running. Start it now?", MessageBoxButton.OKCancel) == MessageBoxResult.OK)
+					if (Ask(Strings.Get("AskStartService"), MessageBoxButton.OKCancel) == MessageBoxResult.OK)
 						InstallService();
 					return null;
 
 				case LaunchMode.AskToReplaceInstalled:
 					MessageBoxResult replace = !File.Exists(ServiceProgram) ? MessageBoxResult.No
-						: Ask("BitLocker Manager is already installed, and its service only works with the installed app.\n\n" +
-							"Yes: replace the installed app and service with this copy.\nNo: open the installed app.", MessageBoxButton.YesNoCancel);
+						: Ask(Strings.Get("AskReplace"), MessageBoxButton.YesNoCancel);
 					if (replace == MessageBoxResult.Yes)
 						InstallService();
 					else if (replace == MessageBoxResult.No)
@@ -149,9 +162,7 @@ namespace Bitlocker
 					return null;
 
 				default:
-					MessageBoxResult install = Ask("Install the BitLocker Manager service?\n\n" +
-						"Yes: install it. After that, the app doesn't need administrator rights.\n" +
-						"No: run without it. The app needs administrator rights every time.", MessageBoxButton.YesNoCancel);
+					MessageBoxResult install = Ask(Strings.Get("AskInstall"), MessageBoxButton.YesNoCancel);
 					if (install == MessageBoxResult.Yes)
 						InstallService();
 					else if (install == MessageBoxResult.No)

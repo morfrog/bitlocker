@@ -67,7 +67,7 @@ namespace BitLocker.Lib
 		[DataMember]
 		public bool StartupLockFailed { get; protected set; }
 
-		public string AutoUnlockText => LocksAtStartup ? "Locks at startup" : AutoUnlock ? "On" : "";
+		public string AutoUnlockText => LocksAtStartup ? Strings.Get("LocksAtStartup") : AutoUnlock ? Strings.Get("On") : "";
 
 		/// <summary>Whether turning off auto-unlock has anything to do.</summary>
 		public bool CanDisableAutoUnlock => AutoUnlock && (Bitlocker.EditionCanDisableAutoUnlock || !LocksAtStartup);

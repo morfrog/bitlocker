@@ -103,10 +103,13 @@ namespace BitlockerService
 			}
 
 			Response response;
-			if (!_isOurApp(InstalledService.GetClientProcessID(pipe.SafePipeHandle)) || !Handshake.IsCorrect(_secret, challenge, request.Answer))
-				response = new Response { Error = "The BitLocker Manager service only accepts requests from its own app." };
-			else
-				response = Handle(request);
+			using (UserLanguage.UseHere(request.Language, request.Formats))
+			{
+				if (!_isOurApp(InstalledService.GetClientProcessID(pipe.SafePipeHandle)) || !Handshake.IsCorrect(_secret, challenge, request.Answer))
+					response = new Response { Error = Strings.Get("ServiceRefused") };
+				else
+					response = Handle(request);
+			}
 
 			using (var timeout = new CancellationTokenSource(MessageTimeout))
 			using (timeout.Token.Register(pipe.Dispose))
@@ -134,7 +137,7 @@ namespace BitlockerService
 				}
 				catch (Exception ex)
 				{
-					return new Response { Error = "The BitLocker Manager service had a problem: " + ex.Message };
+					return new Response { Error = Strings.Get("ServiceProblem", ex.Message) };
 				}
 			}
 		}
@@ -167,7 +170,7 @@ namespace BitlockerService
 					_drives.StopLockingAtStartup(request.DeviceID, request.Proof);
 					break;
 				default:
-					throw new BitlockerException("The service doesn't know how to do that. Install the app again.");
+					throw new BitlockerException(Strings.Get("ServiceOutdated"));
 			}
 			return response;
 		}

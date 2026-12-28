@@ -19,6 +19,7 @@ namespace BitLocker.Lib
 		{
 			Try(RemoveTasks);
 			Try(() => Autostart.RemoveForAllUsers(program));
+			Try(UserLanguage.RemoveForAllUsers);
 			if (!deletePasswords)
 				return;
 			Try(ProtectedFolder.Delete);

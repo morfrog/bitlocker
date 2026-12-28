@@ -58,6 +58,8 @@ namespace Bitlocker.Tests
 
 		private static SecureString Secure(string text) => new NetworkCredential("", text).SecurePassword;
 
+		public int LanguageChanges;
+
 		/// <summary>What to do with the settings. Returns whether to press OK.</summary>
 		public Func<SettingsWindow, bool> Settings;
 
@@ -65,6 +67,7 @@ namespace Bitlocker.Tests
 		{
 			Autostart = autostart ?? new FakeAutostart();
 			Window = window ?? new MainWindow(new BitLocker.Lib.DriveService(), Autostart);
+			Window._languageChanged = () => LanguageChanges++;
 			Window.WindowStartupLocation = WindowStartupLocation.Manual;
 			Window.Left = -5000;
 			Window.ShowInTaskbar = false;

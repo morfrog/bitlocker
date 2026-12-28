@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel;
+using BitLocker.Lib;
 using Drive = BitLocker.Lib.DriveDetails;
 
 namespace Bitlocker
@@ -33,6 +34,8 @@ namespace Bitlocker
 		}
 
 		public string HeaderText => Title + (Sort == null ? "" : Sort == ListSortDirection.Ascending ? " \u25B2" : " \u25BC");
+
+		public string FilterName => Strings.Get("FilterColumn", Title);
 
 		/// <summary>The values to show. Empty means there is no filter.</summary>
 		public HashSet<string> Allowed { get; } = new HashSet<string>();

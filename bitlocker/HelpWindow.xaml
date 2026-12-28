@@ -1,11 +1,14 @@
 ﻿<Window x:Class="Bitlocker.HelpWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="BitLocker Manager help" Width="620" Height="640" MinWidth="320" MinHeight="240" ShowInTaskbar="False"
+        xmlns:local="clr-namespace:Bitlocker"
+        Language="{local:TextLanguage}"
+        Title="{local:Text HelpTitle}" Width="620" Height="640" MinWidth="320" MinHeight="240" ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner">
     <DockPanel>
-        <Button x:Name="buttonClose" DockPanel.Dock="Bottom" Content="_Close" Width="80" Padding="3" Margin="12"
+        <Button x:Name="buttonClose" DockPanel.Dock="Bottom" Content="{local:Text Close}" MinWidth="80" Padding="8,3" Margin="12"
                 HorizontalAlignment="Right" IsCancel="True" Click="ButtonClose_Click"/>
+        <TextBlock x:Name="textEnglish" DockPanel.Dock="Top" Text="{local:Text HelpInEnglish}" TextWrapping="Wrap" Margin="12,12,12,0"/>
         <FlowDocumentScrollViewer x:Name="viewer" VerticalScrollBarVisibility="Auto" BorderBrush="LightGray" BorderThickness="0,0,0,1"/>
     </DockPanel>
 </Window>

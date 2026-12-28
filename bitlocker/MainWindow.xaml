@@ -2,14 +2,15 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Bitlocker"
-        Title="BitLocker Manager" Height="380" Width="610" MinHeight="300" MinWidth="610"
+        Language="{local:TextLanguage}"
+        Title="BitLocker Manager" Height="380" Width="630" MinHeight="300" MinWidth="630"
         Loaded="Window_Loaded" PreviewKeyDown="Window_PreviewKeyDown">
     <Window.Resources>
         <DataTemplate x:Key="columnHeader" DataType="{x:Type local:DriveColumn}">
             <DockPanel>
                 <Button DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="10" Content="&#xE71C;" Padding="3,2"
-                        Background="Transparent" BorderThickness="0" Focusable="False" ToolTip="Filter"
-                        AutomationProperties.Name="{Binding Title, StringFormat=Filter {0}}" Click="ButtonFilter_Click">
+                        Background="Transparent" BorderThickness="0" Focusable="False" ToolTip="{local:Text Filter}"
+                        AutomationProperties.Name="{Binding FilterName}" Click="ButtonFilter_Click">
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
                             <Setter Property="Foreground" Value="Gray"/>
@@ -36,7 +37,7 @@
 
         <ListView x:Name="listDrives" SelectionMode="Extended" SelectionChanged="ListDrives_SelectionChanged"
                   GridViewColumnHeader.Click="ColumnHeader_Click"
-                  AutomationProperties.Name="Drives">
+                  AutomationProperties.Name="{local:Text Drives}">
             <ListView.View>
                 <GridView x:Name="gridView" ColumnHeaderTemplate="{StaticResource columnHeader}">
                     <GridView.ColumnHeaderContainerStyle>
@@ -44,34 +45,34 @@
                             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
                         </Style>
                     </GridView.ColumnHeaderContainerStyle>
-                    <GridViewColumn Width="75" DisplayMemberBinding="{Binding Name}">
-                        <local:DriveColumn Title="Drive" TextProperty="Name" SortProperty="Name"/>
+                    <GridViewColumn Width="80" DisplayMemberBinding="{Binding Name}">
+                        <local:DriveColumn Title="{local:Text ColumnDrive}" TextProperty="Name" SortProperty="Name"/>
                     </GridViewColumn>
                     <GridViewColumn Width="80" DisplayMemberBinding="{Binding SizeText}">
-                        <local:DriveColumn Title="Size" TextProperty="SizeText" SortProperty="Size"/>
+                        <local:DriveColumn Title="{local:Text ColumnSize}" TextProperty="SizeText" SortProperty="Size"/>
                     </GridViewColumn>
                     <GridViewColumn Width="160" DisplayMemberBinding="{Binding Status}">
-                        <local:DriveColumn Title="Status" TextProperty="Status" SortProperty="Status"/>
+                        <local:DriveColumn Title="{local:Text ColumnStatus}" TextProperty="Status" SortProperty="Status"/>
                     </GridViewColumn>
-                    <GridViewColumn Width="110" DisplayMemberBinding="{Binding AutoUnlockText}">
-                        <local:DriveColumn Title="Auto-unlock" TextProperty="AutoUnlockText" SortProperty="AutoUnlockText"/>
+                    <GridViewColumn Width="118" DisplayMemberBinding="{Binding AutoUnlockText}">
+                        <local:DriveColumn Title="{local:Text ColumnAutoUnlock}" TextProperty="AutoUnlockText" SortProperty="AutoUnlockText"/>
                     </GridViewColumn>
                     <GridViewColumn Width="125" DisplayMemberBinding="{Binding HasPasswordText}">
-                        <local:DriveColumn Title="Has Password" TextProperty="HasPasswordText" SortProperty="HasPasswordText"/>
+                        <local:DriveColumn Title="{local:Text ColumnHasPassword}" TextProperty="HasPasswordText" SortProperty="HasPasswordText"/>
                     </GridViewColumn>
                 </GridView>
             </ListView.View>
         </ListView>
 
         <DockPanel Grid.Row="1" Margin="0,12,0,0">
-            <Button x:Name="buttonUnlock" DockPanel.Dock="Right" Content="_Unlock" Width="80" Margin="8,0,0,0"
+            <Button x:Name="buttonUnlock" DockPanel.Dock="Right" Content="{local:Text Unlock}" MinWidth="80" Padding="8,0" Margin="8,0,0,0"
                     IsDefault="True" Click="ButtonUnlock_Click"
-                    ToolTip="Unlocks the selected drives that are locked. Ctrl+L selects them all." ToolTipService.ShowOnDisabled="True"/>
+                    ToolTip="{local:Text UnlockTip}" ToolTipService.ShowOnDisabled="True"/>
             <ToggleButton x:Name="buttonReveal" DockPanel.Dock="Right" Width="30" Margin="4,0,0,0"
-                          FontFamily="Segoe MDL2 Assets" Content="&#xE7B3;" ToolTip="Show password"
-                          AutomationProperties.Name="Show password"
+                          FontFamily="Segoe MDL2 Assets" Content="&#xE7B3;" ToolTip="{local:Text ShowPassword}"
+                          AutomationProperties.Name="{local:Text ShowPassword}"
                           Checked="ButtonReveal_Changed" Unchecked="ButtonReveal_Changed"/>
-            <Label x:Name="labelPassword" Content="_Password or recovery key:" Target="{Binding ElementName=textPassword}" Padding="0,0,8,0"
+            <Label x:Name="labelPassword" Content="{local:Text PasswordLabel}" Target="{Binding ElementName=textPassword}" Padding="0,0,8,0"
                    VerticalAlignment="Center"/>
             <Grid>
                 <PasswordBox x:Name="textPassword" Padding="3" PasswordChanged="TextPassword_PasswordChanged"
@@ -86,7 +87,7 @@
 
         <!-- A text box so that messages can be selected and copied. -->
         <TextBox x:Name="textMessage" Grid.Row="2" MinHeight="32" TextWrapping="Wrap"
-                 IsReadOnly="True" BorderThickness="0" AutomationProperties.Name="Message"
+                 IsReadOnly="True" BorderThickness="0" AutomationProperties.Name="{local:Text Message}"
                  AutomationProperties.LiveSetting="Polite">
             <TextBox.Style>
                 <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
@@ -108,31 +109,31 @@
         </TextBox>
 
         <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Left">
-            <Button x:Name="buttonHelp" Content="_Help" Width="80" Padding="3" Click="ButtonHelp_Click"/>
+            <Button x:Name="buttonHelp" Content="{local:Text Help}" MinWidth="80" Padding="8,3" Click="ButtonHelp_Click"/>
             <Button x:Name="buttonHelpMenu" Width="22" Margin="-1,0,0,0" FontFamily="Segoe MDL2 Assets" FontSize="9" Content="&#xE70D;"
-                    ToolTip="More help" AutomationProperties.Name="More help" Click="ButtonMenu_Click">
+                    ToolTip="{local:Text MoreHelp}" AutomationProperties.Name="{local:Text MoreHelp}" Click="ButtonMenu_Click">
                 <Button.ContextMenu>
                     <ContextMenu Placement="Bottom" Opened="Menu_Opened" Closed="Menu_Closed">
-                        <MenuItem x:Name="menuAbout" Header="_About..." Click="MenuAbout_Click"/>
+                        <MenuItem x:Name="menuAbout" Header="{local:Text About}" Click="MenuAbout_Click"/>
                     </ContextMenu>
                 </Button.ContextMenu>
             </Button>
-            <Button x:Name="buttonSettings" Content="Sett_ings..." Width="80" Padding="3" Margin="8,0,0,0" Click="ButtonSettings_Click"/>
+            <Button x:Name="buttonSettings" Content="{local:Text Settings}" MinWidth="80" Padding="8,3" Margin="8,0,0,0" Click="ButtonSettings_Click"/>
         </StackPanel>
         <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
-            <Button x:Name="buttonLock" Content="_Lock" Width="80" Padding="3" Click="ButtonLock_Click"/>
+            <Button x:Name="buttonLock" Content="{local:Text Lock}" MinWidth="80" Padding="8,3" Click="ButtonLock_Click"/>
             <Button x:Name="buttonLockMenu" Width="22" Margin="-1,0,0,0" FontFamily="Segoe MDL2 Assets" FontSize="9" Content="&#xE70D;"
-                    ToolTip="More for the selected drives" AutomationProperties.Name="More for the selected drives" Click="ButtonMenu_Click">
+                    ToolTip="{local:Text MoreForDrives}" AutomationProperties.Name="{local:Text MoreForDrives}" Click="ButtonMenu_Click">
                 <Button.ContextMenu>
                     <ContextMenu Placement="Bottom" Opened="Menu_Opened" Closed="Menu_Closed">
-                        <MenuItem x:Name="menuSetPassword" Header="_Set password..." ToolTipService.ShowOnDisabled="True"
+                        <MenuItem x:Name="menuSetPassword" Header="{local:Text SetPasswordMenu}" ToolTipService.ShowOnDisabled="True"
                                   Click="MenuSetPassword_Click"/>
-                        <MenuItem x:Name="menuDisableAutoUnlock" Header="_Turn off auto-unlock..."
+                        <MenuItem x:Name="menuDisableAutoUnlock" Header="{local:Text TurnOffMenu}"
                                   Click="MenuDisableAutoUnlock_Click"/>
                     </ContextMenu>
                 </Button.ContextMenu>
             </Button>
-            <Button x:Name="buttonRefresh" Content="_Refresh" Width="80" Padding="3" Margin="8,0,0,0" Click="ButtonRefresh_Click"/>
+            <Button x:Name="buttonRefresh" Content="{local:Text Refresh}" MinWidth="80" Padding="8,3" Margin="8,0,0,0" Click="ButtonRefresh_Click"/>
         </StackPanel>
     </Grid>
 </Window>

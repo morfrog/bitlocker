@@ -56,8 +56,7 @@ namespace BitLocker.Lib
 			}
 			catch (Exception ex) when (IsChipFailure(ex))
 			{
-				throw new BitlockerException("The password wasn't saved, because this PC's security chip (TPM) couldn't be used: " +
-					ex.Message.Trim(), ex);
+				throw new BitlockerException(Strings.Get("ChipFailed", ex.Message.Trim()), ex);
 			}
 
 			byte[] iv, data, mac;
@@ -93,7 +92,7 @@ namespace BitLocker.Lib
 			}
 			catch (Exception ex) when (ProtectedFolder.IsFileFailure(ex))
 			{
-				throw new BitlockerException("The password couldn't be saved: " + ex.Message.Trim(), ex);
+				throw new BitlockerException(Strings.Get("PasswordNotSaved", ex.Message.Trim()), ex);
 			}
 		}
 
@@ -121,7 +120,7 @@ namespace BitLocker.Lib
 			catch (Exception ex) when (ProtectedFolder.IsFileFailure(ex) || ex is XmlException || ex is FormatException
 				|| ex is OverflowException || ex is ArgumentNullException)
 			{
-				throw new BitlockerException("The password saved for this drive couldn't be read. Use its 48-digit recovery key.", ex);
+				throw new BitlockerException(Strings.Get("SavedPasswordUnreadable"), ex);
 			}
 
 			byte[] pcSecret;
@@ -131,8 +130,7 @@ namespace BitLocker.Lib
 			}
 			catch (Exception ex) when (IsChipFailure(ex))
 			{
-				throw new BitlockerException("This PC's security chip (TPM) couldn't open the password saved for this drive. " +
-					"Use its 48-digit recovery key, then set the password again.", ex);
+				throw new BitlockerException(Strings.Get("ChipCantOpen"), ex);
 			}
 
 			DeriveKeys(password, salt, cost, pcSecret, out byte[] encryptionKey, out byte[] macKey);
@@ -161,7 +159,7 @@ namespace BitLocker.Lib
 			}
 			catch (Exception ex) when (ProtectedFolder.IsFileFailure(ex))
 			{
-				throw new BitlockerException("The old password for this app couldn't be deleted: " + ex.Message.Trim(), ex);
+				throw new BitlockerException(Strings.Get("PasswordNotDeleted", ex.Message.Trim()), ex);
 			}
 		}
 
@@ -202,7 +200,7 @@ namespace BitLocker.Lib
 			}
 			catch (OutOfMemoryException ex)
 			{
-				throw new BitlockerException("There isn't enough free memory to check the password. Close some programs and try again.", ex);
+				throw new BitlockerException(Strings.Get("NotEnoughMemory"), ex);
 			}
 			finally
 			{

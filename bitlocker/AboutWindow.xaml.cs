@@ -2,6 +2,7 @@
 using System.Reflection;
 using System.Windows;
 using System.Windows.Navigation;
+using BitLocker.Lib;
 
 namespace Bitlocker
 {
@@ -17,7 +18,7 @@ namespace Bitlocker
 		{
 			InitializeComponent();
 			Assembly app = typeof(AboutWindow).Assembly;
-			textVersion.Text = "Version " + app.GetName().Version.ToString(3);
+			textVersion.Text = Strings.Get("Version", app.GetName().Version.ToString(3));
 			textCopyright.Text = app.GetCustomAttribute<AssemblyCopyrightAttribute>().Copyright;
 		}
 

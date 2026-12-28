@@ -33,7 +33,7 @@ namespace BitLocker.Lib
 			{
 				_drive = drive;
 				DeviceID = drive.DeviceID;
-				Name = drive.DriveLetter ?? "(no letter)";
+				Name = drive.DriveLetter ?? Strings.Get("NoLetter");
 				Size = sizes.TryGetValue(DeviceID, out ulong size) ? size : (ulong?)null;
 				_startupLock = startupLocks.TryGetValue(DeviceID, out StartupLockState state) ? state : StartupLockState.Off;
 				LocksAtStartup = _startupLock != StartupLockState.Off;
@@ -42,7 +42,7 @@ namespace BitLocker.Lib
 				{
 					Locked = drive.LockStatus == LockedStatus.Locked;
 					StartupLockFailed = _startupLock == StartupLockState.Failed && !Locked;
-					Status = Locked ? "Locked" : DescribeUnlocked(drive);
+					Status = Locked ? Strings.Get("Locked") : DescribeUnlocked(drive);
 					CanLock = !Locked
 						&& !IsSystemDrive(drive.DriveLetter)
 						&& drive.ProtectionStatus == ProtectionStatus.ProtectionOn;
@@ -70,13 +70,13 @@ namespace BitLocker.Lib
 						RecoveryKeyBackedUp = backups.TryGetValue(key, out DateTime time) ? time : (DateTime?)null;
 						HasAppPassword = !HasPassword && _savedKey != null;
 						if (HasAppPassword)
-							HasPasswordText = "This app only";
+							HasPasswordText = Strings.Get("ThisAppOnly");
 					}
 				}
 				catch (Exception ex) when (ex is ArgumentException || IsWmiFailure(ex))
 				{
 					// One unreadable drive should not hide the others.
-					Status = Status ?? "Unknown";
+					Status = Status ?? Strings.Get("Unknown");
 				}
 			}
 
@@ -86,7 +86,7 @@ namespace BitLocker.Lib
 			public void Unlock(string passwordOrRecoveryKey)
 			{
 				string recoveryKey = NormalizeRecoveryKey(passwordOrRecoveryKey);
-				string incorrect = "That password is incorrect." + DescribeMistypedKey(passwordOrRecoveryKey);
+				string incorrect = Strings.Join(Strings.Get("WrongPassword"), DescribeMistypedKey(passwordOrRecoveryKey));
 				if (recoveryKey == null && _savedKey != null)
 				{
 					UnlockWithSavedKey(passwordOrRecoveryKey, incorrect);
@@ -103,12 +103,12 @@ namespace BitLocker.Lib
 						return;
 					case OperationResults.FVE_E_FAILED_AUTHENTICATION:
 						throw new BitlockerException(recoveryKey != null
-							? "That recovery key doesn't match this drive."
+							? Strings.Get("WrongKey")
 							: incorrect);
 					case OperationResults.FVE_E_PROTECTOR_NOT_FOUND:
 						throw new BitlockerException(recoveryKey != null
-							? "This drive doesn't have a recovery key."
-							: "This drive doesn't have a password. Try its 48-digit recovery key." + DescribeMistypedKey(passwordOrRecoveryKey));
+							? Strings.Get("NoKeyOnDrive")
+							: Strings.Join(Strings.Get("NoPasswordOnDrive"), DescribeMistypedKey(passwordOrRecoveryKey)));
 					default:
 						throw new BitlockerException(DescribeError(result));
 				}
@@ -125,8 +125,7 @@ namespace BitLocker.Lib
 
 				OperationResults result = Invoke(() => _drive.UnlockWithNumericalPassword(recoveryKey));
 				if (result == OperationResults.FVE_E_FAILED_AUTHENTICATION)
-					throw new BitlockerException("The password is right, but the recovery key saved with it no longer opens this drive. " +
-						"Use the current recovery key, then set the password again.");
+					throw new BitlockerException(Strings.Get("SavedKeyOutdated"));
 				if (result != OperationResults.S_OK)
 					throw new BitlockerException(DescribeError(result));
 			}
@@ -139,7 +138,7 @@ namespace BitLocker.Lib
 			{
 				// Unlock would mistake a password like this for a recovery key.
 				if (NormalizeRecoveryKey(password) != null)
-					throw new BitlockerException("That looks like a recovery key. Choose a different password.");
+					throw new BitlockerException(Strings.Get("LooksLikeKey"));
 
 				if (!EditionCanAddPasswords)
 				{
@@ -149,7 +148,7 @@ namespace BitLocker.Lib
 
 				OperationResults result = Invoke(() => _drive.ProtectKeyWithPassphrase(password, out _));
 				if (result == OperationResults.EditionNotSupported)
-					throw new BitlockerException("This edition of Windows can't add passwords to drives. Windows Pro can.");
+					throw new BitlockerException(Strings.Get("EditionCantAdd"));
 				if (result != OperationResults.S_OK)
 					throw new BitlockerException(DescribeError(result));
 				// The new password works everywhere, so the old one for this app should stop working.
@@ -160,7 +159,7 @@ namespace BitLocker.Lib
 			private void SaveRecoveryKey(string password)
 			{
 				if (!HasRecoveryKey)
-					throw new BitlockerException("This drive has no recovery key, which a password for this app needs.");
+					throw new BitlockerException(Strings.Get("AppPasswordNeedsKey"));
 
 				SavedKeys.Save(_recoveryKey, ReadRecoveryKey(_recoveryKey), password);
 			}
@@ -175,7 +174,7 @@ namespace BitLocker.Lib
 				});
 				if (result != OperationResults.S_OK)
 					throw new BitlockerException(DescribeError(result));
-				return NormalizeRecoveryKey(recoveryKey ?? "") ?? throw new BitlockerException("Windows didn't return the drive's recovery key.");
+				return NormalizeRecoveryKey(recoveryKey ?? "") ?? throw new BitlockerException(Strings.Get("KeyNotReturned"));
 			}
 
 			/// <summary>
@@ -184,9 +183,9 @@ namespace BitLocker.Lib
 			public void CheckOwner(string passwordOrRecoveryKey)
 			{
 				if (!HasPasswordOrAppPassword && !HasRecoveryKey)
-					throw new BitlockerException("This drive has no password or recovery key, so nothing can show that it's yours. Use Manage BitLocker in Windows instead.");
+					throw new BitlockerException(Strings.Get("CantProveOwner"));
 				if (string.IsNullOrEmpty(passwordOrRecoveryKey))
-					throw new BitlockerException("Enter the drive's password or recovery key.");
+					throw new BitlockerException(Strings.Get("EnterProof"));
 
 				if (Locked)
 				{
@@ -202,18 +201,16 @@ namespace BitLocker.Lib
 					List<Guid> keys = Invoke(() => _drive.KeyProtectors.Where(k => k.Type == KeyProtectorType.NumericalPassword)
 						.Select(k => Guid.Parse(k.VolumeKeyProtectorID)).ToList());
 					if (!keys.Any(k => ReadRecoveryKey(k) == recoveryKey))
-						throw new BitlockerException("That recovery key doesn't match this drive.");
+						throw new BitlockerException(Strings.Get("WrongKey"));
 				}
 				else if (HasAppPassword)
 				{
 					if (SavedKeys.Read(_savedKey.Value, passwordOrRecoveryKey) == null)
-						throw new BitlockerException("That password is incorrect." + DescribeMistypedKey(passwordOrRecoveryKey));
+						throw new BitlockerException(Strings.Join(Strings.Get("WrongPassword"), DescribeMistypedKey(passwordOrRecoveryKey)));
 				}
 				else
 				{
-					throw new BitlockerException((HasPassword
-						? "Windows can only check this drive's password while it's locked. Use its 48-digit recovery key, or lock it first."
-						: "Use this drive's 48-digit recovery key.") + DescribeMistypedKey(passwordOrRecoveryKey));
+					throw new BitlockerException(Strings.Join(Strings.Get(HasPassword ? "CantCheckPassword" : "UseRecoveryKey"), DescribeMistypedKey(passwordOrRecoveryKey)));
 				}
 			}
 
@@ -225,7 +222,7 @@ namespace BitLocker.Lib
 			public void RemoveAppPassword(string recoveryKey)
 			{
 				if (!IsRecoveryKey(recoveryKey))
-					throw new BitlockerException("Use this drive's 48-digit recovery key." + DescribeMistypedKey(recoveryKey ?? ""));
+					throw new BitlockerException(Strings.Join(Strings.Get("UseRecoveryKey"), DescribeMistypedKey(recoveryKey ?? "")));
 				CheckOwner(recoveryKey);
 				// Each recovery key could have its own.
 				foreach (Guid key in Invoke(() => _drive.KeyProtectors.Where(k => k.Type == KeyProtectorType.NumericalPassword)
@@ -241,8 +238,7 @@ namespace BitLocker.Lib
 			public bool DisableAutoUnlock()
 			{
 				if (!HasPassword && !HasRecoveryKey)
-					throw new BitlockerException("This drive has no password or recovery key, so auto-unlock is the only way to open it." +
-						(CanSetPassword ? " Set a password first." : ""));
+					throw new BitlockerException(Strings.Join(Strings.Get("NoOtherWayIn"), CanSetPassword ? Strings.Get("SetPasswordFirst") : ""));
 
 				OperationResults result = Invoke(() => _drive.DisableAutoUnlock());
 				if (result == OperationResults.EditionNotSupported)
@@ -273,7 +269,7 @@ namespace BitLocker.Lib
 			{
 				OperationResults result = Invoke(() => _drive.Lock(false));
 				if (result == OperationResults.E_ACCESSDENIED)
-					throw new BitlockerException("The drive is in use. Close any files or windows open on it and try again.");
+					throw new BitlockerException(Strings.Get("DriveInUse"));
 				if (result != OperationResults.S_OK)
 					throw new BitlockerException(DescribeError(result));
 			}
@@ -343,51 +339,51 @@ namespace BitLocker.Lib
 			if (digits < 30 || NormalizeRecoveryKey(text) != null || !Regex.IsMatch(text, @"\A[0-9\s-]+\z"))
 				return "";
 			return digits == 48
-				? " If it's a recovery key, type it as eight groups of six digits."
-				: $" If it's a recovery key, it should have 48 digits, but this has {digits}.";
+				? Strings.Get("MistypedGroups")
+				: Strings.Get("MistypedDigits", digits);
 		}
 
 		internal static string FormatSize(ulong bytes)
 		{
-			string[] units = { "bytes", "KB", "MB", "GB", "TB", "PB" };
+			const int largest = 5; // Petabytes
 			double value = bytes;
 			int unit = 0;
-			while (value >= 1024 && unit < units.Length - 1)
+			while (value >= 1024 && unit < largest)
 			{
 				value /= 1024;
 				unit++;
 			}
-			return value.ToString(value < 10 && unit > 0 ? "0.0" : "0") + " " + units[unit];
+			return Strings.Get("Size_" + unit, value.ToString(value < 10 && unit > 0 ? "0.0" : "0"));
 		}
 
 		private static string DescribeUnlocked(EncryptedDrive drive)
 		{
 			if (drive.GetConversionStatus(out ConversionStatus status) != OperationResults.S_OK)
-				return "Unknown";
+				return Strings.Get("Unknown");
 
 			switch (status)
 			{
-				case ConversionStatus.FullyDecrypted: return "Not encrypted";
-				case ConversionStatus.EncryptionInProgress: return "Encrypting";
-				case ConversionStatus.DecryptionInProgress: return "Decrypting";
-				case ConversionStatus.EncryptionPaused: return "Encryption paused";
-				case ConversionStatus.DecryptionPaused: return "Decryption paused";
+				case ConversionStatus.FullyDecrypted: return Strings.Get("NotEncrypted");
+				case ConversionStatus.EncryptionInProgress: return Strings.Get("Encrypting");
+				case ConversionStatus.DecryptionInProgress: return Strings.Get("Decrypting");
+				case ConversionStatus.EncryptionPaused: return Strings.Get("EncryptionPaused");
+				case ConversionStatus.DecryptionPaused: return Strings.Get("DecryptionPaused");
 				case ConversionStatus.FullyEncrypted:
 					return drive.ProtectionStatus == ProtectionStatus.ProtectionOn
-						? "Unlocked"
-						: "Unlocked (protection off)";
-				default: return "Unknown";
+						? Strings.Get("UnlockedStatus")
+						: Strings.Get("UnlockedUnprotected");
+				default: return Strings.Get("Unknown");
 			}
 		}
 
 		internal static string DescribeHasPassword(ICollection<KeyProtectorType> protectors)
 		{
 			if (protectors.Contains(KeyProtectorType.Passphrase))
-				return "Yes";
+				return Strings.Get("Yes");
 			// An unreadable protector is reported as unknown, and might be a password.
 			if (protectors.Count == 0 || protectors.Contains(KeyProtectorType.UnknownOrOtherProtectorType))
 				return "";
-			return "No";
+			return Strings.Get("No");
 		}
 
 		private static bool IsSystemDrive(string driveLetter)
@@ -469,12 +465,12 @@ namespace BitLocker.Lib
 			{
 				ManagementStatus? code = (ex as ManagementException)?.ErrorCode;
 				if (ex is UnauthorizedAccessException || code == ManagementStatus.AccessDenied)
-					throw new BitlockerException("Administrator rights are needed to manage BitLocker drives.", ex);
+					throw new BitlockerException(Strings.Get("NeedsAdministrator"), ex);
 				if (code == ManagementStatus.InvalidNamespace || code == ManagementStatus.InvalidClass)
-					throw new BitlockerException("BitLocker isn't available on this PC.", ex);
+					throw new BitlockerException(Strings.Get("NotAvailable"), ex);
 				if (code == ManagementStatus.NotFound)
-					throw new BitlockerException("The drive is no longer connected.", ex);
-				throw new BitlockerException("Windows couldn't complete the request: " + ex.Message.Trim(), ex);
+					throw new BitlockerException(Strings.Get("Disconnected"), ex);
+				throw new BitlockerException(Strings.Get("WindowsFailed", ex.Message.Trim()), ex);
 			}
 		}
 

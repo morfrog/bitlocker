@@ -1,0 +1,648 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Unlock" xml:space="preserve">
+    <value>解锁(_U)</value>
+  </data>
+  <data name="PasswordLabel" xml:space="preserve">
+    <value>密码或恢复密钥(_P):</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>帮助(_H)</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>设置(_I)...</value>
+  </data>
+  <data name="Lock" xml:space="preserve">
+    <value>锁定(_L)</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>刷新(_R)</value>
+  </data>
+  <data name="UnlockTip" xml:space="preserve">
+    <value>解锁所选驱动器中已锁定的驱动器。按 Ctrl+L 可选中所有已锁定的驱动器。</value>
+  </data>
+  <data name="ShowPassword" xml:space="preserve">
+    <value>显示密码</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>消息</value>
+  </data>
+  <data name="Drives" xml:space="preserve">
+    <value>驱动器</value>
+  </data>
+  <data name="MoreForDrives" xml:space="preserve">
+    <value>所选驱动器的更多选项</value>
+  </data>
+  <data name="MoreHelp" xml:space="preserve">
+    <value>更多帮助</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>关于(_A)...</value>
+  </data>
+  <data name="SetPasswordMenu" xml:space="preserve">
+    <value>设置密码(_S)...</value>
+  </data>
+  <data name="TurnOffMenu" xml:space="preserve">
+    <value>关闭自动解锁(_T)...</value>
+  </data>
+  <data name="StopLocking" xml:space="preserve">
+    <value>不再在启动时锁定(_T)</value>
+  </data>
+  <data name="ColumnDrive" xml:space="preserve">
+    <value>驱动器</value>
+  </data>
+  <data name="ColumnSize" xml:space="preserve">
+    <value>大小</value>
+  </data>
+  <data name="ColumnStatus" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="ColumnAutoUnlock" xml:space="preserve">
+    <value>自动解锁</value>
+  </data>
+  <data name="ColumnHasPassword" xml:space="preserve">
+    <value>有无密码</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>筛选</value>
+  </data>
+  <data name="FilterColumn" xml:space="preserve">
+    <value>筛选“{0}”</value>
+  </data>
+  <data name="Blank" xml:space="preserve">
+    <value>(空白)</value>
+  </data>
+  <data name="ClearFilter" xml:space="preserve">
+    <value>清除筛选(_C)</value>
+  </data>
+  <data name="Locked" xml:space="preserve">
+    <value>已锁定</value>
+  </data>
+  <data name="UnlockedStatus" xml:space="preserve">
+    <value>已解锁</value>
+  </data>
+  <data name="UnlockedUnprotected" xml:space="preserve">
+    <value>已解锁(保护已关闭)</value>
+  </data>
+  <data name="NotEncrypted" xml:space="preserve">
+    <value>未加密</value>
+  </data>
+  <data name="Encrypting" xml:space="preserve">
+    <value>正在加密</value>
+  </data>
+  <data name="Decrypting" xml:space="preserve">
+    <value>正在解密</value>
+  </data>
+  <data name="EncryptionPaused" xml:space="preserve">
+    <value>加密已暂停</value>
+  </data>
+  <data name="DecryptionPaused" xml:space="preserve">
+    <value>解密已暂停</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>开</value>
+  </data>
+  <data name="LocksAtStartup" xml:space="preserve">
+    <value>启动时锁定</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>有</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="ThisAppOnly" xml:space="preserve">
+    <value>仅限此应用</value>
+  </data>
+  <data name="NoLetter" xml:space="preserve">
+    <value>(无驱动器号)</value>
+  </data>
+  <data name="Size_0" xml:space="preserve">
+    <value>{0} 字节</value>
+  </data>
+  <data name="Size_1" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="Size_2" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="Size_3" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="Size_4" xml:space="preserve">
+    <value>{0} TB</value>
+  </data>
+  <data name="Size_5" xml:space="preserve">
+    <value>{0} PB</value>
+  </data>
+  <data name="DateFormat" xml:space="preserve">
+    <value>yyyy年M月d日</value>
+  </data>
+  <data name="ListSeparator" xml:space="preserve">
+    <value>、</value>
+  </data>
+  <data name="ReadingDrives" xml:space="preserve">
+    <value>正在读取驱动器...</value>
+  </data>
+  <data name="LockingDrives" xml:space="preserve">
+    <value>正在锁定驱动器...</value>
+  </data>
+  <data name="SavingSettings" xml:space="preserve">
+    <value>正在保存设置...</value>
+  </data>
+  <data name="UnlockingNames" xml:space="preserve">
+    <value>正在解锁 {0}...</value>
+  </data>
+  <data name="LockingNames" xml:space="preserve">
+    <value>正在锁定 {0}...</value>
+  </data>
+  <data name="ChangingNames" xml:space="preserve">
+    <value>正在更改 {0}...</value>
+  </data>
+  <data name="TurningOffNames" xml:space="preserve">
+    <value>正在关闭 {0} 的自动解锁...</value>
+  </data>
+  <data name="SettingPassword" xml:space="preserve">
+    <value>正在为 {0} 设置密码...</value>
+  </data>
+  <data name="RemovingPassword" xml:space="preserve">
+    <value>正在删除 {0} 的密码...</value>
+  </data>
+  <data name="Unlocked_One" xml:space="preserve">
+    <value>{0} 已解锁。</value>
+  </data>
+  <data name="Unlocked_Many" xml:space="preserve">
+    <value>{0} 均已解锁。</value>
+  </data>
+  <data name="NowLocked_One" xml:space="preserve">
+    <value>{0} 已锁定。</value>
+  </data>
+  <data name="NowLocked_Many" xml:space="preserve">
+    <value>{0} 均已锁定。</value>
+  </data>
+  <data name="StoppedLocking_One" xml:space="preserve">
+    <value>Windows 启动时将不再锁定 {0}，因此自动解锁会让它保持解锁状态。</value>
+  </data>
+  <data name="StoppedLocking_Many" xml:space="preserve">
+    <value>Windows 启动时将不再锁定 {0}，因此自动解锁会让它们保持解锁状态。</value>
+  </data>
+  <data name="StaysLocked_One" xml:space="preserve">
+    <value>{0} 已设为重启后保持锁定，但目前仍处于解锁状态。</value>
+  </data>
+  <data name="StaysLocked_Many" xml:space="preserve">
+    <value>{0} 均已设为重启后保持锁定，但目前仍处于解锁状态。</value>
+  </data>
+  <data name="AppLocks_One" xml:space="preserve">
+    <value>由于 Windows 家庭版无法关闭自动解锁，已设为每次登录时由此应用锁定 {0}。设置中的“开机时自动运行”和“运行时最小化”现已开启。</value>
+  </data>
+  <data name="AppLocks_Many" xml:space="preserve">
+    <value>由于 Windows 家庭版无法关闭自动解锁，已设为每次登录时由此应用锁定 {0}。设置中的“开机时自动运行”和“运行时最小化”现已开启。</value>
+  </data>
+  <data name="ServiceLocks_One" xml:space="preserve">
+    <value>由于 Windows 家庭版无法关闭自动解锁，已设为每次 Windows 启动时锁定 {0}。</value>
+  </data>
+  <data name="ServiceLocks_Many" xml:space="preserve">
+    <value>由于 Windows 家庭版无法关闭自动解锁，已设为每次 Windows 启动时锁定 {0}。</value>
+  </data>
+  <data name="StartupLockFailed_One" xml:space="preserve">
+    <value>Windows 启动时未能锁定 {0}，因为它正在被使用。如有需要，请立即锁定它。</value>
+  </data>
+  <data name="StartupLockFailed_Many" xml:space="preserve">
+    <value>Windows 启动时未能锁定 {0}，因为它们正在被使用。如有需要，请立即锁定它们。</value>
+  </data>
+  <data name="WontLock" xml:space="preserve">
+    <value>在设置中开启“开机时自动运行”之前，启动时不会锁定 {0}。</value>
+  </data>
+  <data name="PasswordSet" xml:space="preserve">
+    <value>{0} 现已设置密码。</value>
+  </data>
+  <data name="AppPasswordSet" xml:space="preserve">
+    <value>{0} 现已设置密码，该密码仅在此应用中有效。请同时保管好它的恢复密钥。</value>
+  </data>
+  <data name="PasswordRemoved" xml:space="preserve">
+    <value>{0} 在此应用中不再有密码。请使用它的恢复密钥解锁。</value>
+  </data>
+  <data name="AskRemovePassword" xml:space="preserve">
+    <value>你输入的是恢复密钥，它本来就能解锁 {0}。
+
+是否删除此应用为 {0} 保存的密码？删除后，每次都需要使用恢复密钥。</value>
+  </data>
+  <data name="AskSetPassword_HasKey" xml:space="preserve">
+    <value>{0} 没有密码。如果不使用自动解锁，你每次都需要输入它的 48 位恢复密钥。
+
+是否先设置密码？</value>
+  </data>
+  <data name="AskSetPassword_NoKey" xml:space="preserve">
+    <value>{0} 没有密码。如果不使用自动解锁，将无法打开它。
+
+是否先设置密码？</value>
+  </data>
+  <data name="AskStopRunning" xml:space="preserve">
+    <value>此应用需要在开机时运行，才能锁定 {0}。如果关闭此设置，将不再自动锁定。
+
+仍要关闭吗？</value>
+  </data>
+  <data name="SelectADrive" xml:space="preserve">
+    <value>请先选择一个驱动器。</value>
+  </data>
+  <data name="SelectOneDrive" xml:space="preserve">
+    <value>一次只能选择一个驱动器。</value>
+  </data>
+  <data name="UnlockFirst" xml:space="preserve">
+    <value>请先解锁该驱动器。</value>
+  </data>
+  <data name="AppPasswordTip" xml:space="preserve">
+    <value>在 Windows 家庭版上，密码仅在此应用中有效。</value>
+  </data>
+  <data name="HasWindowsPassword" xml:space="preserve">
+    <value>此驱动器已在 Windows 中设置了密码。若要更改，请使用控制面板中的“管理 BitLocker”。</value>
+  </data>
+  <data name="CantSetHere" xml:space="preserve">
+    <value>无法为 Windows 所在的驱动器或尚未受 BitLocker 保护的驱动器进行此设置。</value>
+  </data>
+  <data name="NeedsRecoveryKey" xml:space="preserve">
+    <value>在 Windows 家庭版上，驱动器需要先有恢复密钥。</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="RunAtStartup" xml:space="preserve">
+    <value>开机时自动运行(_R)</value>
+  </data>
+  <data name="RunMinimised" xml:space="preserve">
+    <value>运行时最小化(_M)</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>语言(_L):</value>
+  </data>
+  <data name="WindowsLanguage" xml:space="preserve">
+    <value>使用 Windows 语言({0})</value>
+  </data>
+  <data name="WontRun" xml:space="preserve">
+    <value>此应用不会在开机时运行。</value>
+  </data>
+  <data name="WillRun" xml:space="preserve">
+    <value>此应用将在开机时运行。</value>
+  </data>
+  <data name="WillRunMinimised" xml:space="preserve">
+    <value>此应用将在开机时以最小化方式运行。</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>关闭(_C)</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>BitLocker Manager 帮助</value>
+  </data>
+  <data name="HelpInEnglish" xml:space="preserve">
+    <value>此帮助仅提供英文版。</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>关于 BitLocker Manager</value>
+  </data>
+  <data name="AboutText" xml:space="preserve">
+    <value>列出你的 BitLocker 驱动器，并可一次解锁或锁定多个驱动器。</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>版本 {0}</value>
+  </data>
+  <data name="Licence" xml:space="preserve">
+    <value>根据 MIT 许可证，可免费使用和分享。包含同样采用 MIT 许可证的 BDE Wrapper。</value>
+  </data>
+  <data name="SetPasswordTitle" xml:space="preserve">
+    <value>设置密码</value>
+  </data>
+  <data name="SetPasswordButton" xml:space="preserve">
+    <value>设置密码(_S)</value>
+  </data>
+  <data name="NewPasswordLabel" xml:space="preserve">
+    <value>新密码(至少 {0} 个字符)(_N):</value>
+  </data>
+  <data name="NewPassword" xml:space="preserve">
+    <value>新密码</value>
+  </data>
+  <data name="AgainLabel" xml:space="preserve">
+    <value>再次输入新密码(_T):</value>
+  </data>
+  <data name="Again" xml:space="preserve">
+    <value>再次输入新密码</value>
+  </data>
+  <data name="SetPasswordIntro" xml:space="preserve">
+    <value>今后可使用此密码解锁 {0}。它已有的恢复密钥仍然有效。</value>
+  </data>
+  <data name="SetAppPasswordIntro" xml:space="preserve">
+    <value>此密码可在这台电脑上的此应用中解锁 {0}。文件资源管理器和其他电脑仍会要求输入它的恢复密钥。
+
+请确保已将恢复密钥保存在其他位置(密钥 ID {1})。如果忘记此密码，恢复密钥将是解锁的唯一方法。</value>
+  </data>
+  <data name="ProofLabel_PasswordOrKey" xml:space="preserve">
+    <value>当前密码或恢复密钥(密钥 ID {0})(_C):</value>
+  </data>
+  <data name="ProofLabel_Password" xml:space="preserve">
+    <value>当前密码(_C):</value>
+  </data>
+  <data name="ProofLabel_Key" xml:space="preserve">
+    <value>恢复密钥(密钥 ID {0})(_R):</value>
+  </data>
+  <data name="Proof" xml:space="preserve">
+    <value>当前密码或恢复密钥</value>
+  </data>
+  <data name="EnterPasswordOrKey" xml:space="preserve">
+    <value>请输入当前密码或恢复密钥。</value>
+  </data>
+  <data name="EnterKey" xml:space="preserve">
+    <value>请输入恢复密钥。</value>
+  </data>
+  <data name="UseAtLeast" xml:space="preserve">
+    <value>请至少使用 {0} 个字符。</value>
+  </data>
+  <data name="PasswordsDontMatch" xml:space="preserve">
+    <value>两次输入的密码不一致。</value>
+  </data>
+  <data name="OwnerTitle" xml:space="preserve">
+    <value>确认这是你的驱动器</value>
+  </data>
+  <data name="OwnerIntro_Password" xml:space="preserve">
+    <value>Windows 启动后，{0} 将保持解锁状态，使用这台电脑的任何人都能打开它。为证明这是你的驱动器，请输入它的密码或恢复密钥。</value>
+  </data>
+  <data name="OwnerIntro_Key" xml:space="preserve">
+    <value>Windows 启动后，{0} 将保持解锁状态，使用这台电脑的任何人都能打开它。为证明这是你的驱动器，请输入它的恢复密钥。</value>
+  </data>
+  <data name="TurnOffTitle" xml:space="preserve">
+    <value>关闭自动解锁</value>
+  </data>
+  <data name="TurnOffButton" xml:space="preserve">
+    <value>关闭自动解锁(_T)</value>
+  </data>
+  <data name="TurnOff_App" xml:space="preserve">
+    <value>Windows 重启后，{0} 将保持锁定，直到你在此应用中输入它的密码，或输入它的恢复密钥。在此之前，使用其中文件的程序可能无法正常工作。</value>
+  </data>
+  <data name="TurnOff_PasswordOrKey" xml:space="preserve">
+    <value>Windows 重启后，{0} 将保持锁定，直到你输入它的密码或恢复密钥。在此之前，使用其中文件的程序可能无法正常工作。</value>
+  </data>
+  <data name="TurnOff_Password" xml:space="preserve">
+    <value>Windows 重启后，{0} 将保持锁定，直到你输入它的密码。在此之前，使用其中文件的程序可能无法正常工作。</value>
+  </data>
+  <data name="TurnOff_Key" xml:space="preserve">
+    <value>Windows 重启后，{0} 将保持锁定，直到你输入它的 48 位恢复密钥。在此之前，使用其中文件的程序可能无法正常工作。</value>
+  </data>
+  <data name="TurnOff_Many" xml:space="preserve">
+    <value>Windows 重启后，{0} 将保持锁定，直到你将它们解锁。在此之前，使用其中文件的程序可能无法正常工作。
+
+每个驱动器都有各自的密钥。如果你没有某个驱动器的密钥，将无法再访问其中的任何内容。各驱动器所需的密钥如下:</value>
+  </data>
+  <data name="AppPasswordNote" xml:space="preserve">
+    <value>它的密码仅在此应用中有效，因此请确保你也有恢复密钥。</value>
+  </data>
+  <data name="NoPasswordNote" xml:space="preserve">
+    <value>它没有密码，因此恢复密钥是解锁的唯一方法。</value>
+  </data>
+  <data name="Lose_PasswordOrKey" xml:space="preserve">
+    <value>如果你既没有密码，也没有恢复密钥，将无法再访问该驱动器上的任何内容。</value>
+  </data>
+  <data name="Lose_Password" xml:space="preserve">
+    <value>如果你没有密码，将无法再访问该驱动器上的任何内容。</value>
+  </data>
+  <data name="Lose_Key" xml:space="preserve">
+    <value>如果你没有恢复密钥，将无法再访问该驱动器上的任何内容。</value>
+  </data>
+  <data name="Opens_App" xml:space="preserve">
+    <value>此应用中的密码，或恢复密钥</value>
+  </data>
+  <data name="Opens_PasswordOrKey" xml:space="preserve">
+    <value>密码或恢复密钥</value>
+  </data>
+  <data name="Opens_Password" xml:space="preserve">
+    <value>密码</value>
+  </data>
+  <data name="Opens_Key" xml:space="preserve">
+    <value>48 位恢复密钥</value>
+  </data>
+  <data name="DriveKey" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="DriveKeySaved" xml:space="preserve">
+    <value>{0} {1}(密钥 ID {2}，已于 {3}保存到 Microsoft 帐户)</value>
+  </data>
+  <data name="DriveKeyNotSaved" xml:space="preserve">
+    <value>{0} {1}(密钥 ID {2}，没有保存到 Microsoft 帐户的记录)</value>
+  </data>
+  <data name="KeySaved" xml:space="preserve">
+    <value>Windows 已于 {0}将它的恢复密钥保存到 Microsoft 帐户。请确认密钥仍在其中:</value>
+  </data>
+  <data name="KeyNotSaved" xml:space="preserve">
+    <value>Windows 没有将它的恢复密钥保存到 Microsoft 帐户的记录。请检查密钥是否在其中:</value>
+  </data>
+  <data name="CheckKeys" xml:space="preserve">
+    <value>请确认恢复密钥都在其中:</value>
+  </data>
+  <data name="AccountLink" xml:space="preserve">
+    <value>打开你的 Microsoft 帐户恢复密钥页面</value>
+  </data>
+  <data name="LookForKey" xml:space="preserve">
+    <value>然后查找密钥 ID {0}。</value>
+  </data>
+  <data name="LookForKeys" xml:space="preserve">
+    <value>然后查找每个密钥 ID。</value>
+  </data>
+  <data name="ToContinue" xml:space="preserve">
+    <value>若要继续，请输入: {0}</value>
+  </data>
+  <data name="PhraseKey" xml:space="preserve">
+    <value>我有密钥</value>
+  </data>
+  <data name="PhrasePassword" xml:space="preserve">
+    <value>我有密码</value>
+  </data>
+  <data name="PhraseKeys" xml:space="preserve">
+    <value>我有所有密钥</value>
+  </data>
+  <data name="ServiceWillLock" xml:space="preserve">
+    <value>Windows 家庭版无法关闭自动解锁。作为替代，BitLocker Manager 服务会在每次 Windows 启动或有人登录时锁定 {0}。</value>
+  </data>
+  <data name="AppWillLock" xml:space="preserve">
+    <value>Windows 家庭版无法关闭自动解锁。作为替代，此应用会在你每次登录时锁定 {0}。为此，它将在设置中开启“开机时自动运行”和“运行时最小化”。</value>
+  </data>
+  <data name="WillAskForRights" xml:space="preserve">
+    <value>Windows 每次都会请求管理员权限。</value>
+  </data>
+  <data name="OthersFirst" xml:space="preserve">
+    <value>如果其他人先登录，他们就能打开其中的内容。</value>
+  </data>
+  <data name="OpenBriefly" xml:space="preserve">
+    <value>Windows 会先将驱动器解锁几秒钟；如果已有程序正在使用某个驱动器，它将保持解锁状态。</value>
+  </data>
+  <data name="WrongPassword" xml:space="preserve">
+    <value>密码不正确。</value>
+  </data>
+  <data name="WrongKey" xml:space="preserve">
+    <value>该恢复密钥与此驱动器不匹配。</value>
+  </data>
+  <data name="NoKeyOnDrive" xml:space="preserve">
+    <value>此驱动器没有恢复密钥。</value>
+  </data>
+  <data name="NoPasswordOnDrive" xml:space="preserve">
+    <value>此驱动器没有密码。请尝试使用它的 48 位恢复密钥。</value>
+  </data>
+  <data name="SavedKeyOutdated" xml:space="preserve">
+    <value>密码正确，但随密码保存的恢复密钥已无法解锁此驱动器。请使用当前的恢复密钥，然后重新设置密码。</value>
+  </data>
+  <data name="LooksLikeKey" xml:space="preserve">
+    <value>这看起来像是恢复密钥。请选择其他密码。</value>
+  </data>
+  <data name="MistypedGroups" xml:space="preserve">
+    <value>如果这是恢复密钥，请按八组、每组六位数字的格式输入。</value>
+  </data>
+  <data name="MistypedDigits" xml:space="preserve">
+    <value>如果这是恢复密钥，应有 48 位数字，但输入的内容有 {0} 位。</value>
+  </data>
+  <data name="EditionCantAdd" xml:space="preserve">
+    <value>此版本的 Windows 无法为驱动器添加密码。Windows 专业版可以。</value>
+  </data>
+  <data name="AppPasswordNeedsKey" xml:space="preserve">
+    <value>此驱动器没有恢复密钥，而设置此应用的密码需要恢复密钥。</value>
+  </data>
+  <data name="KeyNotReturned" xml:space="preserve">
+    <value>Windows 未返回该驱动器的恢复密钥。</value>
+  </data>
+  <data name="CantProveOwner" xml:space="preserve">
+    <value>此驱动器没有密码或恢复密钥，因此无法证明它是你的。请改用 Windows 中的“管理 BitLocker”。</value>
+  </data>
+  <data name="EnterProof" xml:space="preserve">
+    <value>请输入该驱动器的密码或恢复密钥。</value>
+  </data>
+  <data name="CantCheckPassword" xml:space="preserve">
+    <value>Windows 只能在此驱动器锁定时验证它的密码。请使用它的 48 位恢复密钥，或先将它锁定。</value>
+  </data>
+  <data name="UseRecoveryKey" xml:space="preserve">
+    <value>请使用此驱动器的 48 位恢复密钥。</value>
+  </data>
+  <data name="NoOtherWayIn" xml:space="preserve">
+    <value>此驱动器没有密码或恢复密钥，因此自动解锁是打开它的唯一方法。</value>
+  </data>
+  <data name="SetPasswordFirst" xml:space="preserve">
+    <value>请先设置密码。</value>
+  </data>
+  <data name="ChipFailed" xml:space="preserve">
+    <value>密码未保存，因为无法使用这台电脑的安全芯片(TPM): {0}</value>
+  </data>
+  <data name="PasswordNotSaved" xml:space="preserve">
+    <value>无法保存密码: {0}</value>
+  </data>
+  <data name="SavedPasswordUnreadable" xml:space="preserve">
+    <value>无法读取为此驱动器保存的密码。请使用它的 48 位恢复密钥。</value>
+  </data>
+  <data name="ChipCantOpen" xml:space="preserve">
+    <value>这台电脑的安全芯片(TPM)无法打开为此驱动器保存的密码。请使用它的 48 位恢复密钥，然后重新设置密码。</value>
+  </data>
+  <data name="PasswordNotDeleted" xml:space="preserve">
+    <value>无法删除此应用的旧密码: {0}</value>
+  </data>
+  <data name="NotEnoughMemory" xml:space="preserve">
+    <value>可用内存不足，无法验证密码。请关闭一些程序，然后重试。</value>
+  </data>
+  <data name="DriveInUse" xml:space="preserve">
+    <value>该驱动器正在使用中。请关闭在其中打开的所有文件或窗口，然后重试。</value>
+  </data>
+  <data name="NeedsAdministrator" xml:space="preserve">
+    <value>管理 BitLocker 驱动器需要管理员权限。</value>
+  </data>
+  <data name="NotAvailable" xml:space="preserve">
+    <value>BitLocker 在这台电脑上不可用。</value>
+  </data>
+  <data name="Disconnected" xml:space="preserve">
+    <value>该驱动器已断开连接。</value>
+  </data>
+  <data name="WindowsFailed" xml:space="preserve">
+    <value>Windows 无法完成请求: {0}</value>
+  </data>
+  <data name="TaskSchedulerFailed" xml:space="preserve">
+    <value>任务计划程序出现问题: {0}</value>
+  </data>
+  <data name="OtherAccount" xml:space="preserve">
+    <value>此应用无法在开机时运行，因为你是使用其他帐户授予管理员权限的。请登录到该帐户，或改为安装服务。</value>
+  </data>
+  <data name="StartupNotChanged" xml:space="preserve">
+    <value>无法更改“开机时自动运行”: {0}</value>
+  </data>
+  <data name="LanguageNotSaved" xml:space="preserve">
+    <value>无法保存语言设置: {0}</value>
+  </data>
+  <data name="StartupListUnreadable" xml:space="preserve">
+    <value>无法读取启动时要锁定的驱动器列表: {0}</value>
+  </data>
+  <data name="StartupListNotSaved" xml:space="preserve">
+    <value>无法保存启动时要锁定的驱动器列表: {0}</value>
+  </data>
+  <data name="ServiceImpostor" xml:space="preserve">
+    <value>有其他程序在冒充 BitLocker Manager 服务，因此未向它发送任何内容。</value>
+  </data>
+  <data name="ServiceNoResponse" xml:space="preserve">
+    <value>BitLocker Manager 服务没有响应: {0}</value>
+  </data>
+  <data name="ServiceNotInstalled" xml:space="preserve">
+    <value>未安装 BitLocker Manager 服务。</value>
+  </data>
+  <data name="ServiceNotRunning" xml:space="preserve">
+    <value>BitLocker Manager 服务未运行。</value>
+  </data>
+  <data name="NotInstalledCopy" xml:space="preserve">
+    <value>当前运行的不是已安装的应用。</value>
+  </data>
+  <data name="ServiceRefused" xml:space="preserve">
+    <value>BitLocker Manager 服务只接受来自其自身应用的请求。</value>
+  </data>
+  <data name="SetupFailed" xml:space="preserve">
+    <value>无法设置 BitLocker Manager 服务。
+
+{0}</value>
+  </data>
+  <data name="ServiceProblem" xml:space="preserve">
+    <value>BitLocker Manager 服务出现问题: {0}</value>
+  </data>
+  <data name="ServiceOutdated" xml:space="preserve">
+    <value>该服务不支持此操作。请重新安装此应用。</value>
+  </data>
+  <data name="AskStartService" xml:space="preserve">
+    <value>BitLocker Manager 服务未运行。是否立即启动？</value>
+  </data>
+  <data name="AskReplace" xml:space="preserve">
+    <value>BitLocker Manager 已安装，其服务只能与已安装的应用配合使用。
+
+是: 用当前这份程序替换已安装的应用和服务。
+否: 打开已安装的应用。</value>
+  </data>
+  <data name="AskInstall" xml:space="preserve">
+    <value>是否安装 BitLocker Manager 服务？
+
+是: 安装。之后此应用不再需要管理员权限。
+否: 不安装，直接运行。此应用每次都需要管理员权限。</value>
+  </data>
+  <data name="Crash" xml:space="preserve">
+    <value>BitLocker Manager 遇到意外错误，必须关闭。你的驱动器将保持现有状态。
+
+{0}
+
+按 Ctrl+C 可复制此内容。如需完整的详细信息，请在事件查看器中查看“Windows 日志”&gt;“应用程序”。</value>
+  </data>
+</root>

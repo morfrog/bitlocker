@@ -137,7 +137,7 @@ namespace BitLocker.Lib
 			}
 			catch (Exception ex) when (ex is COMException || ex is IOException || ex is UnauthorizedAccessException || ex is ArgumentException)
 			{
-				throw new BitlockerException("Task Scheduler had a problem: " + ex.Message.Trim(), ex);
+				throw new BitlockerException(Strings.Get("TaskSchedulerFailed", ex.Message.Trim()), ex);
 			}
 		}
 	}

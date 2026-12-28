@@ -1,6 +1,7 @@
 ﻿using System.Security;
 using System.Windows;
 using Drive = BitLocker.Lib.DriveDetails;
+using BitLocker.Lib;
 
 namespace Bitlocker
 {
@@ -12,8 +13,7 @@ namespace Bitlocker
 		public ConfirmOwnerWindow(Drive drive)
 		{
 			InitializeComponent();
-			textIntro.Text = $"{drive.Name} will stay open after Windows starts, for anyone using this PC. To show that it's your drive, enter its "
-				+ (drive.HasPasswordOrAppPassword ? "password or recovery key." : "recovery key.");
+			textIntro.Text = Strings.Get(drive.HasPasswordOrAppPassword ? "OwnerIntro_Password" : "OwnerIntro_Key", drive.Name);
 			labelProof.Content = DescribeProof(drive);
 		}
 
@@ -21,8 +21,9 @@ namespace Bitlocker
 
 		internal static string DescribeProof(Drive drive)
 		{
-			string id = drive.HasRecoveryKey ? $" (key ID {drive.RecoveryKeyID})" : "";
-			return drive.HasPasswordOrAppPassword ? $"_Current password or recovery key{id}:" : $"_Recovery key{id}:";
+			if (!drive.HasPasswordOrAppPassword)
+				return Strings.Get("ProofLabel_Key", drive.RecoveryKeyID);
+			return drive.HasRecoveryKey ? Strings.Get("ProofLabel_PasswordOrKey", drive.RecoveryKeyID) : Strings.Get("ProofLabel_Password");
 		}
 
 		private void Window_Loaded(object sender, RoutedEventArgs e)

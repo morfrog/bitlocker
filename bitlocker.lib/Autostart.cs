@@ -61,8 +61,7 @@ namespace BitLocker.Lib
 		public void Set(bool on, bool minimised)
 		{
 			if (on && _standalone && !IsSignedInUser())
-				throw new BitlockerException("The app can't run at startup, because you gave administrator rights from a different account. " +
-					"Sign in to that account, or install the service instead.");
+				throw new BitlockerException(Strings.Get("OtherAccount"));
 
 			string options = StartupOption + (minimised ? " " + MinimisedOption : "");
 			if (_useTask)
@@ -87,7 +86,7 @@ namespace BitLocker.Lib
 			}
 			catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is System.Security.SecurityException)
 			{
-				throw new BitlockerException("Run at startup couldn't be changed: " + ex.Message.Trim(), ex);
+				throw new BitlockerException(Strings.Get("StartupNotChanged", ex.Message.Trim()), ex);
 			}
 		}
 

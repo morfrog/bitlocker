@@ -16,6 +16,7 @@ namespace Bitlocker
 	{
 		private readonly EventWaitHandle _show;
 		private RegisteredWaitHandle _wait;
+		private Window _window;
 
 		private SingleInstance(EventWaitHandle show)
 		{
@@ -70,16 +71,22 @@ namespace Bitlocker
 			return null;
 		}
 
-		/// <summary>Brings this window forward whenever another copy starts.</summary>
+		/// <summary>Brings this window forward whenever another copy starts, instead of any earlier one.</summary>
 		public void Watch(Window window)
 		{
+			_window = window;
+			_wait?.Unregister(null);
 			_wait = ThreadPool.RegisterWaitForSingleObject(_show, (state, timedOut) => window.Dispatcher.BeginInvoke(new Action(() =>
 			{
 				if (window.WindowState == WindowState.Minimized)
 					SystemCommands.RestoreWindow(window);
 				window.Activate();
 			})), null, Timeout.Infinite, executeOnlyOnce: false);
-			window.Closed += (s, e) => Dispose();
+			window.Closed += (s, e) =>
+			{
+				if (window == _window)
+					Dispose();
+			};
 		}
 
 		public void Dispose()

@@ -3,6 +3,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.ServiceProcess;
+using BitLocker.Lib;
 
 namespace BitlockerService
 {
@@ -28,15 +29,35 @@ namespace BitlockerService
 		[MethodImpl(MethodImplOptions.NoInlining)]
 		private static int Run(string[] args)
 		{
-			if (args.Contains("/install"))
-				Setup.Install();
-			else if (args.Contains("/uninstall"))
-				Setup.Uninstall();
+			if (args.Contains("/install") || args.Contains("/uninstall"))
+				return ChangeSetup(args.Contains("/install"));
 			else if (!Environment.UserInteractive)
+			{
+				// For the event log. Requests are answered in the language of whoever sent them.
+				UserLanguage.Use(UserLanguage.English);
 				ServiceBase.Run(new Service());
+			}
 			else
 				throw new InvalidOperationException("Windows runs this by itself. Open Bitlocker.exe instead.");
 			return 0;
+		}
+
+		private static int ChangeSetup(bool install)
+		{
+			try
+			{
+				UserLanguage.Use(UserLanguage.Saved);
+				if (install)
+					Setup.Install();
+				else
+					Setup.Uninstall();
+				return 0;
+			}
+			catch (Exception ex) when (Environment.UserInteractive)
+			{
+				MessageBox(IntPtr.Zero, Strings.Get("SetupFailed", ex.Message), "BitLocker Manager", MB_ICONERROR);
+				return 1;
+			}
 		}
 
 		[DllImport("user32.dll", CharSet = CharSet.Unicode)]

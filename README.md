@@ -11,6 +11,7 @@ A small Windows app that lists your BitLocker drives, and unlocks or locks sever
 - Sets a password on a drive that has none. On Windows Home, the password works in this app only. See [how to make a password-protected drive on Windows Home](#making-a-password-protected-drive-on-windows-home).
 
 > **Save your recovery keys first.** Without a password or recovery key, a locked drive can't be opened again. Windows often saves recovery keys to your [Microsoft account](https://account.microsoft.com/devices/recoverykey).
+- Works in English, German, French, Spanish, Italian, Brazilian Portuguese, Japanese and Simplified Chinese. It uses the same language as Windows unless you choose another in **Settings**.
 
 ## Installing it
 
@@ -136,6 +137,14 @@ Change the version in `Version.cs`. The app, service and installer all use it.
 Run them from Test Explorer in Visual Studio. They use fake drives, so they need no administrator rights and never touch your real ones. They briefly open windows off screen, so avoid typing while they run.
 
 They don't cover the calls into Windows itself. Try changes to those on a drive with nothing important on it.
+
+## Translating it
+
+The text is in `bitlocker.lib/Languages`, with one file for each language. Notes for translators are in `en.resx`. The translations haven't been checked by native speakers yet, so corrections are welcome.
+
+To add a language, copy `en.resx`, name it after the language's code, such as `nl.resx`, and add the code to `UserLanguage.Names`. The tests check that nothing is missing and that Alt letters don't clash.
+
+The help and the installer are only in English.
 
 ## Layout
 

@@ -1,19 +1,21 @@
 ﻿<Window x:Class="Bitlocker.AboutWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="About BitLocker Manager" Width="340" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False"
+        xmlns:local="clr-namespace:Bitlocker"
+        Language="{local:TextLanguage}"
+        Title="{local:Text AboutTitle}" Width="340" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner">
     <StackPanel Margin="12">
         <TextBlock Text="BitLocker Manager" FontSize="18"/>
         <TextBlock x:Name="textVersion" Margin="0,2,0,0"/>
-        <TextBlock Text="Lists your BitLocker drives, and unlocks or locks several at once." TextWrapping="Wrap" Margin="0,12,0,0"/>
+        <TextBlock Text="{local:Text AboutText}" TextWrapping="Wrap" Margin="0,12,0,0"/>
         <TextBlock x:Name="textCopyright" TextWrapping="Wrap" Margin="0,12,0,0"/>
-        <TextBlock Text="Free to use and share under the MIT License. Includes BDE Wrapper, also under the MIT License." TextWrapping="Wrap"/>
+        <TextBlock Text="{local:Text Licence}" TextWrapping="Wrap"/>
         <TextBlock Margin="0,12,0,0">
             <Hyperlink x:Name="linkProject" NavigateUri="https://github.com/morfrog/bitlocker"
                        RequestNavigate="LinkProject_RequestNavigate">github.com/morfrog/bitlocker</Hyperlink>
         </TextBlock>
-        <Button x:Name="buttonOK" Content="OK" Width="80" Padding="3" Margin="0,16,0,0" HorizontalAlignment="Right"
+        <Button x:Name="buttonOK" Content="{local:Text OK}" MinWidth="80" Padding="8,3" Margin="0,16,0,0" HorizontalAlignment="Right"
                 IsDefault="True" IsCancel="True"/>
     </StackPanel>
 </Window>

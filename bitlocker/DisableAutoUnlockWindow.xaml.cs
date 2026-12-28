@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -26,16 +27,15 @@ namespace Bitlocker
 			InitializeComponent();
 
 			_phrase = drives.Count == 1 ? DescribeDrive(drives[0]) : DescribeDrives(drives);
-			labelConfirm.Content = $"To continue, type: {_phrase}";
+			labelConfirm.Content = Strings.Get("ToContinue", _phrase);
 			if (!BitLocker.Lib.Bitlocker.EditionCanDisableAutoUnlock)
 			{
-				string names = string.Join(", ", drives.Select(d => d.Name));
-				textStartup.Text = "Windows Home can't turn off auto-unlock. Instead, " + (autostart == null
-						? $"the BitLocker Manager service will lock {names} each time Windows starts or someone signs in. "
-						: $"this app will lock {names} each time you sign in. To do that, it will turn on Run at startup and Run minimised in Settings. " +
-							(autostart.AsksForRights ? "Windows will ask for administrator rights each time. " : "") +
-							"If someone else signs in first, they can open what's on it. ") +
-					"Windows opens drives for a few seconds first, and a drive stays open if a program is already using it.";
+				string names = Strings.List(drives.Select(d => d.Name));
+				textStartup.Text = Strings.Join(
+					Strings.Get(autostart == null ? "ServiceWillLock" : "AppWillLock", names),
+					autostart?.AsksForRights == true ? Strings.Get("WillAskForRights") : "",
+					autostart != null ? Strings.Get("OthersFirst") : "",
+					Strings.Get("OpenBriefly"));
 				textStartup.Visibility = Visibility.Visible;
 			}
 			if (!drives.Any(d => d.HasRecoveryKey))
@@ -45,52 +45,50 @@ namespace Bitlocker
 		/// <summary>Fills in the warning for one drive, and returns the phrase to type.</summary>
 		private string DescribeDrive(Drive drive)
 		{
-			string key = DescribeKey(drive);
-			textWarning.Text = $"{drive.Name} will stay locked after Windows restarts until you enter its {key}. " +
-				"Programs that use files on it may not work until then.\n\n" +
-				(drive.HasPassword ? ""
-					: drive.HasAppPassword ? "Its password works in this app only, so make sure you have the recovery key as well. "
-					: "It has no password, so the recovery key is the only way in. ") +
-				$"If you don't have the {(drive.HasAppPassword ? "recovery key" : key)}, you will lose access to everything on the drive.";
+			string key = GetKeyKind(drive);
+			textWarning.Text = Strings.Get("TurnOff_" + key, drive.Name) + "\n\n" + Strings.Join(
+				drive.HasPassword ? "" : Strings.Get(drive.HasAppPassword ? "AppPasswordNote" : "NoPasswordNote"),
+				Strings.Get("Lose_" + (key == "App" ? "Key" : key)));
 
 			if (drive.HasRecoveryKey)
 			{
 				runBackup.Text = drive.RecoveryKeyBackedUp.HasValue
-					? $"Windows saved its recovery key to a Microsoft account on {drive.RecoveryKeyBackedUp:d MMMM yyyy}. Check it's still there:"
-					: "Windows has no record of saving its recovery key to a Microsoft account. Check whether it's there:";
-				runKeyID.Text = $"and look for key ID {drive.RecoveryKeyID}.";
+					? Strings.Get("KeySaved", Strings.FormatDate(drive.RecoveryKeyBackedUp.Value))
+					: Strings.Get("KeyNotSaved");
+				runKeyID.Text = Strings.Get("LookForKey", drive.RecoveryKeyID);
 			}
-			return drive.HasRecoveryKey ? "I have the key" : "I have the password";
+			return Strings.Get(drive.HasRecoveryKey ? "PhraseKey" : "PhrasePassword");
 		}
 
 		/// <summary>Fills in the warning for several drives, and returns the phrase to type.</summary>
 		private string DescribeDrives(List<Drive> drives)
 		{
-			textWarning.Text = $"{string.Join(", ", drives.Select(d => d.Name))} will stay locked after Windows restarts until you unlock them. " +
-				"Programs that use files on them may not work until then.\n\n" +
-				"Each drive has its own key. You will lose access to everything on any drive you don't have the key for:";
-			textDrives.Text = string.Join("\n", drives.Select(d => $"{d.Name} {DescribeKey(d)}" + (!d.HasRecoveryKey ? ""
-				: $" (key ID {d.RecoveryKeyID}, " + (d.RecoveryKeyBackedUp.HasValue
-					? $"saved to a Microsoft account on {d.RecoveryKeyBackedUp:d MMMM yyyy})"
-					: "no record of being saved to a Microsoft account)"))));
+			textWarning.Text = Strings.Get("TurnOff_Many", Strings.List(drives.Select(d => d.Name)));
+			textDrives.Text = string.Join("\n", drives.Select(d =>
+			{
+				string opens = Strings.Get("Opens_" + GetKeyKind(d));
+				return !d.HasRecoveryKey ? Strings.Get("DriveKey", d.Name, opens)
+					: d.RecoveryKeyBackedUp.HasValue ? Strings.Get("DriveKeySaved", d.Name, opens, d.RecoveryKeyID, Strings.FormatDate(d.RecoveryKeyBackedUp.Value))
+					: Strings.Get("DriveKeyNotSaved", d.Name, opens, d.RecoveryKeyID);
+			}));
 			scrollDrives.Visibility = Visibility.Visible;
 
-			runBackup.Text = "Check the recovery keys are there:";
-			runKeyID.Text = "and look for each key ID.";
-			return "I have all the keys";
+			runBackup.Text = Strings.Get("CheckKeys");
+			runKeyID.Text = Strings.Get("LookForKeys");
+			return Strings.Get("PhraseKeys");
 		}
 
-		private static string DescribeKey(Drive drive)
-		{
-			return drive.HasAppPassword ? "password in this app, or its recovery key"
-				: drive.HasPassword && drive.HasRecoveryKey ? "password or recovery key"
-				: drive.HasPassword ? "password"
-				: "48-digit recovery key";
-		}
+		/// <summary>What opens the drive. Part of the names of the messages about it.</summary>
+		private static string GetKeyKind(Drive drive) => drive.HasAppPassword ? "App"
+			: drive.HasPassword && drive.HasRecoveryKey ? "PasswordOrKey"
+			: drive.HasPassword ? "Password"
+			: "Key";
 
 		private void TextConfirm_TextChanged(object sender, TextChangedEventArgs e)
 		{
-			buttonTurnOff.IsEnabled = string.Equals(textConfirm.Text.Trim(), _phrase, StringComparison.OrdinalIgnoreCase);
+			// Not everyone has a keyboard with the right accents.
+			buttonTurnOff.IsEnabled = string.Compare(textConfirm.Text.Trim(), _phrase, CultureInfo.CurrentCulture,
+				CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace | CompareOptions.IgnoreWidth) == 0;
 		}
 
 		private void ButtonTurnOff_Click(object sender, RoutedEventArgs e)

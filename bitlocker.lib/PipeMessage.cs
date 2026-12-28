@@ -48,6 +48,14 @@ namespace BitLocker.Lib
 		/// <summary>The drive's current password or a recovery key, for changes that need one.</summary>
 		[DataMember]
 		public string Proof { get; set; }
+
+		/// <summary>The language to answer in.</summary>
+		[DataMember]
+		public string Language { get; set; }
+
+		/// <summary>The culture to write dates and numbers for.</summary>
+		[DataMember]
+		public string Formats { get; set; }
 	}
 
 	[DataContract]

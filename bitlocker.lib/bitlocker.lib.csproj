@@ -52,6 +52,8 @@
     <Compile Include="Autostart.cs" />
     <Compile Include="DriveDetails.cs" />
     <Compile Include="Cleanup.cs" />
+    <Compile Include="UserLanguage.cs" />
+    <Compile Include="Strings.cs" />
     <Compile Include="..\Version.cs">
       <Link>Version.cs</Link>
     </Compile>
@@ -62,6 +64,11 @@
     <Compile Include="ProtectedFolder.cs" />
     <Compile Include="ServiceClient.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Languages\*.resx">
+      <LogicalName>BitLocker.Lib.Languages.%(Filename).resources</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\BDEWrapper\BDEWrapper.csproj">
