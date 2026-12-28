@@ -139,6 +139,39 @@ namespace Bitlocker.Tests
 		});
 
 		[TestMethod]
+		public void OpeningItAgainShowsTheFirstWindow() => WindowDriver.Run(() =>
+		{
+			string name = SingleInstance.GetName("test " + Guid.NewGuid());
+			Assert.IsFalse(SingleInstance.IsRunning(name, show: true));
+			var window = new Window { Left = -5000, WindowStartupLocation = WindowStartupLocation.Manual, ShowInTaskbar = false,
+				ShowActivated = false, WindowState = WindowState.Minimized };
+			SingleInstance.Claim(name).Watch(window);
+			window.Show();
+			Assert.IsNull(SingleInstance.Claim(name), "two started together");
+
+			Assert.IsTrue(SingleInstance.IsRunning(name, show: false));
+			System.Threading.Thread.Sleep(100);
+			WindowDriver.Pump();
+			Assert.AreEqual(WindowState.Minimized, window.WindowState, "not at startup");
+			for (int i = 0; i < 2; i++)
+			{
+				window.WindowState = WindowState.Minimized;
+				Assert.IsTrue(SingleInstance.IsRunning(name, show: true));
+				WindowDriver.WaitUntil(() => window.WindowState == WindowState.Normal);
+			}
+			window.Close();
+			Assert.IsFalse(SingleInstance.IsRunning(name, show: true));
+		});
+
+		[TestMethod]
+		public void CrashesAreExplained()
+		{
+			string text = App.DescribeCrash(new InvalidOperationException("Something odd."));
+			StringAssert.Contains(text, "InvalidOperationException: Something odd.");
+			App.DescribeCrash("not an exception");
+		}
+
+		[TestMethod]
 		public void NewPasswordsMustMatch() => WindowDriver.Run(() =>
 		{
 			var dialog = new SetPasswordWindow(Read(Q));

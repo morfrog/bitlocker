@@ -39,6 +39,7 @@ namespace Bitlocker
 		internal Func<Drive, SecureString> _askOwner;
 		internal Func<List<Drive>, bool> _confirmDisableAutoUnlock;
 		internal Func<SettingsWindow, bool> _showSettings;
+		internal Action<AboutWindow> _showAbout = window => window.ShowDialog();
 
 		private readonly IDriveService _drives;
 
@@ -73,8 +74,6 @@ namespace Bitlocker
 				var dialog = new ConfirmOwnerWindow(drive) { Owner = this };
 				return dialog.ShowDialog() == true ? dialog.Proof : null;
 			};
-			if (!BitLocker.Lib.Bitlocker.EditionCanAddPasswords)
-				buttonSetPassword.ToolTip = "On Windows Home, passwords work in this app only, and the drive needs a recovery key.";
 			UpdateControls();
 		}
 
@@ -183,7 +182,7 @@ namespace Bitlocker
 			await RunOnEachAsync("Locking", SelectedDrives.Where(d => d.CanLock).ToList(), d => _drives.Lock(d.DeviceID), () => "locked");
 		}
 
-		private async void ButtonSetPassword_Click(object sender, RoutedEventArgs e)
+		private async void MenuSetPassword_Click(object sender, RoutedEventArgs e)
 		{
 			await SetPasswordAsync(SelectedDrive);
 		}
@@ -242,7 +241,25 @@ namespace Bitlocker
 			return proofs;
 		}
 
-		private async void ButtonDisableAutoUnlock_Click(object sender, RoutedEventArgs e)
+		private void ButtonMenu_Click(object sender, RoutedEventArgs e)
+		{
+			var button = (Button)sender;
+			button.ContextMenu.PlacementTarget = button;
+			button.ContextMenu.IsOpen = true;
+		}
+
+		// A click on the arrow while its menu is open closes the menu. Without this, the same click would open it again.
+		private void Menu_Opened(object sender, RoutedEventArgs e) => ((ContextMenu)sender).PlacementTarget.IsHitTestVisible = false;
+
+		private void Menu_Closed(object sender, RoutedEventArgs e)
+		{
+			UIElement button = ((ContextMenu)sender).PlacementTarget;
+			Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() => button.IsHitTestVisible = true));
+		}
+
+		private void MenuAbout_Click(object sender, RoutedEventArgs e) => _showAbout(new AboutWindow { Owner = this });
+
+		private async void MenuDisableAutoUnlock_Click(object sender, RoutedEventArgs e)
 		{
 			if (!SelectedDrives.Any(d => d.CanDisableAutoUnlock))
 			{
@@ -671,6 +688,24 @@ namespace Bitlocker
 			}
 		}
 
+		/// <summary>Explains why a password can't be set, or what kind it will be. Returns null if there's nothing to add.</summary>
+		private static string DescribeSetPassword(List<Drive> selected)
+		{
+			if (selected.Count != 1)
+				return selected.Count == 0 ? "Select a drive first." : "Select one drive at a time.";
+			Drive drive = selected[0];
+			bool appOnly = !BitLocker.Lib.Bitlocker.EditionCanAddPasswords;
+			if (drive.CanSetPassword)
+				return appOnly ? "On Windows Home, the password works in this app only." : null;
+			// Before the lock, because unlocking the drive wouldn't help.
+			if (drive.HasPassword)
+				return "This drive already has a password set in Windows. To change it, use Manage BitLocker in Control Panel.";
+			if (drive.Locked)
+				return "Unlock the drive first.";
+			return !drive.CanLock ? "This can't be set on the Windows drive, or on one that BitLocker isn't protecting yet."
+				: "On Windows Home, the drive needs a recovery key first.";
+		}
+
 		private void UpdateControls()
 		{
 			List<Drive> selected = SelectedDrives;
@@ -680,11 +715,13 @@ namespace Bitlocker
 			buttonReveal.IsEnabled = !_busy;
 			buttonUnlock.IsEnabled = !_busy && selected.Any(d => d.Locked) && textPassword.SecurePassword.Length > 0;
 			buttonLock.IsEnabled = !_busy && selected.Any(d => d.CanLock);
-			buttonSetPassword.IsEnabled = !_busy && SelectedDrive?.CanSetPassword == true;
+			buttonLockMenu.IsEnabled = !_busy;
+			menuSetPassword.IsEnabled = !_busy && SelectedDrive?.CanSetPassword == true;
+			menuSetPassword.ToolTip = DescribeSetPassword(selected);
 			bool canDisable = selected.Any(d => d.CanDisableAutoUnlock);
 			bool canStop = !canDisable && selected.Any(d => d.LocksAtStartup);
-			buttonDisableAutoUnlock.IsEnabled = !_busy && (canDisable || canStop);
-			buttonDisableAutoUnlock.Content = canStop ? "S_top locking at startup" : "_Turn off auto-unlock...";
+			menuDisableAutoUnlock.IsEnabled = !_busy && (canDisable || canStop);
+			menuDisableAutoUnlock.Header = canStop ? "S_top locking at startup" : "_Turn off auto-unlock...";
 			buttonRefresh.IsEnabled = !_busy;
 			buttonSettings.IsEnabled = !_busy;
 		}

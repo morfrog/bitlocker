@@ -39,6 +39,9 @@ namespace Bitlocker
 	internal static class Launcher
 	{
 		private const string Title = "BitLocker Manager";
+		// The installer uses these.
+		private const string CleanupOption = "/cleanup";
+		private const string DeletePasswordsOption = "/deletepasswords";
 		private const int Cancelled = 1223; // The user said no to the administrator prompt.
 
 		private static string Program => Assembly.GetExecutingAssembly().Location;
@@ -49,13 +52,24 @@ namespace Bitlocker
 		{
 			try
 			{
+				if (args.Contains(CleanupOption))
+				{
+					Cleanup.Run(Program, args.Contains(DeletePasswordsOption));
+					app.Shutdown();
+					return;
+				}
+
 				bool atStartup = args.Contains(Autostart.StartupOption);
 				bool minimised = args.Contains(Autostart.MinimisedOption);
-				MainWindow window = Open(atStartup, minimised);
-				if (window == null)
+				string name = SingleInstance.GetName(Program);
+				// Checked first, so that opening it again never asks for administrator rights.
+				MainWindow window = SingleInstance.IsRunning(name, show: !atStartup) ? null : Open(atStartup, minimised);
+				SingleInstance instance = window == null ? null : SingleInstance.Claim(name);
+				if (instance == null)
 					app.Shutdown();
 				else
 				{
+					instance.Watch(window);
 					if (minimised)
 						window.WindowState = WindowState.Minimized;
 					window.Show();

@@ -98,6 +98,31 @@ namespace BitLocker.Lib
 				Set(true, options.Contains(MinimisedOption));
 		}
 
+		/// <summary>
+		/// Removes a program from every signed-in user's list, leaving any other copy of the app there.
+		/// </summary>
+		internal static void RemoveForAllUsers(string program)
+		{
+			foreach (string user in Registry.Users.GetSubKeyNames())
+			{
+				try
+				{
+					using (RegistryKey run = Registry.Users.OpenSubKey($@"{user}\{RunKey}", writable: true))
+					using (RegistryKey approved = Registry.Users.OpenSubKey($@"{user}\{ApprovedKey}", writable: true))
+					{
+						if (!(run?.GetValue(Name) is string command) || !command.StartsWith($"\"{program}\"", StringComparison.OrdinalIgnoreCase))
+							continue;
+						run.DeleteValue(Name);
+						approved?.DeleteValue(Name, throwOnMissingValue: false);
+					}
+				}
+				catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is System.Security.SecurityException)
+				{
+					// Another user's, when not run by the installer.
+				}
+			}
+		}
+
 		private string GetOptions() => (_useTask ? StartupTask.GetArguments() : null) ?? GetRunOptions();
 
 		private static string GetRunOptions()

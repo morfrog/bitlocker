@@ -162,8 +162,8 @@ namespace Bitlocker.Tests
 			{
 				w.Select(names);
 				w.Password = "anything";
-				string actual = string.Join(" ", new[] { w.Window.buttonUnlock, w.Window.buttonLock, w.Window.buttonSetPassword,
-					w.Window.buttonDisableAutoUnlock }.Select(b => b.IsEnabled));
+				string actual = string.Join(" ", new Control[] { w.Window.buttonUnlock, w.Window.buttonLock, w.Window.menuSetPassword,
+					w.Window.menuDisableAutoUnlock }.Select(b => b.IsEnabled));
 				Assert.AreEqual($"{unlock} {@lock} {setPassword} {autoUnlock}", actual, string.Join(" ", names));
 			}
 			Expect(false, false, false, false);
@@ -173,6 +173,72 @@ namespace Bitlocker.Tests
 			Expect(false, true, false, true, "Q:", "R:");
 			Expect(true, true, false, true, "E:", "Q:");
 		});
+
+		[TestMethod]
+		public void ArrowsOpenTheirMenus() => Run(w =>
+		{
+			foreach (var (arrow, items) in new[] { (w.Window.buttonLockMenu, new[] { w.Window.menuSetPassword, w.Window.menuDisableAutoUnlock }),
+				(w.Window.buttonHelpMenu, new[] { w.Window.menuAbout }) })
+			{
+				CollectionAssert.AreEqual(items, arrow.ContextMenu.Items);
+				w.Click(arrow);
+				Assert.IsTrue(arrow.ContextMenu.IsOpen);
+				WindowDriver.WaitUntil(() => !arrow.IsHitTestVisible);
+				arrow.ContextMenu.IsOpen = false;
+				WindowDriver.WaitUntil(() => arrow.IsHitTestVisible);
+			}
+			w.Select("E:");
+			Assert.IsTrue(w.Window.buttonLockMenu.IsEnabled, "the menu shows what isn't possible");
+		});
+
+		[TestMethod]
+		public void AboutShowsTheVersion() => Run(w =>
+		{
+			var opened = new List<string>();
+			w.Window._showAbout = about =>
+			{
+				about._openLink = u => opened.Add(u.AbsoluteUri);
+				Assert.AreEqual("Version " + typeof(MainWindow).Assembly.GetName().Version.ToString(3), about.textVersion.Text);
+				StringAssert.StartsWith(about.textCopyright.Text, "Copyright");
+				about.linkProject.DoClick();
+				about.Close();
+			};
+			w.Click(w.Window.menuAbout);
+			CollectionAssert.AreEqual(new[] { "https://github.com/morfrog/bitlocker" }, opened);
+			foreach (System.Type other in new[] { typeof(Lib), typeof(BitlockerService.PipeServer) })
+				Assert.AreEqual(typeof(MainWindow).Assembly.GetName().Version, other.Assembly.GetName().Version);
+		});
+
+		[TestMethod]
+		[DataRow(true)]
+		[DataRow(false)]
+		public void SetPasswordSaysWhyItIsNotPossible(bool home)
+		{
+			Lib.EditionCanAddPasswords = !home;
+			G.Passphrase = null;
+			var windows = new FakeDrive(System.Environment.GetEnvironmentVariable("SystemDrive")) { RecoveryKeyID = R.RecoveryKeyID, RecoveryKey = RecoveryKeyOfR };
+			Lib.ReadDrives = () => new[] { S, R, Q, G, F, E, windows };
+			Run(w =>
+			{
+				void Expect(bool enabled, string tip, params string[] names)
+				{
+					w.Select(names);
+					Assert.AreEqual(enabled, w.Window.menuSetPassword.IsEnabled, string.Join(" ", names));
+					StringAssert.StartsWith((string)w.Window.menuSetPassword.ToolTip ?? "", tip);
+					if (tip == "")
+						Assert.IsNull(w.Window.menuSetPassword.ToolTip);
+				}
+				Expect(false, "Select a drive first.");
+				Expect(false, "Select one drive at a time.", "Q:", "R:");
+				Expect(false, "This can't be set on the Windows drive", windows.DriveLetter);
+				Expect(false, "Unlock the drive first.", "G:");
+				Expect(false, "This drive already has a password", "E:");
+				Expect(false, "This drive already has a password", "Q:");
+				Expect(true, home ? "On Windows Home, the password works in this app only." : "", "R:");
+				Expect(!home, home ? "On Windows Home, the drive needs a recovery key first." : "", "S:");
+				Assert.IsTrue(System.Windows.Controls.ToolTipService.GetShowOnDisabled(w.Window.menuSetPassword));
+			});
+		}
 
 		[TestMethod]
 		public void LockSkipsWhatItCannotLock() => Run(w =>
@@ -216,12 +282,12 @@ namespace Bitlocker.Tests
 		public void AutoUnlockNeedsConfirming() => Run(w =>
 		{
 			w.Select("E:", "Q:", "R:", "S:");
-			w.Click(w.Window.buttonDisableAutoUnlock);
+			w.Click(w.Window.menuDisableAutoUnlock);
 			CollectionAssert.AreEqual(new[] { "confirm Q: R:" }, w.Asked, "S has no other way in, so should be left out");
 			AssertLog();
 
 			w.Confirm = true;
-			w.Click(w.Window.buttonDisableAutoUnlock);
+			w.Click(w.Window.menuDisableAutoUnlock);
 			AssertLog("Q: auto-unlock off", "R: auto-unlock off");
 			StringAssert.EndsWith(w.Message, "(S:)");
 			Assert.IsTrue(S.AutoUnlock);
@@ -232,20 +298,20 @@ namespace Bitlocker.Tests
 		{
 			w.Confirm = true;
 			w.Select("R:");
-			w.Click(w.Window.buttonDisableAutoUnlock);
+			w.Click(w.Window.menuDisableAutoUnlock);
 			AssertLog();
 
 			w.Answer = MessageBoxResult.Yes;
-			w.Click(w.Window.buttonDisableAutoUnlock);
+			w.Click(w.Window.menuDisableAutoUnlock);
 			AssertLog();
 
 			w.NewPassword = "new password";
 			R.SetPassphraseResult = OperationResults.FVE_E_POLICY_PASSPHRASE_TOO_SIMPLE;
-			w.Click(w.Window.buttonDisableAutoUnlock);
+			w.Click(w.Window.menuDisableAutoUnlock);
 			AssertLog();
 
 			R.SetPassphraseResult = OperationResults.S_OK;
-			w.Click(w.Window.buttonDisableAutoUnlock);
+			w.Click(w.Window.menuDisableAutoUnlock);
 			WindowDriver.WaitUntil(() => !R.AutoUnlock && w.Window.buttonRefresh.IsEnabled);
 			AssertLog("R: set new password", "R: auto-unlock off");
 		});
@@ -259,25 +325,24 @@ namespace Bitlocker.Tests
 			Lib.EditionCanAddPasswords = false;
 			Run(w =>
 			{
-				StringAssert.Contains((string)w.Window.buttonSetPassword.ToolTip, "this app only");
 				w.Select("S:");
-				Assert.IsFalse(w.Window.buttonSetPassword.IsEnabled, "no recovery key");
+				Assert.IsFalse(w.Window.menuSetPassword.IsEnabled, "no recovery key");
 
 				w.Select("R:");
 				w.NewPassword = Password;
-				w.Click(w.Window.buttonSetPassword);
+				w.Click(w.Window.menuSetPassword);
 				StringAssert.StartsWith(w.Message, "R: now has a password that works in this app only.");
 
 				w.Confirm = true;
 				R.DisableAutoUnlockResult = OperationResults.EditionNotSupported;
-				w.Click(w.Window.buttonDisableAutoUnlock);
+				w.Click(w.Window.menuDisableAutoUnlock);
 				CollectionAssert.AreEqual(new[] { "confirm R:" }, w.Asked, "it has a password, so shouldn't offer to set one");
 				StringAssert.StartsWith(w.Message, "R: is set to be locked by this app each time you sign in, because Windows Home can't");
-				Assert.AreEqual("S_top locking at startup", w.Window.buttonDisableAutoUnlock.Content);
+				Assert.AreEqual("S_top locking at startup", w.Window.menuDisableAutoUnlock.Header);
 				w.Select("Q:", "R:");
-				Assert.AreEqual("_Turn off auto-unlock...", w.Window.buttonDisableAutoUnlock.Content);
+				Assert.AreEqual("_Turn off auto-unlock...", w.Window.menuDisableAutoUnlock.Header);
 				w.Select("R:");
-				w.Click(w.Window.buttonDisableAutoUnlock);
+				w.Click(w.Window.menuDisableAutoUnlock);
 				Assert.AreEqual(0, StartupLocks.Count);
 				Assert.AreEqual(1, w.Asked.Count, "undoing it needs no warning");
 
@@ -319,12 +384,12 @@ namespace Bitlocker.Tests
 				w.Answer = MessageBoxResult.No;
 				w.Select("Q:");
 				w.Autostart.Error = "no";
-				w.Click(w.Window.buttonDisableAutoUnlock);
+				w.Click(w.Window.menuDisableAutoUnlock);
 				StringAssert.Contains(w.Message, "no");
 				Assert.AreEqual(0, StartupLocks.Count, "nothing would lock it");
 
 				w.Autostart.Error = null;
-				w.Click(w.Window.buttonDisableAutoUnlock);
+				w.Click(w.Window.menuDisableAutoUnlock);
 				Assert.IsTrue(w.Autostart.IsOn && w.Autostart.IsMinimised);
 				StringAssert.Contains(w.Message, "Run at startup and Run minimised are now on in Settings");
 
@@ -367,7 +432,7 @@ namespace Bitlocker.Tests
 			var autostart = new FakeAutostart();
 			var w = new WindowDriver(new MainWindow(new DriveService(needsProof: true), autostart)) { Confirm = true, Answer = MessageBoxResult.No };
 			w.Select("Q:");
-			w.Click(w.Window.buttonDisableAutoUnlock);
+			w.Click(w.Window.menuDisableAutoUnlock);
 			StringAssert.StartsWith(w.Message, "Q: is set to be locked each time Windows starts");
 			Assert.IsFalse(autostart.IsOn, "the app isn't needed");
 			w.Click(w.Window.buttonRefresh);
@@ -417,7 +482,7 @@ namespace Bitlocker.Tests
 			driver.Select("R:");
 			driver.Proofs.Enqueue("wrong");
 			driver.Proofs.Enqueue(RecoveryKeyOfR);
-			driver.Click(driver.Window.buttonSetPassword);
+			driver.Click(driver.Window.menuSetPassword);
 			StringAssert.StartsWith(driver.Message, "R: now has a password");
 			Assert.AreEqual(2, driver.PasswordErrors.Count, "a mistake can be corrected");
 			StringAssert.StartsWith(driver.PasswordErrors[1], "Use this drive's 48-digit recovery key.");
@@ -426,13 +491,13 @@ namespace Bitlocker.Tests
 			driver.Click(driver.Window.buttonRefresh);
 			driver.Select("Q:", "R:");
 			driver.Proofs.Enqueue(RecoveryKeyOfQ);
-			driver.Click(driver.Window.buttonDisableAutoUnlock);
+			driver.Click(driver.Window.menuDisableAutoUnlock);
 			Assert.AreEqual(2, StartupLocks.Count, "cancelled at the second drive");
 			CollectionAssert.AreEqual(new[] { "owner Q:", "owner R:" }, driver.Asked);
 
 			driver.Proofs.Enqueue(RecoveryKeyOfQ);
 			driver.Proofs.Enqueue("not the password");
-			driver.Click(driver.Window.buttonDisableAutoUnlock);
+			driver.Click(driver.Window.menuDisableAutoUnlock);
 			StringAssert.StartsWith(driver.Message, "Q: is no longer locked");
 			StringAssert.Contains(driver.Message, "incorrect");
 			CollectionAssert.AreEqual(new[] { R.DeviceID }, StartupLocks.Keys);
@@ -449,25 +514,25 @@ namespace Bitlocker.Tests
 			driver.Select("R:");
 			driver.NewPassword = RecoveryKeyOfR;
 			driver.Proofs.Enqueue(RecoveryKeyOfR);
-			driver.Click(driver.Window.buttonSetPassword);
+			driver.Click(driver.Window.menuSetPassword);
 			StringAssert.StartsWith(driver.Message, "That looks like a recovery key", "there is no saved password to remove yet");
 			Assert.AreEqual(0, driver.Asked.Count);
 			Read(R).SetPassword("a password for R");
 			driver.Click(driver.Window.buttonRefresh);
 
 			driver.Answer = MessageBoxResult.No;
-			driver.Click(driver.Window.buttonSetPassword);
+			driver.Click(driver.Window.menuSetPassword);
 			StringAssert.Contains(driver.Asked.Single(), "Remove the password this app saved for R:?");
 			Assert.IsTrue(Read(R).HasAppPassword);
 
 			driver.Answer = MessageBoxResult.Yes;
 			driver.NewPassword = RecoveryKeyOfQ;
-			driver.Click(driver.Window.buttonSetPassword);
+			driver.Click(driver.Window.menuSetPassword);
 			StringAssert.StartsWith(driver.Message, "That recovery key doesn't match");
 			Assert.IsTrue(Read(R).HasAppPassword);
 
 			driver.NewPassword = RecoveryKeyOfR.Replace("-", "");
-			driver.Click(driver.Window.buttonSetPassword);
+			driver.Click(driver.Window.menuSetPassword);
 			StringAssert.StartsWith(driver.Message, "R: no longer has a password in this app");
 			Assert.AreEqual("No", Read(R).HasPasswordText);
 			Assert.AreEqual(0, System.IO.Directory.GetFiles(ProtectedFolder.Path).Length);

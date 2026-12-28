@@ -1,5 +1,5 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
-  <Package Name="BitLocker Manager" Manufacturer="BitLocker Manager" Version="1.0.0" UpgradeCode="5E1B7C0A-93D4-4F0E-A1B6-7D2C8F3E5A94" Scope="perMachine">
+  <Package Name="BitLocker Manager" Manufacturer="BitLocker Manager" Version="!(bind.fileVersion.AppFile)" UpgradeCode="5E1B7C0A-93D4-4F0E-A1B6-7D2C8F3E5A94" Scope="perMachine">
     <!-- Rebuilding keeps the version, so allow the same one. Otherwise both builds would be installed. -->
     <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of BitLocker Manager is already installed." />
     <MediaTemplate EmbedCab="yes" />
@@ -25,7 +25,14 @@
     <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Run BitLocker Manager now" />
     <SetProperty Action="TickRunNow" Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" After="AppSearch" Sequence="ui" Condition="RUNNOW &lt;&gt; &quot;0&quot;" />
     <CustomAction Id="RunApp" FileRef="AppFile" ExeCommand="" Return="asyncNoWait" />
+
+    <!-- After uninstalling, but not before an upgrade. DELETEPASSWORDS=1 also deletes passwords that work in this app only. -->
+    <Property Id="DELETEPASSWORDS" Secure="yes" />
+    <CustomAction Id="CleanUp" FileRef="AppFile" ExeCommand="/cleanup" Execute="deferred" Impersonate="no" Return="ignore" />
+    <CustomAction Id="CleanUpAll" FileRef="AppFile" ExeCommand="/cleanup /deletepasswords" Execute="deferred" Impersonate="no" Return="ignore" />
     <InstallExecuteSequence>
+      <Custom Action="CleanUp" Before="RemoveFiles" Condition="REMOVE = &quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE AND DELETEPASSWORDS &lt;&gt; &quot;1&quot;" />
+      <Custom Action="CleanUpAll" Before="RemoveFiles" Condition="REMOVE = &quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE AND DELETEPASSWORDS = &quot;1&quot;" />
       <!-- With no last page, only run it if asked to. Never as the system account, which has no screen to show it on. -->
       <Custom Action="RunApp" After="InstallFinalize" Condition="NOT Installed AND RUNNOW = &quot;1&quot; AND UILevel &lt; 5 AND UserSID &lt;&gt; &quot;S-1-5-18&quot;" />
     </InstallExecuteSequence>
@@ -47,6 +54,9 @@
         <Component><File Source="$(Files)\Bitlocker.exe.config" /></Component>
         <Component><File Source="$(Files)\bitlocker.lib.dll" /></Component>
         <Component><File Source="$(Files)\BDEWrapper.dll" /></Component>
+
+        <Component><File Name="License.txt" Source="..\LICENSE" /></Component>
+        <Component><File Name="BDEWrapper license.txt" Source="..\BDEWrapper\Readme.txt" /></Component>
 
         <Component Id="Service" Condition="CHOSENMODE &lt;&gt; &quot;standalone&quot;">
           <File Source="$(Files)\BitlockerService.exe" KeyPath="yes" />

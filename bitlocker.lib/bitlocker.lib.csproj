@@ -51,6 +51,10 @@
     <Compile Include="StartupTask.cs" />
     <Compile Include="Autostart.cs" />
     <Compile Include="DriveDetails.cs" />
+    <Compile Include="Cleanup.cs" />
+    <Compile Include="..\Version.cs">
+      <Link>Version.cs</Link>
+    </Compile>
     <Compile Include="DriveService.cs" />
     <Compile Include="Handshake.cs" />
     <Compile Include="InstalledService.cs" />

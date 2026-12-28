@@ -23,6 +23,8 @@ To switch later, uninstall it and run the installer again. On Windows Home, you 
 
 The last page can open the app for you.
 
+Uninstalling the app turns off **Run at startup**, and drives are no longer locked when Windows starts. It keeps passwords that work in this app only, in case you install it again. To delete those too, remove each one first, as described in [Passwords on Windows Home](#passwords-on-windows-home), or delete the folder named there.
+
 You can also run the app without installing it. It offers to install the service, or to run standalone.
 
 ## Making a password-protected drive on Windows Home
@@ -43,15 +45,13 @@ Windows Home has no option to turn on BitLocker for a drive you choose. If its D
 
 **4. Save its recovery key.** Each drive has its own. Find it in your [Microsoft account](https://account.microsoft.com/devices/recoverykey), and keep a copy somewhere other than this PC. **Set password** shows the key ID to look for.
 
-**5. Set a password.** Select the drive and press **Set password**. If you installed the service, enter the drive's recovery key too, to show that it's yours. Then test it: press **Lock**, and unlock the drive with the password.
+**5. Set a password.** Select the drive, press the arrow beside **Lock**, and choose **Set password**. If you installed the service, enter the drive's recovery key too, to show that it's yours. Then test it: press **Lock**, and unlock the drive with the password.
 
-**6. Turn off auto-unlock.** Select the drive, press **Turn off auto-unlock**, and follow the steps. Because Windows Home refuses this, the drive is locked each time Windows starts instead. The service does that by itself. A standalone app does it when you sign in, so it turns on **Run at startup** and **Run minimised** in **Settings**. The Auto-unlock column then shows **Locks at startup**. To undo it, press **Stop locking at startup**.
+**6. Turn off auto-unlock.** Select the drive, choose **Turn off auto-unlock** from the same menu, and follow the steps. Because Windows Home refuses this, the drive is locked each time Windows starts instead. The service does that by itself. A standalone app does it when you sign in, so it turns on **Run at startup** and **Run minimised** in **Settings**. The Auto-unlock column then shows **Locks at startup**. To undo it, choose **Stop locking at startup**.
 
 **7. Restart, and check that the drive is locked.** Then open this app to unlock it. If a program was using the drive as Windows started, it stays open, and the app tells you so when you open it.
 
 With a standalone app, the drive stays open until you sign in to Windows, and if someone else signs in first, they can open what's on it. The service locks it whoever signs in. If you run a standalone app without installing it, Windows asks for administrator rights each time it starts.
-
-Before you uninstall the app, turn off **Run at startup** in **Settings**, so that Windows doesn't keep trying to run it.
 
 Windows still keeps its own key for the drive on your Windows drive. Locking at startup keeps people out in everyday use, but it isn't as strong as really turning auto-unlock off.
 
@@ -74,7 +74,7 @@ Windows Home can't add passwords to drives. Instead, the app reads the drive's r
 - It only works in this app, on this PC. With a standalone app, it also only works from the same Windows account. File Explorer and other PCs still ask for the recovery key.
 - **Keep the recovery key somewhere else too.** If you forget the password, reinstall Windows, or the TPM is reset, it's the only way in.
 - The files are in `C:\ProgramData\BitLocker drives`, which only administrators can open. Files are named by recovery key ID.
-- To remove a password, press **Set password** and enter the drive's recovery key as the new password. The app then offers to delete the one it saved.
+- To remove a password, choose **Set password** and enter the drive's recovery key as the new password. The app then offers to delete the one it saved.
 - A copy of a file is useless on another PC, even with the right password.
 - Software running as administrator on this PC could still try to guess the password, so use a long one. Each guess needs 512 MB of memory and takes about a second.
 - Changing the password doesn't affect old copies of the file. On this PC, those still open with the old password until the drive's recovery key is replaced.
@@ -119,7 +119,17 @@ msiexec /i BitLockerManager.msi /qn MODE=standalone RUNNOW=0
 - `MODE` is `service` or `standalone`. If you leave it out, an upgrade keeps the earlier choice, and a new install uses the service.
 - `RUNNOW` is `1` to open the app afterwards, or `0` not to. If you leave it out, the app opens unless the user unticks the box, but a silent install doesn't open it. It never opens when the system account installs it, as many deployment tools do.
 
+To uninstall it and also delete the passwords that work in this app only:
+
+```powershell
+msiexec /x BitLockerManager.msi /qn DELETEPASSWORDS=1
+```
+
 A silent install must be started as an administrator. Running the same installer again won't change the mode: uninstall it first.
+
+## Releasing it
+
+Change the version in `Version.cs`. The app, service and installer all use it.
 
 ## Tests
 
@@ -137,3 +147,7 @@ They don't cover the calls into Windows itself. Try changes to those on a drive 
 | `installer` | The MSI, and the script that builds and signs it |
 | `BDEWrapper` | Calls to the Windows BitLocker provider. Based on [BDE Wrapper](BDEWrapper/Readme.txt), under the MIT License |
 | `bitlocker.tests` | Tests |
+
+## License
+
+[MIT](LICENSE). `BDEWrapper` has [its own notice](BDEWrapper/Readme.txt), also MIT.

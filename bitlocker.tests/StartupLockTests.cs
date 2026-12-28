@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Linq;
 using System.Xml.Linq;
 using BitLocker.Lib;
@@ -68,6 +69,46 @@ namespace Bitlocker.Tests
 				approved.SetValue("BitLocker Manager", new byte[] { 3, 0, 0, 0 });
 				autostart.Set(true, false);
 				Assert.IsTrue(autostart.IsOn, "turning it on here should work too");
+			}
+		}
+
+		[TestMethod]
+		[DataRow(false)]
+		[DataRow(true)]
+		public void UninstallingCleansUp(bool deletePasswords)
+		{
+			string folder = ProtectedFolder.Path;
+			Action removeTasks = Cleanup.RemoveTasks, deleteChipKey = Cleanup.DeleteChipKey;
+			int tasks = 0, keys = 0;
+			try
+			{
+				ProtectedFolder.Path = Path.Combine(Path.GetTempPath(), "bitlocker.tests " + Guid.NewGuid());
+				Directory.CreateDirectory(ProtectedFolder.Path);
+				File.WriteAllText(ProtectedFolder.GetFile("saved.xml"), "");
+				Cleanup.RemoveTasks = () =>
+				{
+					tasks++;
+					throw new BitlockerException("shouldn't stop the rest");
+				};
+				Cleanup.DeleteChipKey = () => keys++;
+
+				new Autostart(@"D:\another copy\Bitlocker.exe", standalone: false, useTask: false).Set(true, true);
+				Cleanup.Run(Program, deletePasswords);
+				Assert.IsNotNull(Command(), "that copy isn't being removed");
+				new Autostart(Program, standalone: false, useTask: false).Set(true, true);
+				Cleanup.Run(Program, deletePasswords);
+				Assert.IsNull(Command());
+				Assert.AreEqual(2, tasks);
+				Assert.AreEqual(deletePasswords ? 2 : 0, keys);
+				Assert.AreEqual(!deletePasswords, Directory.Exists(ProtectedFolder.Path));
+			}
+			finally
+			{
+				if (Directory.Exists(ProtectedFolder.Path))
+					Directory.Delete(ProtectedFolder.Path, true);
+				ProtectedFolder.Path = folder;
+				Cleanup.RemoveTasks = removeTasks;
+				Cleanup.DeleteChipKey = deleteChipKey;
 			}
 		}
 

@@ -16,6 +16,8 @@ namespace BitLocker.Lib
 
 		public static byte[] Decrypt(byte[] encrypted) => Decrypt(encrypted, KeyName);
 
+		public static void DeleteKey() => DeleteKey(KeyName);
+
 		internal static byte[] Encrypt(byte[] secret, string keyName)
 		{
 			using (CngKey key = CngKey.Exists(keyName, Provider) ? CngKey.Open(keyName, Provider) : CreateKey(keyName))

@@ -44,6 +44,14 @@ namespace BitLocker.Lib
 				File.Move(temporary, path);
 		}
 
+		public static void Delete()
+		{
+			var folder = new DirectoryInfo(Path);
+			// Any user could have made a link here instead, to have something else deleted.
+			if (folder.Exists && (folder.Attributes & FileAttributes.ReparsePoint) == 0)
+				folder.Delete(recursive: true);
+		}
+
 		public static bool IsFileFailure(Exception ex)
 		{
 			return ex is IOException || ex is UnauthorizedAccessException || ex is InvalidOperationException

@@ -128,6 +128,14 @@ namespace Bitlocker.Tests
 			WaitUntil(() => Window.buttonRefresh.IsEnabled);
 		}
 
+		public void Click(MenuItem item)
+		{
+			if (!item.IsEnabled)
+				throw new InvalidOperationException($"{item.Name} is disabled");
+			item.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent, item));
+			WaitUntil(() => Window.buttonRefresh.IsEnabled);
+		}
+
 		public void Unlock(string password)
 		{
 			Password = password;
