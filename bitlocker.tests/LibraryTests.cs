@@ -177,7 +177,70 @@ namespace Bitlocker.Tests
 		}
 
 		[TestMethod]
+		public void AutoUnlockStaysOffAfterUnlocking()
+		{
+			var waiting = new List<Action>();
+			Lib.InBackground = waiting.Add;
+			KeysCanBeDeleted = true;
+			R.AutoUnlock = false;
+
+			R.IsLocked = true;
+			Read(R).Unlock(RecoveryKeyOfR);
+			Assert.AreEqual(0, waiting.Count, "only Windows Home turns it on again");
+
+			Lib.EditionCanAddPasswords = false;
+			Read(R).Unlock(RecoveryKeyOfR);
+			Assert.AreEqual(0, waiting.Count, "it was already open");
+			Q.IsLocked = true;
+			Read(Q).Unlock(RecoveryKeyOfQ);
+			Assert.AreEqual(0, waiting.Count, "it has a password in Windows");
+
+			R.IsLocked = true;
+			Read(R).Unlock(RecoveryKeyOfR);
+			FakeDrive.Log.Clear();
+			System.Threading.Tasks.Task.Delay(50).ContinueWith(t => R.AutoUnlock = true);
+			waiting.Single()();
+			AssertLog("R: key deleted");
+			Assert.IsFalse(R.AutoUnlock);
+
+			waiting.Single()(); // Windows doesn't always turn it on.
+			AssertLog("R: key deleted");
+		}
+
+		[TestMethod]
+		public void AutoUnlockIsNotShownWhileItIsBeingTurnedOff()
+		{
+			Action watch = null;
+			Lib.InBackground = action => watch = action;
+			Lib.EditionCanAddPasswords = false;
+			R.LocksOnlyWithoutAutoUnlock = true;
+			void UnlockR()
+			{
+				R.IsLocked = true;
+				Read(R).Unlock(RecoveryKeyOfR);
+				R.AutoUnlock = true;
+			}
+
+			UnlockR();
+			Assert.AreEqual("", Read(R).AutoUnlockText);
+			Assert.AreEqual("On", Read(Q).AutoUnlockText, "others aren't affected");
+			watch();
+			Assert.AreEqual("On", Read(R).AutoUnlockText, "it couldn't be turned off");
+			StringAssert.Contains(ErrorFrom(() => Read(R).Lock()), "0x80310097");
+
+			KeysCanBeDeleted = true;
+			StringAssert.Contains(ErrorFrom(() => Read(R).Lock()), "0x80310097", "locking shouldn't turn off auto-unlock that someone wants");
+			UnlockR();
+			Read(R).Lock();
+			Assert.IsTrue(R.IsLocked && !R.AutoUnlock, "it can be locked again straight away");
+			watch();
+			Assert.AreEqual(0, Lib.Watched.Count);
+		}
+
+		[TestMethod]
 		public void AutoUnlockThatStaysOnIsReported()
+
+
 		{
 			Lib.EditionCanAddPasswords = false;
 			Q.DisableAutoUnlockResult = OperationResults.EditionNotSupported;

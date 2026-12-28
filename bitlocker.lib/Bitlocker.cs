@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics.Eventing.Reader;
@@ -7,6 +8,8 @@ using System.Linq;
 using System.Management;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
 using BDEWrapper;
 using Microsoft.Win32;
 
@@ -44,7 +47,7 @@ namespace BitLocker.Lib
 
 					// This can't be read for locked drives or the Windows drive, so it stays off for those.
 					if (!Locked && drive.IsAutoUnlockEnabled(out bool autoUnlock) == OperationResults.S_OK)
-						AutoUnlock = autoUnlock;
+						AutoUnlock = autoUnlock && !Watched.ContainsKey(DeviceID); // It's about to be turned off again.
 
 					// Unlike the above, these can also be read while the drive is locked.
 					ILookup<KeyProtectorType, string> protectors = drive.KeyProtectors.ToLookup(k => k.Type, k => k.VolumeKeyProtectorID);
@@ -79,6 +82,45 @@ namespace BitLocker.Lib
 			/// Unlocks the drive with either its password or its 48-digit recovery key.
 			/// </summary>
 			public void Unlock(string passwordOrRecoveryKey)
+			{
+				OpenDrive(passwordOrRecoveryKey);
+				// Windows Home won't lock a drive that has auto-unlock on, so it was off. Drives with a password in Windows
+				// weren't encrypted by Device Encryption, so Windows leaves those alone.
+				if (Locked && !EditionCanDisableAutoUnlock && !HasPassword)
+				{
+					Watched[DeviceID] = true;
+					InBackground(KeepAutoUnlockOff);
+				}
+			}
+
+			/// <summary>
+			/// Windows Home turns auto-unlock on again a few seconds after a drive is unlocked. Waits for that, and turns it off.
+			/// </summary>
+			private void KeepAutoUnlockOff()
+			{
+				try
+				{
+					for (DateTime end = DateTime.UtcNow + WatchFor; DateTime.UtcNow < end; Thread.Sleep(WatchEvery))
+					{
+						bool enabled = false;
+						if (Invoke(() => _drive.IsAutoUnlockEnabled(out enabled)) != OperationResults.S_OK || !enabled)
+							continue;
+						Thread.Sleep(WatchEvery); // Let Windows finish.
+						DeleteAutoUnlockKey();
+						return;
+					}
+				}
+				catch (BitlockerException)
+				{
+					// The drive has probably gone.
+				}
+				finally
+				{
+					Watched.TryRemove(DeviceID, out _); // If auto-unlock is still on, the list should show it.
+				}
+			}
+
+			private void OpenDrive(string passwordOrRecoveryKey)
 			{
 				string recoveryKey = NormalizeRecoveryKey(passwordOrRecoveryKey);
 				string incorrect = Strings.Join(Strings.Get("WrongPassword"), DescribeMistypedKey(passwordOrRecoveryKey));
@@ -185,7 +227,7 @@ namespace BitLocker.Lib
 				if (Locked)
 				{
 					// Windows can check it by opening the drive.
-					Unlock(passwordOrRecoveryKey);
+					OpenDrive(passwordOrRecoveryKey);
 					Invoke(() => _drive.Lock(false));
 					return;
 				}
@@ -275,6 +317,9 @@ namespace BitLocker.Lib
 			public void Lock()
 			{
 				OperationResults result = Invoke(() => _drive.Lock(false));
+				// Windows has just turned auto-unlock on, and it hasn't been turned off again yet.
+				if (result == OperationResults.FVE_E_AUTO_UNLOCK_PREVENTS_LOCK && Watched.ContainsKey(DeviceID) && DeleteAutoUnlockKey())
+					result = Invoke(() => _drive.Lock(false));
 				if (result == OperationResults.E_ACCESSDENIED)
 				{
 					string users = DescribeUsers(DriveUsers.Find(DeviceID));
@@ -299,6 +344,14 @@ namespace BitLocker.Lib
 		/// </summary>
 		// Elsewhere, the app deletes the key that Windows saved instead.
 		public static bool EditionCanDisableAutoUnlock => EditionCanAddPasswords;
+
+		// The drives being watched by KeepAutoUnlockOff.
+		internal static readonly ConcurrentDictionary<string, bool> Watched = new ConcurrentDictionary<string, bool>();
+
+		// How to keep auto-unlock off after unlocking a drive. Replaced in tests.
+		internal static Action<Action> InBackground = action => Task.Run(action);
+		internal static TimeSpan WatchFor = TimeSpan.FromMinutes(1);
+		internal static TimeSpan WatchEvery = TimeSpan.FromSeconds(1);
 
 		// Where the drives' details come from. Replaced in tests.
 		internal static Func<IEnumerable<EncryptedDrive>> ReadDrives = () => new EncryptedDrives().Drives;

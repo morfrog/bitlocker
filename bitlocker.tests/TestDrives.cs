@@ -74,6 +74,10 @@ namespace Bitlocker.Tests
 			Lib.ReadSizes = () => sizes;
 			Lib.ReadBackups = () => new Dictionary<Guid, DateTime> { [keyOfQ] = new DateTime(2026, 12, 26, 8, 14, 0) };
 			Lib.EditionCanAddPasswords = true;
+			Lib.InBackground = action => { };
+			Lib.Watched.Clear();
+			Lib.WatchFor = TimeSpan.FromMilliseconds(200);
+			Lib.WatchEvery = TimeSpan.FromMilliseconds(1);
 			Users.Clear();
 			DriveUsers.Find = id => Users.TryGetValue(id, out List<DriveUser> users) ? users.ToList() : new List<DriveUser>();
 

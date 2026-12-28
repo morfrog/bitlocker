@@ -32,7 +32,7 @@ You can also run the app without installing it. It offers to install the service
 
 Windows Home has no option to turn on BitLocker for a drive you choose. If its Device Encryption feature is on, though, Windows can encrypt a new partition on your internal drive by itself. This app can then lock that partition and open it with a password.
 
-**How this works on Windows Home:** Home has no setting to turn off auto-unlock. Instead, the app deletes the key that Windows saved to open the drive by itself. Microsoft doesn't document this, so a Windows update could stop it from working, and you may not be able to turn auto-unlock back on.
+**How this works on Windows Home:** Home has no setting to turn off auto-unlock. Instead, the app deletes the key that Windows saved to open the drive by itself. Microsoft doesn't document this, so a Windows update could stop it from working, and you may not be able to turn auto-unlock back on. Windows turns it back on a few seconds after such a drive is unlocked, so the app then turns it off again. If you unlock the drive in File Explorer instead, choose **Turn off auto-unlock** again.
 
 **1. Check that Device Encryption is on.** Open **Settings > Privacy & security > Device encryption**. If it isn't listed, either you aren't signed in as an administrator or this PC doesn't support it. Without it, these steps won't work. Turning it on also encrypts your Windows drive, so make sure you can find that drive's recovery key too.
 

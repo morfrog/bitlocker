@@ -32,7 +32,7 @@ Puoi anche eseguire l'app senza installarla. Ti proporrà di installare il servi
 
 Windows Home non ha un'opzione per attivare BitLocker su un'unità a tua scelta. Se però la funzionalità Crittografia dispositivo è attiva, Windows può crittografare da solo una nuova partizione sull'unità interna. Questa app può poi bloccare quella partizione e aprirla con una password.
 
-**Come funziona in Windows Home:** l'edizione Home non ha un'impostazione per disattivare lo sblocco automatico. L'app elimina invece la chiave che Windows ha salvato per aprire l'unità da solo. Microsoft non documenta questo metodo, quindi un aggiornamento di Windows potrebbe impedirne il funzionamento e potresti non riuscire a riattivare lo sblocco automatico.
+**Come funziona in Windows Home:** l'edizione Home non ha un'impostazione per disattivare lo sblocco automatico. L'app elimina invece la chiave che Windows ha salvato per aprire l'unità da solo. Microsoft non documenta questo metodo, quindi un aggiornamento di Windows potrebbe impedirne il funzionamento e potresti non riuscire a riattivare lo sblocco automatico. Windows lo riattiva alcuni secondi dopo lo sblocco di un'unità di questo tipo, quindi l'app lo disattiva di nuovo. Se invece sblocchi l'unità in Esplora file, scegli di nuovo **Disattiva sblocco automatico**.
 
 **1. Verifica che Crittografia dispositivo sia attiva.** Apri **Impostazioni > Privacy e sicurezza > Crittografia dispositivo**. Se non è nell'elenco, non hai eseguito l'accesso come amministratore oppure questo PC non la supporta. Senza di essa, questi passaggi non funzioneranno. Se la attivi, viene crittografata anche l'unità di Windows, quindi assicurati di poter trovare anche la chiave di ripristino di quell'unità.
 

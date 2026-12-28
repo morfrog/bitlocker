@@ -21,6 +21,7 @@ namespace Bitlocker.Tests
 		public bool IsLocked;
 		public bool AutoUnlock;
 		public bool KeepsAutoUnlock;
+		public bool LocksOnlyWithoutAutoUnlock;
 		public bool InUse;
 		public bool Unreadable;
 		public OperationResults LockResult = OperationResults.S_OK;
@@ -83,6 +84,8 @@ namespace Bitlocker.Tests
 			Assert(!forceDismount, "the app must never force a drive closed");
 			if (InUse)
 				return OperationResults.E_ACCESSDENIED;
+			if (LocksOnlyWithoutAutoUnlock && AutoUnlock)
+				return OperationResults.FVE_E_AUTO_UNLOCK_PREVENTS_LOCK;
 			if (LockResult != OperationResults.S_OK)
 				return LockResult;
 			Log.Add($"{_letter} lock");
