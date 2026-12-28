@@ -21,7 +21,7 @@ namespace BitLocker.Lib
 		public static string Get(string key, params object[] values)
 		{
 			string text = Find(UserLanguage.Current, key) ?? Find(UserLanguage.English, key) ?? key;
-			return values.Length == 0 ? text : string.Format(CultureInfo.CurrentCulture, text, values);
+			return values.Length == 0 ? text : string.Format(UserLanguage.Formats, text, values);
 		}
 
 		/// <summary>Gets a message about one or more drives. The key has one version for each, ending in _One and _Many.</summary>
@@ -36,7 +36,7 @@ namespace BitLocker.Lib
 			return string.Join(language == "ja" || language == "zh-Hans" ? "" : " ", sentences.Where(s => !string.IsNullOrEmpty(s)));
 		}
 
-		public static string FormatDate(DateTime date) => date.ToString(Get("DateFormat"), CultureInfo.CurrentCulture);
+		public static string FormatDate(DateTime date) => date.ToString(Get("DateFormat"), UserLanguage.Formats);
 
 		// Naming the neutral culture stops this from looking for a separate library.
 		internal static string Find(string language, string key) => Files[language].GetString(key, CultureInfo.InvariantCulture);

@@ -8,7 +8,6 @@
     <DockPanel>
         <Button x:Name="buttonClose" DockPanel.Dock="Bottom" Content="{local:Text Close}" MinWidth="80" Padding="8,3" Margin="12"
                 HorizontalAlignment="Right" IsCancel="True" Click="ButtonClose_Click"/>
-        <TextBlock x:Name="textEnglish" DockPanel.Dock="Top" Text="{local:Text HelpInEnglish}" TextWrapping="Wrap" Margin="12,12,12,0"/>
         <FlowDocumentScrollViewer x:Name="viewer" VerticalScrollBarVisibility="Auto" BorderBrush="LightGray" BorderThickness="0,0,0,1"/>
     </DockPanel>
 </Window>

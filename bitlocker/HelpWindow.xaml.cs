@@ -6,7 +6,7 @@ using BitLocker.Lib;
 namespace Bitlocker
 {
 	/// <summary>
-	/// Shows the parts of the README that are about using the app.
+	/// Shows the parts of the README that are about using the app, or a translation of them from the Help folder.
 	/// </summary>
 	public partial class HelpWindow : Window
 	{
@@ -21,20 +21,18 @@ namespace Bitlocker
 			InitializeComponent();
 			Contents = new MarkdownDocument(ReadHelp(), uri => _openLink(uri));
 			viewer.Document = Contents.Document;
-			if (UserLanguage.Current == UserLanguage.English)
-				textEnglish.Visibility = Visibility.Collapsed;
 		}
 
 		internal MarkdownDocument Contents { get; }
 
-		private static string ReadHelp()
+		internal static string ReadHelp()
 		{
-			using (Stream stream = typeof(HelpWindow).Assembly.GetManifestResourceStream("Help.md"))
+			using (Stream stream = typeof(HelpWindow).Assembly.GetManifestResourceStream($"Help.{UserLanguage.Current}.md"))
 			using (var reader = new StreamReader(stream))
 			{
 				string readme = reader.ReadToEnd().Replace("\r\n", "\n");
 				int end = readme.IndexOf(FirstDeveloperSection, StringComparison.Ordinal);
-				return end < 0 ? readme : readme.Substring(0, end);
+				return (end < 0 ? readme : readme.Substring(0, end)).TrimEnd();
 			}
 		}
 

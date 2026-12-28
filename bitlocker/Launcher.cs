@@ -83,7 +83,7 @@ namespace Bitlocker
 			}
 		}
 
-		private static void Watch(MainWindow window, SingleInstance instance)
+		internal static void Watch(MainWindow window, SingleInstance instance)
 		{
 			instance.Watch(window);
 			window._languageChanged = () =>

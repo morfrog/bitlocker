@@ -118,7 +118,17 @@
                     </ContextMenu>
                 </Button.ContextMenu>
             </Button>
-            <Button x:Name="buttonSettings" Content="{local:Text Settings}" MinWidth="80" Padding="8,3" Margin="8,0,0,0" Click="ButtonSettings_Click"/>
+            <Button x:Name="buttonSettings" Content="{local:Text Settings}" MinWidth="80" Padding="8,3" Margin="8,0,0,0" Click="ButtonSettings_Click">
+                <!-- The icons lead back to the language setting for someone who can't read the current one. -->
+                <Button.ContentTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE713;" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <AccessText Text="{Binding}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </Button.ContentTemplate>
+            </Button>
         </StackPanel>
         <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
             <Button x:Name="buttonLock" Content="{local:Text Lock}" MinWidth="80" Padding="8,3" Click="ButtonLock_Click"/>

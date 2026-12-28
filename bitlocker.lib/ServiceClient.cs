@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Globalization;
 using System.IO;
 using System.IO.Pipes;
 using System.Security.Principal;
@@ -65,7 +64,7 @@ namespace BitLocker.Lib
 		{
 			// So that its messages can be shown as they are.
 			request.Language = UserLanguage.Current;
-			request.Formats = CultureInfo.CurrentCulture.Name;
+			request.Formats = UserLanguage.Formats.Name;
 			Response response;
 			try
 			{

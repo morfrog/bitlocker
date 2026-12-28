@@ -412,10 +412,6 @@ Turn it off anyway?</value>
     <value>BitLocker Manager help</value>
     <comment>Help and About windows.</comment>
   </data>
-  <data name="HelpInEnglish" xml:space="preserve">
-    <value>This help is only available in English.</value>
-    <comment>Help and About windows.</comment>
-  </data>
   <data name="AboutTitle" xml:space="preserve">
     <value>About BitLocker Manager</value>
     <comment>Help and About windows.</comment>

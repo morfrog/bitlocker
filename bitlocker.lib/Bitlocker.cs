@@ -353,7 +353,7 @@ namespace BitLocker.Lib
 				value /= 1024;
 				unit++;
 			}
-			return Strings.Get("Size_" + unit, value.ToString(value < 10 && unit > 0 ? "0.0" : "0"));
+			return Strings.Get("Size_" + unit, value.ToString(value < 10 && unit > 0 ? "0.0" : "0", UserLanguage.Formats));
 		}
 
 		private static string DescribeUnlocked(EncryptedDrive drive)

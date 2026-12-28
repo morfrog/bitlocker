@@ -9,7 +9,16 @@
         <CheckBox x:Name="checkStartup" Content="{local:Text RunAtStartup}"/>
         <CheckBox x:Name="checkMinimised" Content="{local:Text RunMinimised}" Margin="20,8,0,0"
                   IsEnabled="{Binding IsChecked, ElementName=checkStartup}"/>
-        <Label Content="{local:Text LanguageLabel}" Target="{Binding ElementName=listLanguages}" Padding="0,4" Margin="0,12,0,0"/>
+        <Label Content="{local:Text LanguageLabel}" Target="{Binding ElementName=listLanguages}" Padding="0,4" Margin="0,12,0,0">
+            <Label.ContentTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE774;" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <AccessText Text="{Binding}"/>
+                    </StackPanel>
+                </DataTemplate>
+            </Label.ContentTemplate>
+        </Label>
         <ComboBox x:Name="listLanguages" DisplayMemberPath="Value" SelectedValuePath="Key"/>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
             <Button x:Name="buttonOK" Content="{local:Text OK}" MinWidth="80" Padding="8,3" IsDefault="True" Click="ButtonOK_Click"/>

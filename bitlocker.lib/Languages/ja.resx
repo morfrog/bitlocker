@@ -314,9 +314,6 @@
   <data name="HelpTitle" xml:space="preserve">
     <value>BitLocker Manager のヘルプ</value>
   </data>
-  <data name="HelpInEnglish" xml:space="preserve">
-    <value>このヘルプは英語のみです。</value>
-  </data>
   <data name="AboutTitle" xml:space="preserve">
     <value>BitLocker Manager のバージョン情報</value>
   </data>

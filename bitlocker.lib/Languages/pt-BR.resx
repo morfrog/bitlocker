@@ -314,9 +314,6 @@ Desativar mesmo assim?</value>
   <data name="HelpTitle" xml:space="preserve">
     <value>Ajuda do BitLocker Manager</value>
   </data>
-  <data name="HelpInEnglish" xml:space="preserve">
-    <value>Esta ajuda está disponível somente em inglês.</value>
-  </data>
   <data name="AboutTitle" xml:space="preserve">
     <value>Sobre o BitLocker Manager</value>
   </data>

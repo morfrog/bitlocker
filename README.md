@@ -9,9 +9,9 @@ A small Windows app that lists your BitLocker drives, and unlocks or locks sever
 - Locks drives. It never forces a drive closed while files are open.
 - Turns off auto-unlock, so a drive stays locked after a restart until you unlock it. Windows Home can't do this, so there the app locks the drive each time Windows starts instead.
 - Sets a password on a drive that has none. On Windows Home, the password works in this app only. See [how to make a password-protected drive on Windows Home](#making-a-password-protected-drive-on-windows-home).
+- Works in English, German, French, Spanish, Italian, Brazilian Portuguese, Japanese and Simplified Chinese. It uses the same language as Windows unless you choose another in **Settings**.
 
 > **Save your recovery keys first.** Without a password or recovery key, a locked drive can't be opened again. Windows often saves recovery keys to your [Microsoft account](https://account.microsoft.com/devices/recoverykey).
-- Works in English, German, French, Spanish, Italian, Brazilian Portuguese, Japanese and Simplified Chinese. It uses the same language as Windows unless you choose another in **Settings**.
 
 ## Installing it
 
@@ -142,9 +142,9 @@ They don't cover the calls into Windows itself. Try changes to those on a drive 
 
 The text is in `bitlocker.lib/Languages`, with one file for each language. Notes for translators are in `en.resx`. The translations haven't been checked by native speakers yet, so corrections are welcome.
 
-To add a language, copy `en.resx`, name it after the language's code, such as `nl.resx`, and add the code to `UserLanguage.Names`. The tests check that nothing is missing and that Alt letters don't clash.
+To add a language, copy `en.resx`, name it after the language's code, such as `nl.resx`, translate the help into a file with the same name in `bitlocker/Help`, and add the code to `UserLanguage.Names`. The tests check that nothing is missing and that Alt letters don't clash.
 
-The help and the installer are only in English.
+The English help comes from this file, so change the translations in `bitlocker/Help` when you change it. The installer is only in English.
 
 ## Layout
 

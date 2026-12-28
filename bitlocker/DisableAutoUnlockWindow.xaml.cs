@@ -87,7 +87,7 @@ namespace Bitlocker
 		private void TextConfirm_TextChanged(object sender, TextChangedEventArgs e)
 		{
 			// Not everyone has a keyboard with the right accents.
-			buttonTurnOff.IsEnabled = string.Compare(textConfirm.Text.Trim(), _phrase, CultureInfo.CurrentCulture,
+			buttonTurnOff.IsEnabled = string.Compare(textConfirm.Text.Trim(), _phrase, UserLanguage.Formats,
 				CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace | CompareOptions.IgnoreWidth) == 0;
 		}
 

@@ -134,7 +134,11 @@
     <None Include="app.ico" />
     <EmbeddedResource Include="..\README.md">
       <Link>Help.md</Link>
-      <LogicalName>Help.md</LogicalName>
+      <LogicalName>Help.en.md</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Help\*.md">
+      <WithCulture>false</WithCulture>
+      <LogicalName>Help.%(Filename).md</LogicalName>
     </EmbeddedResource>
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>

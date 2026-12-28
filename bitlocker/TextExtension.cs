@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Globalization;
 using System.Windows.Markup;
 using BitLocker.Lib;
 
@@ -26,6 +25,6 @@ namespace Bitlocker
 	/// </summary>
 	public class TextLanguageExtension : MarkupExtension
 	{
-		public override object ProvideValue(IServiceProvider serviceProvider) => XmlLanguage.GetLanguage(CultureInfo.CurrentCulture.Name);
+		public override object ProvideValue(IServiceProvider serviceProvider) => XmlLanguage.GetLanguage(UserLanguage.Formats.Name);
 	}
 }

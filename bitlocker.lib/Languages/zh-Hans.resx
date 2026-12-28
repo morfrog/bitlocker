@@ -314,9 +314,6 @@
   <data name="HelpTitle" xml:space="preserve">
     <value>BitLocker Manager 帮助</value>
   </data>
-  <data name="HelpInEnglish" xml:space="preserve">
-    <value>此帮助仅提供英文版。</value>
-  </data>
   <data name="AboutTitle" xml:space="preserve">
     <value>关于 BitLocker Manager</value>
   </data>

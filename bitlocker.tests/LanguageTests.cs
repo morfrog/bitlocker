@@ -22,9 +22,8 @@ namespace Bitlocker.Tests
 		[AssemblyInitialize]
 		public static void UseEnglish(TestContext context)
 		{
-			UserLanguage.SettingsKey = @"Software\BitLocker Manager tests";
-			UserLanguage.Use(UserLanguage.English);
-			CultureInfo.DefaultThreadCurrentCulture = CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
+			UserLanguage.SettingsKey = $@"Software\BitLocker Manager tests {System.Diagnostics.Process.GetCurrentProcess().Id}";
+			UserLanguage.Use(UserLanguage.English, CultureInfo.GetCultureInfo("en-US"));
 		}
 
 		[TestCleanup]
@@ -117,7 +116,7 @@ namespace Bitlocker.Tests
 			Check("pt-BR", null, "1,5 GB", "8 de mar\u00E7o de 2026");
 			Check("ja", "ja-JP", "1.5 GB", "2026\u5E743\u67088\u65E5");
 			Assert.AreEqual("en", UserLanguage.Current, "the language should go back afterwards");
-			Assert.AreEqual("en-US", CultureInfo.CurrentCulture.Name);
+			Assert.AreEqual("en-US", UserLanguage.Formats.Name);
 		}
 
 		[TestMethod]
@@ -200,6 +199,116 @@ namespace Bitlocker.Tests
 			next.Window.Close();
 			Assert.IsFalse(SingleInstance.IsRunning(name, show: false));
 		});
+
+		[TestMethod]
+		public void TheHelpIsTranslated() => WindowDriver.Run(() =>
+		{
+			UserLanguage.Use("en");
+			string[] english = HelpWindow.ReadHelp().Split('\n');
+			foreach (string code in UserLanguage.Names.Keys)
+			{
+				UserLanguage.Use(code);
+				string help = HelpWindow.ReadHelp();
+				string[] lines = help.Split('\n');
+				Assert.AreEqual(english.Length, lines.Length, code + ": change every translation when the README changes");
+				for (int i = 0; i < lines.Length; i++)
+				{
+					Assert.AreEqual(Regex.Match(english[i], @"^(#+ |- |> |\d\. |$)").Value, Regex.Match(lines[i], @"^(#+ |- |> |\d\. |$)").Value, $"{code} line {i + 1}");
+					Assert.AreEqual(Regex.Matches(english[i], "`[^`]*`").Count, Regex.Matches(lines[i], "`[^`]*`").Count, $"{code} line {i + 1}");
+				}
+				// So that the help and the app call things the same.
+				foreach (string key in new[] { "SetPasswordMenu", "TurnOffMenu", "StopLocking", "Refresh", "RunAtStartup", "RunMinimised", "LocksAtStartup" })
+				{
+					string name = Regex.Replace(Strings.Get(key), @"\(_.\)|_|\.\.\.", "");
+					Assert.IsTrue(help.Contains($"**{name}**"), $"{code}: {name}");
+				}
+				var window = new HelpWindow();
+				foreach (Match link in Regex.Matches(help, @"\]\((#[^)]*)\)"))
+					Assert.IsNotNull(window.Contents.FindHeading(link.Groups[1].Value), $"{code}: {link.Value}");
+				window.Close();
+			}
+		});
+
+		[TestMethod]
+		public void ANewLanguageStays() => WindowDriver.Run(() =>
+		{
+			Lib.EditionCanAddPasswords = false;
+			StartupLocks[Q.DeviceID] = StartupLockState.On;
+			MainWindow window = new WindowDriver().Window;
+			Launcher.Watch(window, SingleInstance.Claim(SingleInstance.GetName("test " + Guid.NewGuid())));
+			// One change after another, each starting from a click on Settings as it does in the app.
+			foreach (string code in new[] { "de", "zh-Hans", "fr", "en" })
+			{
+				window = ChangeLanguage(window, code);
+				CheckText(window, code);
+				window.buttonRefresh.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+				WindowDriver.WaitUntil(() => window.buttonRefresh.IsEnabled);
+				CheckText(window, code);
+			}
+			window.Close();
+		});
+
+		/// <summary>Chooses a language in Settings, and returns the window that replaces this one.</summary>
+		private static MainWindow ChangeLanguage(MainWindow window, string code)
+		{
+			window._showSettings = s =>
+			{
+				s.listLanguages.SelectedValue = code;
+				s.Close();
+				return true;
+			};
+			MainWindow next = null;
+			Action reopen = window._languageChanged;
+			window._languageChanged = () =>
+			{
+				reopen();
+				next = PresentationSource.CurrentSources.Cast<PresentationSource>().Select(s => s.RootVisual).OfType<MainWindow>()
+					.Single(m => m != window && m.IsVisible);
+			};
+			window.buttonSettings.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+			WindowDriver.WaitUntil(() => next?.buttonRefresh.IsEnabled == true);
+			return next;
+		}
+
+		/// <summary>Checks text that is made after the window opens, as well as text that is there from the start.</summary>
+		private void CheckText(MainWindow window, string code)
+		{
+			string Expected(string key) => Strings.Find(code, key);
+
+			DriveDetails q = window.listDrives.Items.Cast<DriveDetails>().Single(d => d.DeviceID == Q.DeviceID);
+			Assert.AreEqual(Expected("LocksAtStartup"), q.AutoUnlockText);
+			Assert.AreEqual(Expected("On"), window.listDrives.Items.Cast<DriveDetails>().Single(d => d.DeviceID == R.DeviceID).AutoUnlockText);
+			Assert.AreEqual(Expected("UnlockedStatus"), q.Status);
+			Assert.AreEqual(Expected("Yes"), q.HasPasswordText);
+			Assert.AreEqual(code == "fr" ? "1,0 To" : code == "de" ? "1,0 TB" : "1.0 TB", q.SizeText.Replace('\u00A0', ' '));
+			CollectionAssert.AreEqual(new[] { "ColumnDrive", "ColumnSize", "ColumnStatus", "ColumnAutoUnlock", "ColumnHasPassword" }.Select(Expected).ToList(),
+				window.Columns.Select(c => c.Title).ToList());
+
+			window.listDrives.SelectedItem = q;
+			WindowDriver.Pump();
+			Assert.AreEqual(Expected("SetPasswordMenu"), window.menuSetPassword.Header);
+			Assert.AreEqual(Expected("HasWindowsPassword"), window.menuSetPassword.ToolTip);
+			Assert.AreEqual(Expected("StopLocking"), window.menuDisableAutoUnlock.Header);
+			window.listDrives.SelectedItem = window.listDrives.Items.Cast<DriveDetails>().Single(d => d.DeviceID == R.DeviceID);
+			WindowDriver.Pump();
+			Assert.AreEqual(Expected("TurnOffMenu"), window.menuDisableAutoUnlock.Header);
+
+			string about = null;
+			window._showAbout = a => about = a.Title;
+			window.menuAbout.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+			Assert.AreEqual(Expected("AboutTitle"), about);
+
+			void CheckTitle(Window dialog, string key)
+			{
+				Assert.AreEqual(Expected(key), dialog.Title);
+				dialog.Close();
+			}
+			CheckTitle(new SetPasswordWindow(Read(R), true), "SetPasswordTitle");
+			CheckTitle(new ConfirmOwnerWindow(Read(R)), "OwnerTitle");
+			CheckTitle(new DisableAutoUnlockWindow(new List<DriveDetails> { Read(R) }, null), "TurnOffTitle");
+			CheckTitle(new SettingsWindow(false, false), "SettingsTitle");
+			CheckTitle(new HelpWindow(), "HelpTitle");
+		}
 
 		[TestMethod]
 		public void ThePhraseCanBeTypedWithoutAccents() => WindowDriver.Run(() =>

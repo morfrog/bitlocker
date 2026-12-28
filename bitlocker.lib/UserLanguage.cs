@@ -39,8 +39,17 @@ namespace BitLocker.Lib
 			["zh-Hans"] = "\u7B80\u4F53\u4E2D\u6587",
 		};
 
-		/// <summary>The language in use on this thread. It always has a translation.</summary>
-		public static string Current => Find(CultureInfo.CurrentUICulture);
+		// .NET's own setting, CurrentUICulture, isn't enough: a change made in an async method is undone when the method ends.
+		private static Choice _program = new Choice(Find(WindowsLanguage), WindowsFormats);
+
+		[ThreadStatic]
+		private static Choice _thread;
+
+		/// <summary>The language in use. It always has a translation.</summary>
+		public static string Current => (_thread ?? _program).Code;
+
+		/// <summary>How to write dates and numbers. Use this instead of CurrentCulture for anything the user sees.</summary>
+		public static CultureInfo Formats => (_thread ?? _program).Formats;
 
 		/// <summary>The language the app uses if the user hasn't chosen one.</summary>
 		public static string Default => Find(WindowsLanguage);
@@ -88,12 +97,9 @@ namespace BitLocker.Lib
 		}
 
 		/// <summary>Switches the whole program to a language, or to the same one as Windows if this is null.</summary>
-		public static void Use(string code)
-		{
-			code = code ?? Default;
-			CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(code);
-			CultureInfo.DefaultThreadCurrentCulture = CultureInfo.CurrentCulture = GetFormats(code, WindowsFormats);
-		}
+		public static void Use(string code) => Use(code, WindowsFormats);
+
+		internal static void Use(string code, CultureInfo region) => _program = new Choice(code ?? Default, region);
 
 		/// <summary>
 		/// Switches this thread to a caller's language until the result is disposed. For the service, which answers several
@@ -102,12 +108,9 @@ namespace BitLocker.Lib
 		/// <param name="formats">The name of the caller's culture for dates and numbers.</param>
 		internal static IDisposable UseHere(string code, string formats)
 		{
-			var previous = new Restore(CultureInfo.CurrentUICulture, CultureInfo.CurrentCulture);
+			var previous = new Restore(_thread);
 			// Both come from another program, so don't trust them to be right.
-			if (code == null || !Names.ContainsKey(code))
-				code = English;
-			CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(code);
-			CultureInfo.CurrentCulture = GetFormats(code, FindCulture(formats));
+			_thread = new Choice(code != null && Names.ContainsKey(code) ? code : English, FindCulture(formats));
 			return previous;
 		}
 
@@ -145,22 +148,28 @@ namespace BitLocker.Lib
 			}
 		}
 
+		private sealed class Choice
+		{
+			public readonly string Code;
+			public readonly CultureInfo Formats;
+
+			public Choice(string code, CultureInfo region)
+			{
+				Code = code;
+				Formats = GetFormats(code, region);
+			}
+		}
+
 		private sealed class Restore : IDisposable
 		{
-			private readonly CultureInfo _language;
-			private readonly CultureInfo _formats;
+			private readonly Choice _previous;
 
-			public Restore(CultureInfo language, CultureInfo formats)
+			public Restore(Choice previous)
 			{
-				_language = language;
-				_formats = formats;
+				_previous = previous;
 			}
 
-			public void Dispose()
-			{
-				CultureInfo.CurrentUICulture = _language;
-				CultureInfo.CurrentCulture = _formats;
-			}
+			public void Dispose() => _thread = _previous;
 		}
 	}
 }
