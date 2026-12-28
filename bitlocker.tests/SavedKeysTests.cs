@@ -201,6 +201,7 @@ namespace Bitlocker.Tests
 		{
 			string keyName = "bitlocker.tests " + Guid.NewGuid();
 			byte[] secret = Enumerable.Range(0, 32).Select(i => (byte)i).ToArray();
+			bool hasChip = true;
 			try
 			{
 				byte[] encrypted;
@@ -210,6 +211,7 @@ namespace Bitlocker.Tests
 				}
 				catch (Exception ex) when (ex is CryptographicException || ex is PlatformNotSupportedException)
 				{
+					hasChip = false;
 					Assert.Inconclusive("This PC has no usable TPM: " + ex.Message);
 					return;
 				}
@@ -221,7 +223,8 @@ namespace Bitlocker.Tests
 			}
 			finally
 			{
-				SecurityChip.DeleteKey(keyName);
+				if (hasChip) // Without one, even looking for the key fails.
+					SecurityChip.DeleteKey(keyName);
 			}
 		}
 
