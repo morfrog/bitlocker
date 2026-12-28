@@ -15,7 +15,7 @@ BitLocker ドライブを一覧表示し、複数のドライブをまとめて�
 
 ## インストール
 
-`BitLockerManager.msi` を実行します。アプリの実行方法を選ぶ画面が表示されます。
+[最新リリース](https://github.com/morfrog/bitlocker/releases/latest)から `BitLockerManager.msi` をダウンロードして実行します。アプリの実行方法を選ぶ画面が表示されます。
 
 - **サービスとアプリ** (Service and app) (推奨): バックグラウンドのサービスが処理を行います。アプリに管理者権限は必要ありません。
 - **スタンドアロン アプリ** (Standalone app): サービスはなく、アプリを開くたびに管理者権限を求められます。

@@ -3,6 +3,7 @@ name: Build and test
 on:
   push:
     branches: [ "master" ]
+    tags: [ "v*" ] # Makes a draft release.
   pull_request:
     branches: [ "master" ]
   workflow_dispatch: # Adds a button to run it by hand.
@@ -67,6 +68,14 @@ jobs:
       with:
         dotnet-version: 10.0.x
 
+    - name: Check that the tag matches Version.cs
+      if: startsWith(github.ref, 'refs/tags/')
+      shell: pwsh
+      run: |
+        if ((Get-Content Version.cs -Raw) -notmatch 'AssemblyFileVersion\("(\d+\.\d+\.\d+)(\.\d+)?"\)') { throw 'There is no version in Version.cs.' }
+        $expected = 'v' + $Matches[1]
+        if ($env:GITHUB_REF_NAME -cne $expected) { throw "The tag is $env:GITHUB_REF_NAME, but Version.cs needs $expected." }
+
     # Not signed, because there is no certificate yet.
     - name: Build the MSI
       run: installer\build.ps1
@@ -77,3 +86,38 @@ jobs:
         name: BitLockerManager
         path: installer\bin\BitLockerManager.msi
         if-no-files-found: error
+
+  release:
+    name: Draft release
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: installer
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+
+    steps:
+    - name: Get the MSI
+      uses: actions/download-artifact@v8
+      with:
+        name: BitLockerManager
+
+    # Only people who can change the repository see a draft. Check it on GitHub, then publish it there.
+    - name: Make the draft
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+      run: |
+        sha256sum BitLockerManager.msi > BitLockerManager.msi.sha256
+        cat > notes.md <<EOF
+        Download \`BitLockerManager.msi\` below and run it. It needs Windows 10 or 11 and .NET Framework 4.8.
+
+        **The installer isn't signed yet**, so Windows may warn you about an unknown publisher. To check your download, run this in PowerShell in the same folder:
+
+        \`\`\`powershell
+        (Get-FileHash BitLockerManager.msi).Hash
+        \`\`\`
+
+        It should show \`$(cut -d ' ' -f 1 BitLockerManager.msi.sha256 | tr a-f A-F)\`.
+        EOF
+        gh release create "$GITHUB_REF_NAME" BitLockerManager.msi BitLockerManager.msi.sha256 --draft --verify-tag --title "BitLocker Manager ${GITHUB_REF_NAME#v}" --notes-file notes.md

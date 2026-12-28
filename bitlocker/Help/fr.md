@@ -15,7 +15,7 @@ Une petite application Windows qui affiche vos lecteurs BitLocker et permet d'en
 
 ## Installer l'application
 
-Lancez `BitLockerManager.msi`. Le programme d'installation demande comment l'application doit fonctionner :
+Téléchargez `BitLockerManager.msi` depuis la [dernière version](https://github.com/morfrog/bitlocker/releases/latest), puis lancez-le. Le programme d'installation demande comment l'application doit fonctionner :
 
 - **Service et application** (Service and app) (recommandé) : un service en arrière-plan fait le travail. L'application n'a pas besoin des droits d'administrateur.
 - **Application autonome** (Standalone app) : il n'y a pas de service, et l'application demande les droits d'administrateur chaque fois que vous l'ouvrez.

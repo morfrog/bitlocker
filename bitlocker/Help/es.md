@@ -15,7 +15,7 @@ Una pequeña aplicación de Windows que muestra tus unidades de BitLocker y desb
 
 ## Instalación
 
-Ejecuta `BitLockerManager.msi`. Te preguntará cómo debe ejecutarse la aplicación:
+Descarga `BitLockerManager.msi` de la [última versión](https://github.com/morfrog/bitlocker/releases/latest) y ejecútalo. Te preguntará cómo debe ejecutarse la aplicación:
 
 - **Servicio y aplicación** (Service and app) (recomendado): un servicio en segundo plano hace el trabajo. La aplicación no necesita permisos de administrador.
 - **Aplicación independiente** (Standalone app): no hay servicio y la aplicación pide permisos de administrador cada vez que la abres.

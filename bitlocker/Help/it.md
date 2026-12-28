@@ -15,7 +15,7 @@ Una piccola app per Windows che elenca le tue unità BitLocker e ne sblocca o bl
 
 ## Installazione
 
-Esegui `BitLockerManager.msi`. Ti chiederà come eseguire l'app:
+Scarica `BitLockerManager.msi` dall'[ultima versione](https://github.com/morfrog/bitlocker/releases/latest) ed eseguilo. Ti chiederà come eseguire l'app:
 
 - **Servizio e app** (Service and app) (consigliato): un servizio in background svolge il lavoro. L'app non ha bisogno dei diritti di amministratore.
 - **App autonoma** (Standalone app): non c'è alcun servizio e l'app chiede i diritti di amministratore ogni volta che la apri.

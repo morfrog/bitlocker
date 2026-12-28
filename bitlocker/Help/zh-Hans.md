@@ -15,7 +15,7 @@
 
 ## 安装
 
-运行 `BitLockerManager.msi`。它会询问此应用的运行方式：
+从[最新版本](https://github.com/morfrog/bitlocker/releases/latest)下载 `BitLockerManager.msi` 并运行。它会询问此应用的运行方式：
 
 - **服务和应用** (Service and app)（推荐）：由后台服务完成工作。此应用不需要管理员权限。
 - **独立应用** (Standalone app)：没有服务，每次打开此应用时，它都会请求管理员权限。

@@ -28,7 +28,7 @@ namespace Bitlocker.Tests
 
 			foreach (Hyperlink link in LinksIn(window.Contents.Document))
 				link.DoClick();
-			Assert.AreEqual("https://account.microsoft.com/devices/recoverykey", opened.Distinct().Single());
+			CollectionAssert.AreEquivalent(new[] { "https://account.microsoft.com/devices/recoverykey", "https://github.com/morfrog/bitlocker/releases/latest" }, opened.Distinct().ToList());
 			foreach (string target in new[] { "#making-a-password-protected-drive-on-windows-home", "#passwords-on-windows-home" })
 				Assert.IsNotNull(window.Contents.FindHeading(target), target);
 			window.Close();

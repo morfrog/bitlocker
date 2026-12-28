@@ -15,7 +15,7 @@ Eine kleine Windows-App, die Ihre BitLocker-Laufwerke anzeigt und mehrere auf ei
 
 ## Installation
 
-Führen Sie `BitLockerManager.msi` aus. Sie werden gefragt, wie die App ausgeführt werden soll:
+Laden Sie `BitLockerManager.msi` aus der [neuesten Version](https://github.com/morfrog/bitlocker/releases/latest) herunter, und führen Sie die Datei aus. Sie werden gefragt, wie die App ausgeführt werden soll:
 
 - **Dienst und App** (Service and app) (empfohlen): Ein Dienst im Hintergrund erledigt die Arbeit. Die App benötigt keine Administratorrechte.
 - **Eigenständige App** (Standalone app): Es gibt keinen Dienst, und die App fragt bei jedem Öffnen nach Administratorrechten.

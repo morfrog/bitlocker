@@ -15,7 +15,7 @@ A small Windows app that lists your BitLocker drives, and unlocks or locks sever
 
 ## Installing it
 
-Run `BitLockerManager.msi`. It asks how the app should run:
+Download `BitLockerManager.msi` from the [latest release](https://github.com/morfrog/bitlocker/releases/latest) and run it. It asks how the app should run:
 
 - **Service and app** (recommended): a background service does the work. The app doesn't need administrator rights.
 - **Standalone app**: there is no service, and the app asks for administrator rights every time you open it.
@@ -104,6 +104,13 @@ powershell -ExecutionPolicy Bypass -File installer\build.ps1
 This makes `installer\bin\BitLockerManager.msi`. To sign the programs, libraries and installer, add `-Certificate` with the thumbprint of a code signing certificate in your Windows certificate store. Add `-TimestampServer` with your certificate provider's address too, so the signatures outlast the certificate. Without a certificate nothing is signed, and Windows shows an unknown publisher.
 
 To install a build without the MSI, run `BitlockerService.exe /install` as administrator, with the app's files beside it. `/uninstall` removes the service.
+
+## Releasing
+
+1. Set the version in `Version.cs`, and push it to `master`.
+2. Push a tag with the same version, without the last number: `v1.0.0` for `1.0.0.0`.
+3. GitHub runs the tests, builds the installer, and makes a draft release with it attached.
+4. Check the draft on the repository's Releases page, add what's new, and publish it.
 
 ## Deploying it
 
