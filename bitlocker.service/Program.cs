@@ -38,7 +38,7 @@ namespace BitlockerService
 				ServiceBase.Run(new Service());
 			}
 			else
-				throw new InvalidOperationException("Windows runs this by itself. Open Bitlocker.exe instead.");
+				throw new InvalidOperationException("Windows runs this by itself. Open BitlockerManager.exe instead.");
 			return 0;
 		}
 

@@ -6,6 +6,8 @@
     <AssemblyName>BitlockerService</AssemblyName>
     <RootNamespace>BitlockerService</RootNamespace>
     <AssemblyTitle>BitLocker Manager service</AssemblyTitle>
+    <Company>BitLocker Manager</Company>
+    <Product>BitLocker Manager</Product>
     <!-- These come from Version.cs. -->
     <GenerateAssemblyVersionAttribute>false</GenerateAssemblyVersionAttribute>
     <GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>

@@ -257,9 +257,9 @@ namespace Bitlocker.Tests
 		{
 			string here = typeof(PipeServer).Assembly.Location;
 			string folder = Path.GetDirectoryName(here);
-			Assert.IsTrue(Caller.IsOurApp(Path.Combine(folder, "BITLOCKER.exe"), here));
+			Assert.IsTrue(Caller.IsOurApp(Path.Combine(folder, "BITLOCKERMANAGER.exe"), here));
 			Assert.IsFalse(Caller.IsOurApp(Path.Combine(folder, "other.exe"), here));
-			Assert.IsFalse(Caller.IsOurApp(Path.Combine(Path.GetDirectoryName(folder), "Bitlocker.exe"), here));
+			Assert.IsFalse(Caller.IsOurApp(Path.Combine(Path.GetDirectoryName(folder), "BitlockerManager.exe"), here));
 			Assert.IsFalse(Caller.IsOurApp(ThisProcess), "the test runner isn't the app");
 		}
 
@@ -269,7 +269,7 @@ namespace Bitlocker.Tests
 			string from = Path.GetDirectoryName(typeof(PipeServer).Assembly.Location);
 			string to = Path.Combine(ProtectedFolder.Path, "installed");
 			Setup.CopyFiles(from, to);
-			CollectionAssert.IsSubsetOf(new[] { "BDEWrapper.dll", "bitlocker.lib.dll", "Bitlocker.exe", "BitlockerService.exe" },
+			CollectionAssert.IsSubsetOf(new[] { "BDEWrapper.dll", "bitlocker.lib.dll", "BitlockerManager.exe", "BitlockerService.exe" },
 				Directory.GetFiles(to).Select(Path.GetFileName).ToList());
 			Assert.ThrowsException<FileNotFoundException>(() => Setup.CopyFiles(ProtectedFolder.Path, to));
 		}

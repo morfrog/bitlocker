@@ -15,7 +15,7 @@ namespace BitLocker.Lib
 		public const string ServiceName = "BitLockerManager";
 		public const string DisplayName = "BitLocker Manager";
 		public const string ServiceFile = "BitlockerService.exe";
-		public const string AppFile = "Bitlocker.exe";
+		public const string AppFile = "BitlockerManager.exe";
 
 		/// <summary>Only administrators can change files here, which is what makes the service safe to run as the system.</summary>
 		public static string Folder { get; } = Path.Combine(

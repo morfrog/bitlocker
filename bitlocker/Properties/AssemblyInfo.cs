@@ -9,7 +9,7 @@ using System.Windows;
 [assembly: AssemblyTitle("BitLocker Manager")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("")]
+[assembly: AssemblyCompany("BitLocker Manager")]
 [assembly: AssemblyProduct("BitLocker Manager")]
 [assembly: AssemblyCopyright("Copyright © 2017-2026 Drew (morfrog)")]
 [assembly: AssemblyTrademark("")]

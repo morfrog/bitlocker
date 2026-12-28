@@ -11,7 +11,7 @@ namespace Bitlocker.Tests
 	[TestClass]
 	public class AutostartTests
 	{
-		private const string Program = @"C:\Program Files\BitLocker Manager\Bitlocker.exe";
+		private const string Program = @"C:\Program Files\BitLocker Manager\BitlockerManager.exe";
 		private readonly string _key = @"Software\bitlocker.tests " + Guid.NewGuid();
 		private readonly string _runKey = Autostart.RunKey;
 		private readonly string _approvedKey = Autostart.ApprovedKey;
@@ -91,7 +91,7 @@ namespace Bitlocker.Tests
 				};
 				Cleanup.DeleteChipKey = () => keys++;
 
-				new Autostart(@"D:\another copy\Bitlocker.exe", standalone: false, useTask: false).Set(true, true);
+				new Autostart(@"D:\another copy\BitlockerManager.exe", standalone: false, useTask: false).Set(true, true);
 				Cleanup.Run(Program, deletePasswords);
 				Assert.IsNotNull(Command(), "that copy isn't being removed");
 				new Autostart(Program, standalone: false, useTask: false).Set(true, true);

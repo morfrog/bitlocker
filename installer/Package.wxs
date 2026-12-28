@@ -46,12 +46,12 @@
     <StandardDirectory Id="ProgramFiles64Folder">
       <Directory Id="INSTALLFOLDER" Name="BitLocker Manager">
         <Component Id="App">
-          <File Id="AppFile" Source="$(Files)\Bitlocker.exe" KeyPath="yes">
+          <File Id="AppFile" Source="$(Files)\BitlockerManager.exe" KeyPath="yes">
             <Shortcut Id="AppShortcut" Name="BitLocker Manager" Directory="ProgramMenuFolder" WorkingDirectory="INSTALLFOLDER" Icon="AppIcon.exe" Advertise="yes" />
           </File>
           <RegistryValue Root="HKLM" Key="SOFTWARE\BitLocker Manager" Name="Mode" Value="[CHOSENMODE]" Type="string" />
         </Component>
-        <Component><File Source="$(Files)\Bitlocker.exe.config" /></Component>
+        <Component><File Source="$(Files)\BitlockerManager.exe.config" /></Component>
         <Component><File Source="$(Files)\bitlocker.lib.dll" /></Component>
         <Component><File Source="$(Files)\BDEWrapper.dll" /></Component>
 
