@@ -44,7 +44,7 @@ O Windows Home não tem uma opção para ativar o BitLocker em uma unidade que v
 
 **3. Espere o Windows criptografá-la.** Abra este app e pressione **Atualizar** até que o status da nova unidade seja **Desbloqueada**. **Criptografando** significa que ainda não terminou. Se continuar em **Não criptografada**, reinicie o Windows e verifique novamente. Não coloque nada privado nela até que esteja criptografada.
 
-**4. Salve a chave de recuperação dela.** Cada unidade tem a sua. Encontre-a na sua [conta Microsoft](https://account.microsoft.com/devices/recoverykey) e guarde uma cópia em algum lugar que não seja este PC. **Definir senha** mostra o ID da chave que você deve procurar.
+**4. Salve a chave de recuperação dela.** Cada unidade tem a sua. Encontre-a na sua [conta Microsoft](https://account.microsoft.com/devices/recoverykey) e guarde uma cópia em algum lugar que não seja este PC. Para ver o ID da chave, selecione a unidade neste app e passe o ponteiro sobre **Senha ou chave de recuperação**.
 
 **5. Defina uma senha.** Selecione a unidade, pressione a seta ao lado de **Bloquear** e escolha **Definir senha**. Se você instalou o serviço, insira também a chave de recuperação da unidade, para mostrar que ela é sua. Depois faça um teste: pressione **Bloquear** e desbloqueie a unidade com a senha.
 

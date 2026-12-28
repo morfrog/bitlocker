@@ -682,6 +682,10 @@ namespace Bitlocker
 			menuSetPassword.IsEnabled = !_busy && SelectedDrive?.CanSetPassword == true;
 			menuSetPassword.ToolTip = DescribeSetPassword(selected);
 			menuDisableAutoUnlock.IsEnabled = !_busy && selected.Any(d => d.CanDisableAutoUnlock);
+			// Only the ID, which isn't secret. Microsoft accounts list recovery keys by it.
+			Drive drive = SelectedDrive;
+			labelPassword.ToolTip = textPassword.ToolTip = textRevealed.ToolTip =
+				drive?.HasRecoveryKey == true ? Strings.Get("RecoveryKeyTip", drive.Name, drive.RecoveryKeyID) : null;
 			buttonRefresh.IsEnabled = !_busy;
 			buttonSettings.IsEnabled = !_busy;
 		}

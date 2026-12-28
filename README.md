@@ -44,7 +44,7 @@ Windows Home has no option to turn on BitLocker for a drive you choose. If its D
 
 **3. Wait for Windows to encrypt it.** Open this app and press **Refresh** until the new drive's status is **Unlocked**. **Encrypting** means it hasn't finished. If it stays at **Not encrypted**, restart Windows and look again. Don't put anything private on it until it's encrypted.
 
-**4. Save its recovery key.** Each drive has its own. Find it in your [Microsoft account](https://account.microsoft.com/devices/recoverykey), and keep a copy somewhere other than this PC. **Set password** shows the key ID to look for.
+**4. Save its recovery key.** Each drive has its own. Find it in your [Microsoft account](https://account.microsoft.com/devices/recoverykey), and keep a copy somewhere other than this PC. To see its key ID, select the drive in this app and hover over **Password or recovery key**.
 
 **5. Set a password.** Select the drive, press the arrow beside **Lock**, and choose **Set password**. If you installed the service, enter the drive's recovery key too, to show that it's yours. Then test it: press **Lock**, and unlock the drive with the password.
 

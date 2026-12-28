@@ -241,7 +241,30 @@ namespace Bitlocker.Tests
 		}
 
 		[TestMethod]
-		public void TheDriveMenuOffersOnlyWhatIsPossible() => Run(w =>
+		public void TheTooltipShowsTheRecoveryKeyID() => Run(w =>
+		{
+			void Expect(string expected)
+			{
+				foreach (FrameworkElement element in new FrameworkElement[] { w.Window.labelPassword, w.Window.textPassword, w.Window.textRevealed })
+					Assert.AreEqual(expected, element.ToolTip);
+			}
+
+			Expect(null);
+			w.Select("R:");
+			Expect("The recovery key for R: has the key ID BBBB2222. Your Microsoft account lists keys by this ID.");
+			w.Select("Q:", "R:");
+			Expect(null);
+			Q.IsLocked = true;
+			w.Click(w.Window.buttonRefresh);
+			w.Select("Q:");
+			StringAssert.Contains((string)w.Window.labelPassword.ToolTip, "Q: has the key ID AAAA1111", "it's needed most when the drive is locked");
+			w.Select("E:");
+			Expect(null);
+		});
+
+		[TestMethod]
+		public void TheDriveMenuOffersOnlyWhatIsPossible()
+ => Run(w =>
 		{
 			List<System.Windows.Controls.MenuItem> Menu() => w.Window.CreateDriveMenu().Items.Cast<System.Windows.Controls.MenuItem>().ToList();
 			void Expect(params string[] expected) => CollectionAssert.AreEqual(expected, Menu().Select(i => ((string)i.Header).Replace("_", "")).ToList());

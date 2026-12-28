@@ -40,29 +40,33 @@
     <value>Unlocks the selected drives that are locked. Ctrl+L selects them all.</value>
     <comment>Main window. An underscore marks the letter that works with Alt. It must be different for each of these six: Unlock, PasswordLabel, Help, Settings, Lock, Refresh.</comment>
   </data>
+  <data name="RecoveryKeyTip" xml:space="preserve">
+    <value>The recovery key for {0} has the key ID {1}. Your Microsoft account lists keys by this ID.</value>
+    <comment>Shown for the password box. {0} is a drive and {1} is a recovery key ID.</comment>
+  </data>
   <data name="ShowPassword" xml:space="preserve">
     <value>Show password</value>
-    <comment>Main window. An underscore marks the letter that works with Alt. It must be different for each of these six: Unlock, PasswordLabel, Help, Settings, Lock, Refresh.</comment>
+    <comment>Shown for the password box. {0} is a drive and {1} is a recovery key ID.</comment>
   </data>
   <data name="Message" xml:space="preserve">
     <value>Message</value>
-    <comment>Main window. An underscore marks the letter that works with Alt. It must be different for each of these six: Unlock, PasswordLabel, Help, Settings, Lock, Refresh.</comment>
+    <comment>Shown for the password box. {0} is a drive and {1} is a recovery key ID.</comment>
   </data>
   <data name="Drives" xml:space="preserve">
     <value>Drives</value>
-    <comment>Main window. An underscore marks the letter that works with Alt. It must be different for each of these six: Unlock, PasswordLabel, Help, Settings, Lock, Refresh.</comment>
+    <comment>Shown for the password box. {0} is a drive and {1} is a recovery key ID.</comment>
   </data>
   <data name="MoreForDrives" xml:space="preserve">
     <value>More for the selected drives</value>
-    <comment>Main window. An underscore marks the letter that works with Alt. It must be different for each of these six: Unlock, PasswordLabel, Help, Settings, Lock, Refresh.</comment>
+    <comment>Shown for the password box. {0} is a drive and {1} is a recovery key ID.</comment>
   </data>
   <data name="MoreHelp" xml:space="preserve">
     <value>More help</value>
-    <comment>Main window. An underscore marks the letter that works with Alt. It must be different for each of these six: Unlock, PasswordLabel, Help, Settings, Lock, Refresh.</comment>
+    <comment>Shown for the password box. {0} is a drive and {1} is a recovery key ID.</comment>
   </data>
   <data name="About" xml:space="preserve">
     <value>_About...</value>
-    <comment>Main window. An underscore marks the letter that works with Alt. It must be different for each of these six: Unlock, PasswordLabel, Help, Settings, Lock, Refresh.</comment>
+    <comment>Shown for the password box. {0} is a drive and {1} is a recovery key ID.</comment>
   </data>
   <data name="SetPasswordMenu" xml:space="preserve">
     <value>_Set password...</value>

@@ -44,7 +44,7 @@ Windows Home bietet keine Möglichkeit, BitLocker für ein Laufwerk Ihrer Wahl z
 
 **3. Warten Sie, bis Windows sie verschlüsselt hat.** Öffnen Sie diese App, und klicken Sie auf **Aktualisieren**, bis das neue Laufwerk den Status **Entsperrt** hat. **Wird verschlüsselt** bedeutet, dass der Vorgang noch nicht abgeschlossen ist. Wenn es bei **Nicht verschlüsselt** bleibt, starten Sie Windows neu, und sehen Sie noch einmal nach. Speichern Sie nichts Privates darauf, bis es verschlüsselt ist.
 
-**4. Speichern Sie den Wiederherstellungsschlüssel.** Jedes Laufwerk hat einen eigenen. Sie finden ihn in Ihrem [Microsoft-Konto](https://account.microsoft.com/devices/recoverykey). Bewahren Sie eine Kopie an einem anderen Ort als auf diesem PC auf. Unter **Kennwort festlegen** wird die Schlüssel-ID angezeigt, nach der Sie suchen müssen.
+**4. Speichern Sie den Wiederherstellungsschlüssel.** Jedes Laufwerk hat einen eigenen. Sie finden ihn in Ihrem [Microsoft-Konto](https://account.microsoft.com/devices/recoverykey). Bewahren Sie eine Kopie an einem anderen Ort als auf diesem PC auf. Um die Schlüssel-ID zu sehen, wählen Sie das Laufwerk in dieser App aus, und zeigen Sie mit der Maus auf **Kennwort oder Wiederherstellungsschlüssel**.
 
 **5. Legen Sie ein Kennwort fest.** Wählen Sie das Laufwerk aus, klicken Sie auf den Pfeil neben **Sperren**, und wählen Sie **Kennwort festlegen**. Wenn Sie den Dienst installiert haben, geben Sie auch den Wiederherstellungsschlüssel des Laufwerks ein, um zu bestätigen, dass es Ihnen gehört. Testen Sie das Kennwort dann: Klicken Sie auf **Sperren**, und entsperren Sie das Laufwerk mit dem Kennwort.
 

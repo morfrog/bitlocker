@@ -44,7 +44,7 @@ Windows Famille ne propose aucune option pour activer BitLocker sur un lecteur d
 
 **3. Attendez que Windows la chiffre.** Ouvrez cette application et appuyez sur **Actualiser** jusqu'à ce que l'état du nouveau lecteur soit **Déverrouillé**. **Chiffrement en cours** signifie que ce n'est pas terminé. Si l'état reste **Non chiffré**, redémarrez Windows et vérifiez à nouveau. N'y mettez rien de confidentiel tant que le lecteur n'est pas chiffré.
 
-**4. Enregistrez sa clé de récupération.** Chaque lecteur a la sienne. Retrouvez-la dans votre [compte Microsoft](https://account.microsoft.com/devices/recoverykey), et conservez-en une copie ailleurs que sur ce PC. **Définir un mot de passe** affiche l'ID de clé à rechercher.
+**4. Enregistrez sa clé de récupération.** Chaque lecteur a la sienne. Retrouvez-la dans votre [compte Microsoft](https://account.microsoft.com/devices/recoverykey), et conservez-en une copie ailleurs que sur ce PC. Pour voir son ID de clé, sélectionnez le lecteur dans cette application et placez le pointeur sur **Mot de passe ou clé de récupération**.
 
 **5. Définissez un mot de passe.** Sélectionnez le lecteur, appuyez sur la flèche à côté de **Verrouiller**, puis choisissez **Définir un mot de passe**. Si vous avez installé le service, saisissez aussi la clé de récupération du lecteur, pour prouver qu'il est à vous. Faites ensuite un test : appuyez sur **Verrouiller**, puis déverrouillez le lecteur avec le mot de passe.
 

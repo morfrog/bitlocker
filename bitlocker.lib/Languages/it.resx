@@ -33,6 +33,9 @@
   <data name="UnlockTip" xml:space="preserve">
     <value>Sblocca le unità selezionate che sono bloccate. CTRL+L le seleziona tutte.</value>
   </data>
+  <data name="RecoveryKeyTip" xml:space="preserve">
+    <value>La chiave di ripristino di {0} ha l'ID chiave {1}. Il tuo account Microsoft elenca le chiavi in base a questo ID.</value>
+  </data>
   <data name="ShowPassword" xml:space="preserve">
     <value>Mostra password</value>
   </data>

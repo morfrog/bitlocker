@@ -44,7 +44,7 @@ Windows Home non ha un'opzione per attivare BitLocker su un'unità a tua scelta.
 
 **3. Attendi che Windows la crittografi.** Apri questa app e premi **Aggiorna** finché lo stato della nuova unità non è **Sbloccata**. **Crittografia in corso** significa che l'operazione non è terminata. Se lo stato resta **Non crittografata**, riavvia Windows e controlla di nuovo. Non mettere nulla di privato nell'unità finché non è crittografata.
 
-**4. Salva la chiave di ripristino.** Ogni unità ha la propria. Trovala nel tuo [account Microsoft](https://account.microsoft.com/devices/recoverykey) e conservane una copia in un posto diverso da questo PC. **Imposta password** mostra l'ID chiave da cercare.
+**4. Salva la chiave di ripristino.** Ogni unità ha la propria. Trovala nel tuo [account Microsoft](https://account.microsoft.com/devices/recoverykey) e conservane una copia in un posto diverso da questo PC. Per vedere l'ID chiave, seleziona l'unità in questa app e passa il puntatore su **Password o chiave di ripristino**.
 
 **5. Imposta una password.** Seleziona l'unità, premi la freccia accanto a **Blocca** e scegli **Imposta password**. Se hai installato il servizio, immetti anche la chiave di ripristino dell'unità, per dimostrare che è tua. Poi fai una prova: premi **Blocca** e sblocca l'unità con la password.
 

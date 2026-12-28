@@ -44,7 +44,7 @@ Windows Home no tiene ninguna opción para activar BitLocker en una unidad que e
 
 **3. Espera a que Windows la cifre.** Abre esta aplicación y presiona **Actualizar** hasta que el estado de la unidad nueva sea **Desbloqueada**. **Cifrando** significa que no ha terminado. Si se queda en **Sin cifrar**, reinicia Windows y vuelve a mirar. No pongas nada privado en ella hasta que esté cifrada.
 
-**4. Guarda su clave de recuperación.** Cada unidad tiene la suya. Búscala en tu [cuenta Microsoft](https://account.microsoft.com/devices/recoverykey) y guarda una copia en algún lugar que no sea este equipo. **Establecer contraseña** muestra el id. de clave que debes buscar.
+**4. Guarda su clave de recuperación.** Cada unidad tiene la suya. Búscala en tu [cuenta Microsoft](https://account.microsoft.com/devices/recoverykey) y guarda una copia en algún lugar que no sea este equipo. Para ver su id. de clave, selecciona la unidad en esta aplicación y pasa el puntero por **Contraseña o clave de recuperación**.
 
 **5. Establece una contraseña.** Selecciona la unidad, presiona la flecha situada junto a **Bloquear** y elige **Establecer contraseña**. Si instalaste el servicio, escribe también la clave de recuperación de la unidad, para demostrar que es tuya. Después, pruébala: presiona **Bloquear** y desbloquea la unidad con la contraseña.
 
