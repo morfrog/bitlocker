@@ -15,7 +15,6 @@ namespace BitLocker.Lib
 		Lock,
 		SetPassword,
 		DisableAutoUnlock,
-		StopLockingAtStartup,
 		RemoveAppPassword,
 	}
 
@@ -64,9 +63,6 @@ namespace BitLocker.Lib
 		/// <summary>What went wrong, to show to the user, or null if it worked.</summary>
 		[DataMember]
 		public string Error { get; set; }
-
-		[DataMember]
-		public bool Result { get; set; }
 
 		[DataMember]
 		public List<DriveDetails> Drives { get; set; }

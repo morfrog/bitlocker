@@ -141,7 +141,7 @@ namespace Bitlocker
 					DriveService.PrepareStandalone();
 					var autostart = new Autostart(Program, standalone: true);
 					autostart.Update();
-					return new MainWindow(new DriveService(), autostart, atStartup ? DriveService.LockAtStartup : (Action)null);
+					return new MainWindow(new DriveService(), autostart);
 
 				case LaunchMode.StandaloneNeedsAdministrator:
 					RestartAsAdministrator(atStartup, minimised);

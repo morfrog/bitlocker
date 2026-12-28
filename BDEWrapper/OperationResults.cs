@@ -10,6 +10,10 @@
         /// </summary>
         S_OK = 0,
         /// <summary>
+        /// The drive cannot be locked because it is automatically unlocked on this computer.
+        /// </summary>
+        FVE_E_AUTO_UNLOCK_PREVENTS_LOCK = 0x80310097,
+        /// <summary>
         /// A bootable CD/DVD is found in this computer. Remove the CD/DVD and restart the computer.
         /// <value>2150694960</value>
         /// </summary>

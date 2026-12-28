@@ -7,7 +7,7 @@ Una pequeña aplicación de Windows que muestra tus unidades de BitLocker y desb
 - Muestra el tamaño y el estado de cada unidad, si Windows la desbloquea automáticamente y si tiene contraseña. Haz clic en una columna para ordenar por ella o usa su botón de filtro.
 - Desbloquea todas las unidades bloqueadas que selecciones, con una contraseña o una clave de recuperación de 48 dígitos. **Ctrl+L** selecciona todas las unidades bloqueadas.
 - Bloquea unidades. Nunca fuerza el cierre de una unidad mientras haya archivos abiertos.
-- Desactiva el desbloqueo automático, para que una unidad permanezca bloqueada después de reiniciar hasta que la desbloquees. Windows Home no puede hacerlo, así que ahí la aplicación bloquea la unidad cada vez que se inicia Windows.
+- Desactiva el desbloqueo automático, para que una unidad permanezca bloqueada después de reiniciar hasta que la desbloquees. También funciona en Windows Home.
 - Establece una contraseña en una unidad que no tiene. En Windows Home, la contraseña solo funciona en esta aplicación. Consulta [cómo crear una unidad protegida con contraseña en Windows Home](#crear-una-unidad-protegida-con-contraseña-en-windows-home).
 - Funciona en inglés, alemán, francés, español, italiano, portugués de Brasil, japonés y chino simplificado. Usa el mismo idioma que Windows, a menos que elijas otro en **Configuración**.
 
@@ -24,7 +24,7 @@ Para cambiar más adelante, desinstálala y vuelve a ejecutar el instalador. En 
 
 La última página puede abrir la aplicación por ti.
 
-Al desinstalar la aplicación se desactiva **Ejecutar al inicio** y las unidades ya no se bloquean al iniciar Windows. Se conservan las contraseñas que solo funcionan en esta aplicación, por si la vuelves a instalar. Para eliminarlas también, quita antes cada una como se describe en [Contraseñas en Windows Home](#contraseñas-en-windows-home), o elimina la carpeta que se indica ahí.
+Al desinstalar la aplicación se desactiva **Ejecutar al inicio**. Se conservan las contraseñas que solo funcionan en esta aplicación, por si la vuelves a instalar. Para eliminarlas también, quita antes cada una como se describe en [Contraseñas en Windows Home](#contraseñas-en-windows-home), o elimina la carpeta que se indica ahí. Las unidades con el desbloqueo automático desactivado siguen así, y entonces necesitan su clave de recuperación.
 
 También puedes ejecutar la aplicación sin instalarla. Te ofrecerá instalar el servicio o ejecutarse de forma independiente.
 
@@ -32,7 +32,7 @@ También puedes ejecutar la aplicación sin instalarla. Te ofrecerá instalar el
 
 Windows Home no tiene ninguna opción para activar BitLocker en una unidad que elijas. Pero si su función Cifrado de dispositivo está activada, Windows puede cifrar por sí mismo una partición nueva de tu unidad interna. Después, esta aplicación puede bloquear esa partición y abrirla con una contraseña.
 
-**La limitación de Windows Home:** Windows abre la unidad por sí mismo cada vez que se inicia, y Home no puede desactivar eso. La aplicación puede volver a bloquearla enseguida, pero antes está abierta durante unos segundos. Windows Pro no tiene esta limitación.
+**Cómo funciona en Windows Home:** Home no tiene ninguna opción para desactivar el desbloqueo automático. En su lugar, la aplicación elimina la clave que Windows guardó para abrir la unidad por sí mismo. Microsoft no documenta este método, así que una actualización de Windows podría hacer que deje de funcionar, y es posible que no puedas volver a activar el desbloqueo automático.
 
 **1. Comprueba que Cifrado de dispositivo esté activado.** Abre **Configuración > Privacidad y seguridad > Cifrado de dispositivo**. Si no aparece, o bien no has iniciado sesión como administrador o bien este equipo no lo admite. Sin esa función, estos pasos no funcionarán. Al activarla también se cifra tu unidad de Windows, así que asegúrate de poder encontrar también la clave de recuperación de esa unidad.
 
@@ -48,13 +48,9 @@ Windows Home no tiene ninguna opción para activar BitLocker en una unidad que e
 
 **5. Establece una contraseña.** Selecciona la unidad, presiona la flecha situada junto a **Bloquear** y elige **Establecer contraseña**. Si instalaste el servicio, escribe también la clave de recuperación de la unidad, para demostrar que es tuya. Después, pruébala: presiona **Bloquear** y desbloquea la unidad con la contraseña.
 
-**6. Desactiva el desbloqueo automático.** Selecciona la unidad, elige **Desactivar desbloqueo automático** en el mismo menú y sigue los pasos. Como Windows Home no lo permite, en su lugar la unidad se bloquea cada vez que se inicia Windows. El servicio lo hace por sí mismo. Una aplicación independiente lo hace cuando inicias sesión, así que activa **Ejecutar al inicio** y **Ejecutar minimizada** en **Configuración**. La columna Autodesbloqueo muestra entonces **Bloqueo al inicio**. Para deshacerlo, elige **Dejar de bloquear al inicio**.
+**6. Desactiva el desbloqueo automático.** Selecciona la unidad, elige **Desactivar desbloqueo automático** en el mismo menú y sigue los pasos. La columna Autodesbloqueo debería quedar vacía. Si Windows todavía está cifrando la unidad, espera a que termine.
 
-**7. Reinicia y comprueba que la unidad esté bloqueada.** Después, abre esta aplicación para desbloquearla. Si un programa estaba usando la unidad mientras se iniciaba Windows, la unidad permanece abierta y la aplicación te lo indica cuando la abres.
-
-Con una aplicación independiente, la unidad permanece abierta hasta que inicias sesión en Windows, y si otra persona inicia sesión antes, podrá abrir su contenido. El servicio la bloquea sea quien sea quien inicie sesión. Si ejecutas una aplicación independiente sin instalarla, Windows pide permisos de administrador cada vez que se inicia.
-
-Windows sigue guardando su propia clave de la unidad en tu unidad de Windows. El bloqueo al inicio impide el acceso a otras personas en el uso diario, pero no es tan seguro como desactivar de verdad el desbloqueo automático.
+**7. Reinicia y comprueba que la unidad esté bloqueada.** Después, abre esta aplicación para desbloquearla.
 
 Una vez desbloqueada, la unidad está abierta para cualquiera que use el equipo, y para cualquier programa, hasta que la bloquees. No instales programas en ella ni guardes ahí archivos que Windows necesite al iniciarse.
 
@@ -74,7 +70,7 @@ Windows Home no puede agregar contraseñas a las unidades. En su lugar, la aplic
 
 - Solo funciona en esta aplicación y en este equipo. Con una aplicación independiente, además solo funciona desde la misma cuenta de Windows. El Explorador de archivos y otros equipos siguen pidiendo la clave de recuperación.
 - **Guarda la clave de recuperación también en otro lugar.** Si olvidas la contraseña, reinstalas Windows o se restablece el TPM, es la única forma de acceder.
-- Los archivos están en `C:\ProgramData\BitLocker drives`, que solo los administradores pueden abrir. El nombre de cada archivo es el id. de la clave de recuperación.
+- Los archivos están en `C:\ProgramData\BitLockerManager`, que solo los administradores pueden abrir. El nombre de cada archivo es el id. de la clave de recuperación.
 - Para quitar una contraseña, elige **Establecer contraseña** y escribe la clave de recuperación de la unidad como contraseña nueva. La aplicación te ofrecerá entonces eliminar la que guardó.
 - Una copia de un archivo no sirve de nada en otro equipo, ni siquiera con la contraseña correcta.
 - El software que se ejecuta como administrador en este equipo aún podría intentar adivinar la contraseña, así que usa una larga. Cada intento necesita 512 MB de memoria y tarda alrededor de un segundo.
@@ -90,7 +86,7 @@ La aplicación se comunica con el servicio mediante una canalización con nombre
 - El servicio comprueba qué programa lo llama. Debe ser la aplicación de la carpeta de instalación, que solo los administradores pueden modificar. Si el servicio está firmado, la aplicación debe tener la misma firma.
 - La aplicación también debe responder a un desafío aleatorio, con un secreto que el servicio crea cada vez que se inicia.
 - Cualquiera que haya iniciado sesión en este equipo puede usar la aplicación para ver las unidades, bloquearlas, desbloquearlas con la contraseña o clave correcta y desactivar el desbloqueo automático.
-- Para establecer una contraseña, o para que una unidad deje de bloquearse al inicio, se necesita la clave de recuperación de la unidad o su contraseña actual. El propio servicio lo comprueba. Después de una incorrecta, espera un segundo antes de probar otra.
+- Para establecer una contraseña, se necesita la clave de recuperación de la unidad o su contraseña actual. El propio servicio lo comprueba. Después de una incorrecta, espera un segundo antes de probar otra.
 - Las versiones firmadas se niegan a cargar bibliotecas que no tengan la misma firma.
 
 Esto no detiene al software que se ejecuta como administrador. El software que se ejecuta con tu cuenta aún podría manipular la aplicación mientras está abierta o ver lo que escribes.

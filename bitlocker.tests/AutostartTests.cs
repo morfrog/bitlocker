@@ -42,7 +42,7 @@ namespace Bitlocker.Tests
 		public void TheChoiceIsSaved()
 		{
 			var autostart = new Autostart(Program, standalone: false, useTask: false);
-			Assert.IsFalse(autostart.IsOn || autostart.IsMinimised || autostart.AsksForRights);
+			Assert.IsFalse(autostart.IsOn || autostart.IsMinimised);
 			autostart.Set(true, true);
 			Assert.IsTrue(autostart.IsOn && autostart.IsMinimised);
 			Assert.AreEqual($"\"{Program}\" /startup /minimised", Command());
@@ -52,7 +52,6 @@ namespace Bitlocker.Tests
 			Assert.IsFalse(autostart.IsOn);
 			Assert.IsNull(Command());
 			autostart.Set(false, false);
-			Assert.IsTrue(new Autostart(Program, standalone: true, useTask: false).AsksForRights);
 		}
 
 		[TestMethod]

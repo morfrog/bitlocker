@@ -24,8 +24,6 @@ namespace Bitlocker.Tests
 
 		public bool IsOn { get; set; }
 		public bool IsMinimised { get; set; }
-		public bool AsksForRights { get; set; }
-
 		public void Set(bool on, bool minimised)
 		{
 			if (Error != null)
@@ -88,11 +86,6 @@ namespace Bitlocker.Tests
 				string proof = Proofs.Count > 0 ? Proofs.Dequeue() : null;
 				// Give up rather than try the same thing forever.
 				return NewPassword == null || (previous != null && proof == null) ? null : new NewPassword { Password = Secure(NewPassword), Proof = Secure(proof) };
-			};
-			Window._askOwner = drive =>
-			{
-				Asked.Add("owner " + drive.Name);
-				return Proofs.Count > 0 ? Secure(Proofs.Dequeue()) : null;
 			};
 			Window._showSettings = settings =>
 			{

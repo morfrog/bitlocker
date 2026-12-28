@@ -134,7 +134,15 @@ namespace Bitlocker.Tests
 		{
 			Q.InUse = true;
 			StringAssert.Contains(ErrorFrom(() => Read(Q).Lock()), "in use");
+			Users[Q.DeviceID] = new[] { "TGitCache.exe", "cmd.exe", "CMD.exe" }.Select(n => new DriveUser { Name = n }).ToList();
+			StringAssert.Contains(ErrorFrom(() => Read(Q).Lock()), "in use by TGitCache.exe, cmd.exe.");
 			Assert.IsFalse(Q.IsLocked);
+
+			Q.InUse = false;
+			Q.LockResult = OperationResults.FVE_E_AUTO_UNLOCK_PREVENTS_LOCK;
+			string error = ErrorFrom(() => Read(Q).Lock());
+			StringAssert.Contains(error, "0x80310097");
+			Assert.IsFalse(error.Contains("TGitCache"), "that isn't why");
 		}
 
 		[TestMethod]
@@ -150,32 +158,53 @@ namespace Bitlocker.Tests
 		}
 
 		[TestMethod]
-		public void DrivesAreLockedAtStartupIfWindowsKeepsAutoUnlockOn()
+		public void AutoUnlockIsTurnedOffOnWindowsHome()
 		{
-			Q.DisableAutoUnlockResult = S.DisableAutoUnlockResult = OperationResults.EditionNotSupported;
 			Lib.EditionCanAddPasswords = false;
-			Assert.IsTrue(Read(Q).DisableAutoUnlock());
-			Assert.AreEqual("Locks at startup", Read(Q).AutoUnlockText);
-			Assert.IsTrue(Read(Q).LocksAtStartup && Read(Q).AutoUnlock && !Read(Q).CanDisableAutoUnlock);
+			KeysCanBeDeleted = true;
+			Q.DisableAutoUnlockResult = S.DisableAutoUnlockResult = OperationResults.EditionNotSupported;
 			ErrorFrom(() => Read(S).DisableAutoUnlock());
-			Assert.IsFalse(Read(S).LocksAtStartup, "it has no other way in");
+			AssertLog(); // It has no other way in.
 
-			Read(Q).StopLockingAtStartup();
+			Q.Conversion = ConversionStatus.EncryptionInProgress;
+			StringAssert.Contains(ErrorFrom(() => Read(Q).DisableAutoUnlock()), "still encrypting");
+			AssertLog();
+
+			Q.Conversion = ConversionStatus.FullyEncrypted;
+			Read(Q).DisableAutoUnlock();
+			AssertLog("Q: key deleted");
+			Assert.AreEqual("", Read(Q).AutoUnlockText);
+		}
+
+		[TestMethod]
+		public void AutoUnlockThatStaysOnIsReported()
+		{
+			Lib.EditionCanAddPasswords = false;
+			Q.DisableAutoUnlockResult = OperationResults.EditionNotSupported;
+			StringAssert.Contains(ErrorFrom(() => Read(Q).DisableAutoUnlock()), "will still open by itself");
+			AssertLog(); // There was no key to delete.
+
+			KeysCanBeDeleted = Q.KeepsAutoUnlock = true;
+			StringAssert.Contains(ErrorFrom(() => Read(Q).DisableAutoUnlock()), "will still open by itself");
+			AssertLog("Q: key deleted", "id of Q: restored 2");
 			Assert.AreEqual("On", Read(Q).AutoUnlockText);
 		}
 
 		[TestMethod]
-		public void AutoUnlockIsReallyTurnedOffWhereWindowsAllowsIt()
+		public void OnlyRealIDsAreLookedUp()
 		{
-			Assert.IsFalse(Read(Q).DisableAutoUnlock());
-			Assert.AreEqual(0, StartupLocks.Count);
-			AssertLog("Q: auto-unlock off");
+			Assert.IsNull(AutoUnlockKey.DeleteSaved(null));
+			Assert.IsNull(AutoUnlockKey.DeleteSaved(""));
+			Assert.IsNull(AutoUnlockKey.DeleteSaved(@"..\Something"));
+			Assert.IsNull(AutoUnlockKey.DeleteSaved(Guid.NewGuid().ToString("B")), "not there");
+		}
 
-			// After upgrading from Windows Home.
-			StartupLocks[R.DeviceID] = StartupLockState.On;
-			Assert.IsTrue(Read(R).CanDisableAutoUnlock);
-			Read(R).DisableAutoUnlock();
-			Assert.AreEqual("", Read(R).AutoUnlockText);
+		[TestMethod]
+		public void WindowsTurnsOffAutoUnlockWhereItCan()
+		{
+			KeysCanBeDeleted = true;
+			Read(Q).DisableAutoUnlock();
+			AssertLog("Q: auto-unlock off");
 		}
 
 		[TestMethod]

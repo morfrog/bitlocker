@@ -1,7 +1,5 @@
 using System;
-using System.Runtime.InteropServices;
 using System.ServiceProcess;
-using System.Threading.Tasks;
 using BitLocker.Lib;
 
 namespace BitlockerService
@@ -11,59 +9,36 @@ namespace BitlockerService
 	/// </summary>
 	internal class Service : ServiceBase
 	{
-		private readonly object _startupGate = new object();
 		private PipeServer _server;
 
 		public Service()
 		{
 			ServiceName = InstalledService.ServiceName;
-			CanHandleSessionChangeEvent = true;
 		}
 
 		protected override void OnStart(string[] args)
 		{
 			try
 			{
-				StartupTask.ReplaceOldTasks();
-				// The service does the locking, and the app no longer needs administrator rights.
+				ProtectedFolder.Prepare();
+			}
+			catch (Exception ex) when (ProtectedFolder.IsFileFailure(ex))
+			{
+				EventLog.WriteEntry("The folder for saved files couldn't be checked. " + ex.Message, System.Diagnostics.EventLogEntryType.Error);
+			}
+			try
+			{
+				// With the service, the app no longer needs administrator rights.
 				StartupTask.RemoveForAllUsers();
 			}
 			catch (BitlockerException ex)
 			{
-				EventLog.WriteEntry("Tasks from a standalone app couldn't be replaced. " + ex.Message, System.Diagnostics.EventLogEntryType.Error);
+				EventLog.WriteEntry("Tasks from a standalone app couldn't be removed. " + ex.Message, System.Diagnostics.EventLogEntryType.Error);
 			}
 			_server = new PipeServer(PipeMessage.PipeName, new DriveService(needsProof: true), Caller.IsOurApp, Handshake.CreateSecret());
 			_server.Start();
-			if (GetTickCount64() < TimeSpan.FromMinutes(5).TotalMilliseconds) // Not if it's only being updated or restarted
-				LockDrives();
-		}
-
-		protected override void OnSessionChange(SessionChangeDescription change)
-		{
-			// After a shutdown with Fast Startup, Windows resumes services instead of starting them.
-			if (change.Reason == SessionChangeReason.SessionLogon)
-				LockDrives();
 		}
 
 		protected override void OnStop() => _server?.Dispose();
-
-		private void LockDrives()
-		{
-			Task.Run(() =>
-			{
-				try
-				{
-					lock (_startupGate)
-						StartupLock.LockAll();
-				}
-				catch (BitlockerException ex)
-				{
-					EventLog.WriteEntry("Drives couldn't be locked at startup. " + ex.Message, System.Diagnostics.EventLogEntryType.Error);
-				}
-			});
-		}
-
-		[DllImport("kernel32.dll")]
-		private static extern ulong GetTickCount64();
 	}
 }

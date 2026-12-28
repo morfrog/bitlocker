@@ -48,7 +48,7 @@ namespace Bitlocker.Tests
 		public void TurningOffAutoUnlockNeedsThePhrase() => WindowDriver.Run(() =>
 		{
 			var opened = new List<string>();
-			var dialog = new DisableAutoUnlockWindow(new List<DriveDetails> { Read(Q) }, null) { _openLink = u => opened.Add(u.AbsoluteUri) };
+			var dialog = new DisableAutoUnlockWindow(new List<DriveDetails> { Read(Q) }) { _openLink = u => opened.Add(u.AbsoluteUri) };
 			bool? result = Show(dialog, () =>
 			{
 				string backup = TextOf(dialog.textBackup);
@@ -73,7 +73,7 @@ namespace Bitlocker.Tests
 		[TestMethod]
 		public void SeveralDrivesListEachKey() => WindowDriver.Run(() =>
 		{
-			var dialog = new DisableAutoUnlockWindow(new List<DriveDetails> { Read(Q), Read(R) }, null);
+			var dialog = new DisableAutoUnlockWindow(new List<DriveDetails> { Read(Q), Read(R) });
 			bool? result = Show(dialog, () =>
 			{
 				string[] lines = dialog.textDrives.Text.Split('\n');
@@ -102,21 +102,12 @@ namespace Bitlocker.Tests
 			});
 
 			Read(R).SetPassword("a password for the app");
-			var warning = new DisableAutoUnlockWindow(new List<DriveDetails> { Read(R) }, null);
+			var warning = new DisableAutoUnlockWindow(new List<DriveDetails> { Read(R) });
 			StringAssert.Contains(warning.textWarning.Text, "works in this app only");
-			StringAssert.Contains(warning.textStartup.Text, "service will lock R: each time Windows starts");
-			Assert.IsFalse(warning.textStartup.Text.Contains("Settings"), "the service needs no settings");
+			StringAssert.Contains(warning.textStartup.Text, "deletes the key that Windows saved to open R:");
+			StringAssert.Contains(warning.textStartup.Text, "back on");
 			StringAssert.Contains(warning.textWarning.Text, "If you don't have the recovery key, you will lose");
 			warning.Close();
-
-			foreach (bool asks in new[] { false, true })
-			{
-				warning = new DisableAutoUnlockWindow(new List<DriveDetails> { Read(R) }, new FakeAutostart { AsksForRights = asks });
-				StringAssert.Contains(warning.textStartup.Text, "this app will lock R: each time you sign in");
-				StringAssert.Contains(warning.textStartup.Text, "turn on Run at startup and Run minimised in Settings");
-				Assert.AreEqual(asks, warning.textStartup.Text.Contains("ask for administrator rights each time"));
-				warning.Close();
-			}
 		});
 
 		[TestMethod]
@@ -221,18 +212,6 @@ namespace Bitlocker.Tests
 			Assert.AreEqual(true, result);
 			Assert.AreEqual(RecoveryKeyOfR, new NetworkCredential("", dialog.Entered.Proof).Password);
 			Assert.AreEqual(Visibility.Collapsed, new SetPasswordWindow(Read(R)).panelProof.Visibility);
-
-			var owner = new ConfirmOwnerWindow(Read(Q));
-			StringAssert.StartsWith((string)owner.labelProof.Content, "_Current password or recovery key (key ID");
-			result = Show(owner, () =>
-			{
-				Click(owner.buttonOK);
-				Assert.IsNull(owner.DialogResult, "nothing was entered");
-				owner.textProof.textHidden.Password = "q password";
-				Click(owner.buttonOK);
-			});
-			Assert.AreEqual(true, result);
-			Assert.AreEqual("q password", new NetworkCredential("", owner.Proof).Password);
 		});
 	}
 }

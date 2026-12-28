@@ -7,7 +7,7 @@ A small Windows app that lists your BitLocker drives, and unlocks or locks sever
 - Lists each drive's size, status, whether Windows unlocks it automatically, and whether it has a password. Click a column to sort by it, or use its filter button.
 - Unlocks every locked drive you select, using a password or a 48-digit recovery key. **Ctrl+L** selects all locked drives.
 - Locks drives. It never forces a drive closed while files are open.
-- Turns off auto-unlock, so a drive stays locked after a restart until you unlock it. Windows Home can't do this, so there the app locks the drive each time Windows starts instead.
+- Turns off auto-unlock, so a drive stays locked after a restart until you unlock it. This works on Windows Home too.
 - Sets a password on a drive that has none. On Windows Home, the password works in this app only. See [how to make a password-protected drive on Windows Home](#making-a-password-protected-drive-on-windows-home).
 - Works in English, German, French, Spanish, Italian, Brazilian Portuguese, Japanese and Simplified Chinese. It uses the same language as Windows unless you choose another in **Settings**.
 
@@ -24,7 +24,7 @@ To switch later, uninstall it and run the installer again. On Windows Home, you 
 
 The last page can open the app for you.
 
-Uninstalling the app turns off **Run at startup**, and drives are no longer locked when Windows starts. It keeps passwords that work in this app only, in case you install it again. To delete those too, remove each one first, as described in [Passwords on Windows Home](#passwords-on-windows-home), or delete the folder named there.
+Uninstalling the app turns off **Run at startup**. It keeps passwords that work in this app only, in case you install it again. To delete those too, remove each one first, as described in [Passwords on Windows Home](#passwords-on-windows-home), or delete the folder named there. Drives with auto-unlock turned off stay that way, and then need their recovery key.
 
 You can also run the app without installing it. It offers to install the service, or to run standalone.
 
@@ -32,7 +32,7 @@ You can also run the app without installing it. It offers to install the service
 
 Windows Home has no option to turn on BitLocker for a drive you choose. If its Device Encryption feature is on, though, Windows can encrypt a new partition on your internal drive by itself. This app can then lock that partition and open it with a password.
 
-**The limit on Windows Home:** Windows opens the drive by itself every time it starts, and Home can't turn that off. The app can lock it again straight away, but it's open for a few seconds first. Windows Pro doesn't have this limit.
+**How this works on Windows Home:** Home has no setting to turn off auto-unlock. Instead, the app deletes the key that Windows saved to open the drive by itself. Microsoft doesn't document this, so a Windows update could stop it from working, and you may not be able to turn auto-unlock back on.
 
 **1. Check that Device Encryption is on.** Open **Settings > Privacy & security > Device encryption**. If it isn't listed, either you aren't signed in as an administrator or this PC doesn't support it. Without it, these steps won't work. Turning it on also encrypts your Windows drive, so make sure you can find that drive's recovery key too.
 
@@ -48,13 +48,9 @@ Windows Home has no option to turn on BitLocker for a drive you choose. If its D
 
 **5. Set a password.** Select the drive, press the arrow beside **Lock**, and choose **Set password**. If you installed the service, enter the drive's recovery key too, to show that it's yours. Then test it: press **Lock**, and unlock the drive with the password.
 
-**6. Turn off auto-unlock.** Select the drive, choose **Turn off auto-unlock** from the same menu, and follow the steps. Because Windows Home refuses this, the drive is locked each time Windows starts instead. The service does that by itself. A standalone app does it when you sign in, so it turns on **Run at startup** and **Run minimised** in **Settings**. The Auto-unlock column then shows **Locks at startup**. To undo it, choose **Stop locking at startup**.
+**6. Turn off auto-unlock.** Select the drive, choose **Turn off auto-unlock** from the same menu, and follow the steps. The Auto-unlock column should then be empty. If Windows is still encrypting the drive, wait until it has finished.
 
-**7. Restart, and check that the drive is locked.** Then open this app to unlock it. If a program was using the drive as Windows started, it stays open, and the app tells you so when you open it.
-
-With a standalone app, the drive stays open until you sign in to Windows, and if someone else signs in first, they can open what's on it. The service locks it whoever signs in. If you run a standalone app without installing it, Windows asks for administrator rights each time it starts.
-
-Windows still keeps its own key for the drive on your Windows drive. Locking at startup keeps people out in everyday use, but it isn't as strong as really turning auto-unlock off.
+**7. Restart, and check that the drive is locked.** Then open this app to unlock it.
 
 Once it's unlocked, the drive is open to anyone using the PC, and to any program, until you lock it. Don't install programs on it, or keep files there that Windows needs when it starts.
 
@@ -74,7 +70,7 @@ Windows Home can't add passwords to drives. Instead, the app reads the drive's r
 
 - It only works in this app, on this PC. With a standalone app, it also only works from the same Windows account. File Explorer and other PCs still ask for the recovery key.
 - **Keep the recovery key somewhere else too.** If you forget the password, reinstall Windows, or the TPM is reset, it's the only way in.
-- The files are in `C:\ProgramData\BitLocker drives`, which only administrators can open. Files are named by recovery key ID.
+- The files are in `C:\ProgramData\BitLockerManager`, which only administrators can open. Files are named by recovery key ID.
 - To remove a password, choose **Set password** and enter the drive's recovery key as the new password. The app then offers to delete the one it saved.
 - A copy of a file is useless on another PC, even with the right password.
 - Software running as administrator on this PC could still try to guess the password, so use a long one. Each guess needs 512 MB of memory and takes about a second.
@@ -90,7 +86,7 @@ The app talks to the service over a named pipe, which only works on this PC.
 - The service checks which program is calling. It must be the app in the install folder, which only administrators can change. If the service is signed, the app must have the same signature.
 - The app must also answer a random challenge, using a secret the service makes each time it starts.
 - Anyone signed in to this PC can use the app to list drives, lock them, unlock them with the right password or key, and turn off auto-unlock.
-- Setting a password, or stopping a drive from locking at startup, needs the drive's recovery key or its current password. The service checks this itself. After a wrong one, it waits a second before trying another.
+- Setting a password needs the drive's recovery key or its current password. The service checks this itself. After a wrong one, it waits a second before trying another.
 - Signed builds refuse to load libraries that don't have the same signature.
 
 This doesn't stop software running as administrator. Software running as you could still tamper with the app while it's open, or see what you type.

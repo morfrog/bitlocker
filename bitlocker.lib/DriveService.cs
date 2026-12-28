@@ -22,9 +22,7 @@ namespace BitLocker.Lib
 		/// <summary>Deletes the password that works in this app only. Always needs the drive's recovery key.</summary>
 		void RemoveAppPassword(string deviceID, string recoveryKey);
 
-		/// <returns>Whether the drive will be locked at startup instead, because Windows refused.</returns>
-		bool DisableAutoUnlock(string deviceID);
-		void StopLockingAtStartup(string deviceID, string proof = null);
+		void DisableAutoUnlock(string deviceID);
 	}
 
 	/// <summary>
@@ -43,11 +41,18 @@ namespace BitLocker.Lib
 
 		public bool NeedsProof { get; }
 
-		/// <summary>Locks the drives chosen for that. For a standalone app that Windows ran at startup.</summary>
-		public static void LockAtStartup() => StartupLock.LockAll();
-
-		/// <summary>Updates what earlier versions saved. For a standalone app.</summary>
-		public static void PrepareStandalone() => StartupTask.ReplaceOldTasks();
+		/// <summary>Makes sure that the folder for saved files is ours. For a standalone app.</summary>
+		public static void PrepareStandalone()
+		{
+			try
+			{
+				ProtectedFolder.Prepare();
+			}
+			catch (Exception ex) when (ProtectedFolder.IsFileFailure(ex))
+			{
+				// Using the folder will show what's wrong.
+			}
+		}
 
 		public List<DriveDetails> GetDrives() => Bitlocker.GetDrives().Select(d => new DriveDetails(d)).ToList();
 
@@ -66,14 +71,7 @@ namespace BitLocker.Lib
 
 		public void RemoveAppPassword(string deviceID, string recoveryKey) => Find(deviceID).RemoveAppPassword(recoveryKey);
 
-		public bool DisableAutoUnlock(string deviceID) => Find(deviceID).DisableAutoUnlock();
-
-		public void StopLockingAtStartup(string deviceID, string proof = null)
-		{
-			Bitlocker.Drive drive = Find(deviceID);
-			CheckOwner(drive, proof);
-			drive.StopLockingAtStartup();
-		}
+		public void DisableAutoUnlock(string deviceID) => Find(deviceID).DisableAutoUnlock();
 
 		private void CheckOwner(Bitlocker.Drive drive, string proof)
 		{

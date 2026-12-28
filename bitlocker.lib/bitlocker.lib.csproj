@@ -47,7 +47,8 @@
     <Compile Include="SavedKeys.cs" />
     <Compile Include="Scrypt.cs" />
     <Compile Include="SecurityChip.cs" />
-    <Compile Include="StartupLock.cs" />
+    <Compile Include="AutoUnlockKey.cs" />
+    <Compile Include="DriveUsers.cs" />
     <Compile Include="StartupTask.cs" />
     <Compile Include="Autostart.cs" />
     <Compile Include="DriveDetails.cs" />

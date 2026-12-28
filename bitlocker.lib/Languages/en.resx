@@ -66,15 +66,11 @@
   </data>
   <data name="SetPasswordMenu" xml:space="preserve">
     <value>_Set password...</value>
-    <comment>Menu items. They need different Alt letters. StopLocking takes the place of TurnOffMenu.</comment>
+    <comment>Menu items. They need different Alt letters.</comment>
   </data>
   <data name="TurnOffMenu" xml:space="preserve">
     <value>_Turn off auto-unlock...</value>
-    <comment>Menu items. They need different Alt letters. StopLocking takes the place of TurnOffMenu.</comment>
-  </data>
-  <data name="StopLocking" xml:space="preserve">
-    <value>S_top locking at startup</value>
-    <comment>Menu items. They need different Alt letters. StopLocking takes the place of TurnOffMenu.</comment>
+    <comment>Menu items. They need different Alt letters.</comment>
   </data>
   <data name="ColumnDrive" xml:space="preserve">
     <value>Drive</value>
@@ -152,10 +148,6 @@
     <value>On</value>
     <comment>Auto-unlock column. Keep these to about 17 characters.</comment>
   </data>
-  <data name="LocksAtStartup" xml:space="preserve">
-    <value>Locks at startup</value>
-    <comment>Auto-unlock column. Keep these to about 17 characters.</comment>
-  </data>
   <data name="Yes" xml:space="preserve">
     <value>Yes</value>
     <comment>Has Password column. Keep these to about 18 characters.</comment>
@@ -208,10 +200,6 @@
     <value>Reading drives...</value>
     <comment>Shown while working. {0} is one or more drives.</comment>
   </data>
-  <data name="LockingDrives" xml:space="preserve">
-    <value>Locking drives...</value>
-    <comment>Shown while working. {0} is one or more drives.</comment>
-  </data>
   <data name="SavingSettings" xml:space="preserve">
     <value>Saving settings...</value>
     <comment>Shown while working. {0} is one or more drives.</comment>
@@ -222,10 +210,6 @@
   </data>
   <data name="LockingNames" xml:space="preserve">
     <value>Locking {0}...</value>
-    <comment>Shown while working. {0} is one or more drives.</comment>
-  </data>
-  <data name="ChangingNames" xml:space="preserve">
-    <value>Changing {0}...</value>
     <comment>Shown while working. {0} is one or more drives.</comment>
   </data>
   <data name="TurningOffNames" xml:space="preserve">
@@ -256,14 +240,6 @@
     <value>{0} are locked.</value>
     <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
   </data>
-  <data name="StoppedLocking_One" xml:space="preserve">
-    <value>{0} is no longer locked when Windows starts, so auto-unlock will leave it open.</value>
-    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
-  </data>
-  <data name="StoppedLocking_Many" xml:space="preserve">
-    <value>{0} are no longer locked when Windows starts, so auto-unlock will leave them open.</value>
-    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
-  </data>
   <data name="StaysLocked_One" xml:space="preserve">
     <value>{0} is set to stay locked after a restart, but open for now.</value>
     <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
@@ -272,45 +248,17 @@
     <value>{0} are set to stay locked after a restart, but open for now.</value>
     <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
   </data>
-  <data name="AppLocks_One" xml:space="preserve">
-    <value>{0} is set to be locked by this app each time you sign in, because Windows Home can't turn off auto-unlock. Run at startup and Run minimised are now on in Settings.</value>
-    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
-  </data>
-  <data name="AppLocks_Many" xml:space="preserve">
-    <value>{0} are set to be locked by this app each time you sign in, because Windows Home can't turn off auto-unlock. Run at startup and Run minimised are now on in Settings.</value>
-    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
-  </data>
-  <data name="ServiceLocks_One" xml:space="preserve">
-    <value>{0} is set to be locked each time Windows starts, because Windows Home can't turn off auto-unlock.</value>
-    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
-  </data>
-  <data name="ServiceLocks_Many" xml:space="preserve">
-    <value>{0} are set to be locked each time Windows starts, because Windows Home can't turn off auto-unlock.</value>
-    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
-  </data>
-  <data name="StartupLockFailed_One" xml:space="preserve">
-    <value>{0} couldn't be locked when Windows started, because something was using it. Lock it now if you need to.</value>
-    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
-  </data>
-  <data name="StartupLockFailed_Many" xml:space="preserve">
-    <value>{0} couldn't be locked when Windows started, because something was using them. Lock them now if you need to.</value>
-    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
-  </data>
-  <data name="WontLock" xml:space="preserve">
-    <value>{0} won't be locked at startup until you turn on Run at startup in Settings.</value>
-    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
-  </data>
   <data name="PasswordSet" xml:space="preserve">
     <value>{0} now has a password.</value>
-    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
+    <comment>{0} is one drive in _One, and a list of drives in _Many.</comment>
   </data>
   <data name="AppPasswordSet" xml:space="preserve">
     <value>{0} now has a password that works in this app only. Keep its recovery key too.</value>
-    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
+    <comment>{0} is one drive in _One, and a list of drives in _Many.</comment>
   </data>
   <data name="PasswordRemoved" xml:space="preserve">
     <value>{0} no longer has a password in this app. Use its recovery key to unlock it.</value>
-    <comment>Results. {0} is one drive in _One, and a list of drives in _Many.</comment>
+    <comment>{0} is one drive in _One, and a list of drives in _Many.</comment>
   </data>
   <data name="AskRemovePassword" xml:space="preserve">
     <value>That's a recovery key, which already opens {0}.
@@ -328,12 +276,6 @@ Set a password first?</value>
     <value>{0} has no password. Without auto-unlock, there would be no way to open it.
 
 Set a password first?</value>
-    <comment>Questions. {0} is a drive.</comment>
-  </data>
-  <data name="AskStopRunning" xml:space="preserve">
-    <value>This app needs to run at startup to lock {0}. If you turn it off, it will stop locking them.
-
-Turn it off anyway?</value>
     <comment>Questions. {0} is a drive.</comment>
   </data>
   <data name="SelectADrive" xml:space="preserve">
@@ -494,18 +436,6 @@ Make sure you have the recovery key saved somewhere else (key ID {1}). If you fo
     <value>The passwords don't match.</value>
     <comment>{0} is a recovery key ID.</comment>
   </data>
-  <data name="OwnerTitle" xml:space="preserve">
-    <value>Check it's your drive</value>
-    <comment>Window that checks who owns a drive.</comment>
-  </data>
-  <data name="OwnerIntro_Password" xml:space="preserve">
-    <value>{0} will stay open after Windows starts, for anyone using this PC. To show that it's your drive, enter its password or recovery key.</value>
-    <comment>Window that checks who owns a drive.</comment>
-  </data>
-  <data name="OwnerIntro_Key" xml:space="preserve">
-    <value>{0} will stay open after Windows starts, for anyone using this PC. To show that it's your drive, enter its recovery key.</value>
-    <comment>Window that checks who owns a drive.</comment>
-  </data>
   <data name="TurnOffTitle" xml:space="preserve">
     <value>Turn off auto-unlock</value>
     <comment>Turn off auto-unlock window. {0} is a drive.</comment>
@@ -624,24 +554,8 @@ Each drive has its own key. You will lose access to everything on any drive you 
     <value>I have all the keys</value>
     <comment>{0} is one of the three phrases below, which the user has to type.</comment>
   </data>
-  <data name="ServiceWillLock" xml:space="preserve">
-    <value>Windows Home can't turn off auto-unlock. Instead, the BitLocker Manager service will lock {0} each time Windows starts or someone signs in.</value>
-    <comment>{0} is one or more drives.</comment>
-  </data>
-  <data name="AppWillLock" xml:space="preserve">
-    <value>Windows Home can't turn off auto-unlock. Instead, this app will lock {0} each time you sign in. To do that, it will turn on Run at startup and Run minimised in Settings.</value>
-    <comment>{0} is one or more drives.</comment>
-  </data>
-  <data name="WillAskForRights" xml:space="preserve">
-    <value>Windows will ask for administrator rights each time.</value>
-    <comment>{0} is one or more drives.</comment>
-  </data>
-  <data name="OthersFirst" xml:space="preserve">
-    <value>If someone else signs in first, they can open what's on it.</value>
-    <comment>{0} is one or more drives.</comment>
-  </data>
-  <data name="OpenBriefly" xml:space="preserve">
-    <value>Windows opens drives for a few seconds first, and a drive stays open if a program is already using it.</value>
+  <data name="HomeWillDelete" xml:space="preserve">
+    <value>Windows Home has no setting for this, so the app deletes the key that Windows saved to open {0}. Microsoft doesn't document this, and you may not be able to turn auto-unlock back on.</value>
     <comment>{0} is one or more drives.</comment>
   </data>
   <data name="WrongPassword" xml:space="preserve">
@@ -708,6 +622,14 @@ Each drive has its own key. You will lose access to everything on any drive you 
     <value>This drive has no password or recovery key, so auto-unlock is the only way to open it.</value>
     <comment>Errors about passwords and recovery keys.</comment>
   </data>
+  <data name="StillEncrypting" xml:space="preserve">
+    <value>Windows is still encrypting this drive. Try again when it has finished.</value>
+    <comment>Errors about passwords and recovery keys.</comment>
+  </data>
+  <data name="AutoUnlockStaysOn" xml:space="preserve">
+    <value>Auto-unlock couldn't be turned off, so this drive will still open by itself when Windows starts.</value>
+    <comment>Errors about passwords and recovery keys.</comment>
+  </data>
   <data name="SetPasswordFirst" xml:space="preserve">
     <value>Set a password first.</value>
     <comment>Errors about passwords and recovery keys.</comment>
@@ -740,45 +662,41 @@ Each drive has its own key. You will lose access to everything on any drive you 
     <value>The drive is in use. Close any files or windows open on it and try again.</value>
     <comment>Errors with a reason. {0} is a message from Windows.</comment>
   </data>
+  <data name="DriveInUseBy" xml:space="preserve">
+    <value>The drive is in use by {0}. Close it, or anything it has open on the drive, and try again.</value>
+    <comment>{0} is one or more programs, such as TGitCache.exe.</comment>
+  </data>
   <data name="NeedsAdministrator" xml:space="preserve">
     <value>Administrator rights are needed to manage BitLocker drives.</value>
-    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+    <comment>{0} is one or more programs, such as TGitCache.exe.</comment>
   </data>
   <data name="NotAvailable" xml:space="preserve">
     <value>BitLocker isn't available on this PC.</value>
-    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+    <comment>{0} is one or more programs, such as TGitCache.exe.</comment>
   </data>
   <data name="Disconnected" xml:space="preserve">
     <value>The drive is no longer connected.</value>
-    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+    <comment>{0} is one or more programs, such as TGitCache.exe.</comment>
   </data>
   <data name="WindowsFailed" xml:space="preserve">
     <value>Windows couldn't complete the request: {0}</value>
-    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+    <comment>{0} is one or more programs, such as TGitCache.exe.</comment>
   </data>
   <data name="TaskSchedulerFailed" xml:space="preserve">
     <value>Task Scheduler had a problem: {0}</value>
-    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+    <comment>{0} is one or more programs, such as TGitCache.exe.</comment>
   </data>
   <data name="OtherAccount" xml:space="preserve">
     <value>The app can't run at startup, because you gave administrator rights from a different account. Sign in to that account, or install the service instead.</value>
-    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+    <comment>{0} is one or more programs, such as TGitCache.exe.</comment>
   </data>
   <data name="StartupNotChanged" xml:space="preserve">
     <value>Run at startup couldn't be changed: {0}</value>
-    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+    <comment>{0} is one or more programs, such as TGitCache.exe.</comment>
   </data>
   <data name="LanguageNotSaved" xml:space="preserve">
     <value>The language couldn't be saved: {0}</value>
-    <comment>Errors with a reason. {0} is a message from Windows.</comment>
-  </data>
-  <data name="StartupListUnreadable" xml:space="preserve">
-    <value>The list of drives to lock at startup couldn't be read: {0}</value>
-    <comment>Errors with a reason. {0} is a message from Windows.</comment>
-  </data>
-  <data name="StartupListNotSaved" xml:space="preserve">
-    <value>The list of drives to lock at startup couldn't be saved: {0}</value>
-    <comment>Errors with a reason. {0} is a message from Windows.</comment>
+    <comment>{0} is one or more programs, such as TGitCache.exe.</comment>
   </data>
   <data name="ServiceImpostor" xml:space="preserve">
     <value>Another program is pretending to be the BitLocker Manager service, so nothing was sent to it.</value>

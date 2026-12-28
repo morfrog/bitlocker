@@ -54,7 +54,6 @@ namespace Bitlocker.Tests
 		public void DrivesArriveComplete()
 		{
 			Lib.EditionCanAddPasswords = false;
-			StartupLocks[Q.DeviceID] = StartupLockState.Failed;
 			Read(R).SetPassword("a password for the app");
 			List<DriveDetails> direct = new DriveService().GetDrives();
 			List<DriveDetails> received = Client().GetDrives();
@@ -118,34 +117,20 @@ namespace Bitlocker.Tests
 		[TestMethod]
 		public void TurningOffAutoUnlockNeedsNoProof()
 		{
-			Assert.IsFalse(Client().DisableAutoUnlock(R.DeviceID));
+			Client().DisableAutoUnlock(R.DeviceID);
 			AssertLog("R: auto-unlock off");
-		}
-
-		[TestMethod]
-		public void LeavingADriveOpenNeedsProof()
-		{
-			StartupLocks[Q.DeviceID] = StartupLocks[R.DeviceID] = StartupLockState.On;
-			AssertRefused("Enter the drive's password or recovery key", () => Client().StopLockingAtStartup(R.DeviceID));
-			AssertRefused("doesn't match", () => Client().StopLockingAtStartup(R.DeviceID, RecoveryKeyOfQ));
-			Assert.IsTrue(StartupLocks.Values.All(s => s == StartupLockState.On));
-
-			Client().StopLockingAtStartup(R.DeviceID, RecoveryKeyOfR);
-			Assert.IsFalse(StartupLocks.ContainsKey(R.DeviceID));
-			Assert.AreEqual(StartupLockState.On, StartupLocks[Q.DeviceID]);
 		}
 
 		[TestMethod]
 		public void AWindowsPasswordIsOnlyCheckedWhileLocked()
 		{
-			StartupLocks[Q.DeviceID] = StartupLockState.On;
-			AssertRefused("only check this drive's password while it's locked", () => Client().StopLockingAtStartup(Q.DeviceID, "q password"));
+			AssertRefused("only check this drive's password while it's locked", () => Client().SetPassword(Q.DeviceID, "a new password", "q password"));
 			Q.IsLocked = true;
-			AssertRefused("incorrect", () => Client().StopLockingAtStartup(Q.DeviceID, "wrong"));
-			Assert.IsTrue(Q.IsLocked && StartupLocks.Count == 1);
-			Client().StopLockingAtStartup(Q.DeviceID, "q password");
+			AssertRefused("incorrect", () => Client().SetPassword(Q.DeviceID, "a new password", "wrong"));
+			Assert.IsTrue(Q.IsLocked && Q.Passphrase == "q password");
+			Client().SetPassword(Q.DeviceID, "a new password", "q password");
 			Assert.IsTrue(Q.IsLocked, "it should be locked again after checking");
-			Assert.AreEqual(0, StartupLocks.Count);
+			Assert.AreEqual("a new password", Q.Passphrase);
 		}
 
 		[TestMethod]

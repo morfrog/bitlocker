@@ -11,12 +11,29 @@ namespace BitLocker.Lib
 	/// </summary>
 	internal static class ProtectedFolder
 	{
-		// Named before the app was renamed. Changing this, or the key name in SecurityChip, would lose saved passwords.
 		internal static string Path = System.IO.Path.Combine(
-			Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "BitLocker drives");
+			Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "BitLockerManager");
 
 		// Replaced in tests, which don't run as administrator.
 		internal static Func<DirectorySecurity> Security = AdministratorsOnly;
+
+		internal static Func<string, bool> IsTrusted = IsOwnedByAdministrators;
+
+		/// <summary>Makes sure that the folder is ours. Run this before anything else uses it.</summary>
+		public static void Prepare()
+		{
+			// Any user can create folders here. If someone made this one first, nothing in it can be believed.
+			if (Directory.Exists(Path) && !IsTrusted(Path))
+				Directory.Move(Path, Path + ".untrusted " + Guid.NewGuid());
+		}
+
+		internal static bool IsOwnedByAdministrators(string path)
+		{
+			if ((File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0)
+				return false;
+			var owner = (SecurityIdentifier)Directory.GetAccessControl(path, AccessControlSections.Owner).GetOwner(typeof(SecurityIdentifier));
+			return owner.IsWellKnown(WellKnownSidType.BuiltinAdministratorsSid) || owner.IsWellKnown(WellKnownSidType.LocalSystemSid);
+		}
 
 		public static string GetFile(string name) => System.IO.Path.Combine(Path, name);
 

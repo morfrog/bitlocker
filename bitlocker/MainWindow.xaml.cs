@@ -36,7 +36,6 @@ namespace Bitlocker
 		// The dialogs. Replaced in tests, which can't answer them.
 		internal Func<string, MessageBoxButton, MessageBoxResult> _ask;
 		internal Func<Drive, NewPassword, string, NewPassword> _askNewPassword;
-		internal Func<Drive, SecureString> _askOwner;
 		internal Func<List<Drive>, bool> _confirmDisableAutoUnlock;
 		internal Func<SettingsWindow, bool> _showSettings;
 		internal Action<AboutWindow> _showAbout = window => window.ShowDialog();
@@ -47,23 +46,17 @@ namespace Bitlocker
 		private readonly IDriveService _drives;
 
 		private readonly IAutostart _autostart;
-		private readonly Action _atStartup;
 
-		// The service locks drives at startup by itself. Without it, this app has to be running.
-		private bool AppLocksDrives => !_drives.NeedsProof;
-
-		/// <param name="atStartup">What to do before reading the drives, if Windows ran the app at startup.</param>
-		public MainWindow(IDriveService driveService, IAutostart autostart, Action atStartup = null)
+		public MainWindow(IDriveService driveService, IAutostart autostart)
 		{
 			_drives = driveService;
 			_autostart = autostart;
-			_atStartup = atStartup;
 			InitializeComponent();
 			Columns.First().Sort = ListSortDirection.Ascending;
 			_idleTimer.Tick += IdleTimer_Tick;
 			_ask = (text, buttons) => MessageBox.Show(this, text, Title, buttons, MessageBoxImage.Warning,
 				MessageBoxResult.Cancel);
-			_confirmDisableAutoUnlock = drives => new DisableAutoUnlockWindow(drives, AppLocksDrives ? _autostart : null) { Owner = this }.ShowDialog() == true;
+			_confirmDisableAutoUnlock = drives => new DisableAutoUnlockWindow(drives) { Owner = this }.ShowDialog() == true;
 			_showSettings = window => window.ShowDialog() == true;
 			_askNewPassword = (drive, previous, error) =>
 			{
@@ -71,11 +64,6 @@ namespace Bitlocker
 				if (previous != null)
 					dialog.ShowError(previous, error);
 				return dialog.ShowDialog() == true ? dialog.Entered : null;
-			};
-			_askOwner = drive =>
-			{
-				var dialog = new ConfirmOwnerWindow(drive) { Owner = this };
-				return dialog.ShowDialog() == true ? dialog.Proof : null;
 			};
 			UpdateControls();
 		}
@@ -105,34 +93,7 @@ namespace Bitlocker
 		// For actions that only make sense for one drive at a time.
 		private Drive SelectedDrive => listDrives.SelectedItems.Count == 1 ? (Drive)listDrives.SelectedItem : null;
 
-		private async void Window_Loaded(object sender, RoutedEventArgs e)
-		{
-			if (!await RunAsync(_atStartup == null ? Strings.Get("ReadingDrives") : Strings.Get("LockingDrives"), _atStartup))
-				return;
-
-			List<string> open = AllDrives.Where(d => d.StartupLockFailed).Select(d => d.Name).ToList();
-			if (open.Count > 0)
-			{
-				ShowMessage(Strings.ForDrives("StartupLockFailed", open), isError: true);
-				WindowState = WindowState.Normal; // So that it's noticed.
-			}
-			else if (AppLocksDrives && AllDrives.Any(d => d.LocksAtStartup) && !IsAutostartOn())
-			{
-				ShowMessage(Strings.Get("WontLock", Strings.List(AllDrives.Where(d => d.LocksAtStartup).Select(d => d.Name))), isError: true);
-			}
-		}
-
-		private bool IsAutostartOn()
-		{
-			try
-			{
-				return _autostart.IsOn;
-			}
-			catch (BitlockerException)
-			{
-				return false; // Opening Settings shows why.
-			}
-		}
+		private async void Window_Loaded(object sender, RoutedEventArgs e) => await RunAsync(Strings.Get("ReadingDrives"));
 
 		private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
 		{
@@ -242,22 +203,6 @@ namespace Bitlocker
 				Strings.Get("PasswordRemoved", drive.Name));
 		}
 
-		/// <summary>
-		/// Asks for each drive's password or recovery key, if that's needed. Returns null if the user cancels.
-		/// </summary>
-		private Dictionary<string, string> AskOwners(IEnumerable<Drive> drives)
-		{
-			var proofs = new Dictionary<string, string>();
-			foreach (Drive drive in drives.Where(d => _drives.NeedsProof))
-			{
-				SecureString proof = _askOwner(drive);
-				if (proof == null)
-					return null;
-				proofs[drive.DeviceID] = ToPlainText(proof);
-			}
-			return proofs;
-		}
-
 		private void ButtonMenu_Click(object sender, RoutedEventArgs e)
 		{
 			var button = (Button)sender;
@@ -278,18 +223,6 @@ namespace Bitlocker
 
 		private async void MenuDisableAutoUnlock_Click(object sender, RoutedEventArgs e)
 		{
-			if (!SelectedDrives.Any(d => d.CanDisableAutoUnlock))
-			{
-				List<Drive> locking = SelectedDrives.Where(d => d.LocksAtStartup).ToList();
-				Dictionary<string, string> proofs = AskOwners(locking);
-				if (proofs == null)
-					return;
-				await RunOnEachAsync("ChangingNames", locking,
-					d => _drives.StopLockingAtStartup(d.DeviceID, proofs.TryGetValue(d.DeviceID, out string proof) ? proof : null),
-					() => "StoppedLocking");
-				return;
-			}
-
 			// Passwords are set one drive at a time, so only offer that when there is one.
 			Drive drive = SelectedDrive;
 			if (drive?.CanSetPassword == true && !drive.HasAppPassword)
@@ -307,30 +240,7 @@ namespace Bitlocker
 			if (possible.Count > 0 && !_confirmDisableAutoUnlock(possible))
 				return;
 
-			bool atStartup = false;
-			await RunOnEachAsync("TurningOffNames", drives, d => atStartup |= DisableAutoUnlock(d),
-				() => !atStartup ? "StaysLocked" : AppLocksDrives ? "AppLocks" : "ServiceLocks");
-		}
-
-		/// <summary>Returns whether the drive will be locked at startup instead.</summary>
-		private bool DisableAutoUnlock(Drive drive)
-		{
-			if (!_drives.DisableAutoUnlock(drive.DeviceID))
-				return false;
-			if (AppLocksDrives)
-			{
-				try
-				{
-					_autostart.Set(on: true, minimised: true);
-				}
-				catch (BitlockerException)
-				{
-					// Don't say that the drive will be locked if nothing will lock it.
-					_drives.StopLockingAtStartup(drive.DeviceID);
-					throw;
-				}
-			}
-			return true;
+			await RunOnEachAsync("TurningOffNames", drives, d => _drives.DisableAutoUnlock(d.DeviceID), () => "StaysLocked");
 		}
 
 		private async void ButtonSettings_Click(object sender, RoutedEventArgs e)
@@ -356,7 +266,6 @@ namespace Bitlocker
 			bool minimised = window.RunMinimised;
 			if (on != wasOn || minimised != wasMinimised)
 			{
-				// Opening the window again would hide the error.
 				if (!await ChangeStartupAsync(on, minimised))
 					return;
 			}
@@ -375,19 +284,8 @@ namespace Bitlocker
 		}
 
 		/// <summary>Returns false if there was an error.</summary>
-		private async Task<bool> ChangeStartupAsync(bool on, bool minimised)
-		{
-			List<Drive> locking = AllDrives.Where(d => AppLocksDrives && !on && d.LocksAtStartup).ToList();
-			if (locking.Count > 0 && _ask(Strings.Get("AskStopRunning", Strings.List(locking.Select(d => d.Name))), MessageBoxButton.YesNo) != MessageBoxResult.Yes)
-				return true;
-
-			return await RunAsync(Strings.Get("SavingSettings"), () =>
-			{
-				_autostart.Set(on, minimised);
-				foreach (Drive drive in locking)
-					_drives.StopLockingAtStartup(drive.DeviceID);
-			}, Strings.Get(!on ? "WontRun" : minimised ? "WillRunMinimised" : "WillRun"));
-		}
+		private Task<bool> ChangeStartupAsync(bool on, bool minimised) => RunAsync(Strings.Get("SavingSettings"), () => _autostart.Set(on, minimised),
+			Strings.Get(!on ? "WontRun" : minimised ? "WillRunMinimised" : "WillRun"));
 
 		private void ButtonHelp_Click(object sender, RoutedEventArgs e)
 		{
@@ -647,6 +545,38 @@ namespace Bitlocker
 			menu.IsOpen = true;
 		}
 
+		private void Drive_ContextMenuOpening(object sender, ContextMenuEventArgs e)
+		{
+			e.Handled = true;
+			ContextMenu menu = CreateDriveMenu();
+			if (menu.Items.Count == 0)
+				return;
+			menu.PlacementTarget = (UIElement)sender;
+			// There is no position if it was opened with the keyboard.
+			menu.Placement = e.CursorLeft < 0 ? PlacementMode.Bottom : PlacementMode.MousePoint;
+			menu.IsOpen = true;
+		}
+
+		/// <summary>Offers what the buttons can do now with the selected drives. Right-clicking a drive selects it first.</summary>
+		internal ContextMenu CreateDriveMenu()
+		{
+			var menu = new ContextMenu();
+			void Add(Control button, object header, RoutedEventHandler click)
+			{
+				if (!button.IsEnabled)
+					return;
+				var item = new MenuItem { Header = header };
+				item.Click += click;
+				menu.Items.Add(item);
+			}
+
+			Add(buttonUnlock, buttonUnlock.Content, ButtonUnlock_Click);
+			Add(buttonLock, buttonLock.Content, ButtonLock_Click);
+			Add(menuSetPassword, menuSetPassword.Header, MenuSetPassword_Click);
+			Add(menuDisableAutoUnlock, menuDisableAutoUnlock.Header, MenuDisableAutoUnlock_Click);
+			return menu;
+		}
+
 		internal ContextMenu CreateFilterMenu(DriveColumn column)
 		{
 			var menu = new ContextMenu();
@@ -751,10 +681,7 @@ namespace Bitlocker
 			buttonLockMenu.IsEnabled = !_busy;
 			menuSetPassword.IsEnabled = !_busy && SelectedDrive?.CanSetPassword == true;
 			menuSetPassword.ToolTip = DescribeSetPassword(selected);
-			bool canDisable = selected.Any(d => d.CanDisableAutoUnlock);
-			bool canStop = !canDisable && selected.Any(d => d.LocksAtStartup);
-			menuDisableAutoUnlock.IsEnabled = !_busy && (canDisable || canStop);
-			menuDisableAutoUnlock.Header = canStop ? Strings.Get("StopLocking") : Strings.Get("TurnOffMenu");
+			menuDisableAutoUnlock.IsEnabled = !_busy && selected.Any(d => d.CanDisableAutoUnlock);
 			buttonRefresh.IsEnabled = !_busy;
 			buttonSettings.IsEnabled = !_busy;
 		}

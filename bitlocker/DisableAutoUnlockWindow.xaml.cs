@@ -21,8 +21,7 @@ namespace Bitlocker
 		internal Action<Uri> _openLink = WebLink.Open;
 
 		/// <param name="drives">Drives that each have a password, a recovery key or both.</param>
-		/// <param name="autostart">If this app has to do the locking, what makes it run at startup. Null if the service does it.</param>
-		public DisableAutoUnlockWindow(List<Drive> drives, IAutostart autostart)
+		public DisableAutoUnlockWindow(List<Drive> drives)
 		{
 			InitializeComponent();
 
@@ -30,12 +29,7 @@ namespace Bitlocker
 			labelConfirm.Content = Strings.Get("ToContinue", _phrase);
 			if (!BitLocker.Lib.Bitlocker.EditionCanDisableAutoUnlock)
 			{
-				string names = Strings.List(drives.Select(d => d.Name));
-				textStartup.Text = Strings.Join(
-					Strings.Get(autostart == null ? "ServiceWillLock" : "AppWillLock", names),
-					autostart?.AsksForRights == true ? Strings.Get("WillAskForRights") : "",
-					autostart != null ? Strings.Get("OthersFirst") : "",
-					Strings.Get("OpenBriefly"));
+				textStartup.Text = Strings.Get("HomeWillDelete", Strings.List(drives.Select(d => d.Name)));
 				textStartup.Visibility = Visibility.Visible;
 			}
 			if (!drives.Any(d => d.HasRecoveryKey))

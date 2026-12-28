@@ -20,7 +20,6 @@ namespace BitLocker.Lib
 		public class Drive : DriveDetails
 		{
 			private readonly EncryptedDrive _drive;
-			private readonly StartupLockState _startupLock;
 
 			// The recovery key to save when setting a password for this app.
 			private readonly Guid _recoveryKey;
@@ -28,20 +27,16 @@ namespace BitLocker.Lib
 			// The recovery key already saved for this app, if any.
 			private readonly Guid? _savedKey;
 
-			internal Drive(EncryptedDrive drive, IDictionary<string, ulong> sizes, IDictionary<Guid, DateTime> backups,
-				IDictionary<string, StartupLockState> startupLocks)
+			internal Drive(EncryptedDrive drive, IDictionary<string, ulong> sizes, IDictionary<Guid, DateTime> backups)
 			{
 				_drive = drive;
 				DeviceID = drive.DeviceID;
 				Name = drive.DriveLetter ?? Strings.Get("NoLetter");
 				Size = sizes.TryGetValue(DeviceID, out ulong size) ? size : (ulong?)null;
-				_startupLock = startupLocks.TryGetValue(DeviceID, out StartupLockState state) ? state : StartupLockState.Off;
-				LocksAtStartup = _startupLock != StartupLockState.Off;
 
 				try
 				{
 					Locked = drive.LockStatus == LockedStatus.Locked;
-					StartupLockFailed = _startupLock == StartupLockState.Failed && !Locked;
 					Status = Locked ? Strings.Get("Locked") : DescribeUnlocked(drive);
 					CanLock = !Locked
 						&& !IsSystemDrive(drive.DriveLetter)
@@ -232,10 +227,9 @@ namespace BitLocker.Lib
 
 			/// <summary>
 			/// Stops Windows unlocking the drive by itself. It stays open until it is next locked or Windows restarts.
-			/// If this edition of Windows refuses, sets the drive to be locked each time Windows starts instead.
+			/// If this edition of Windows refuses, deletes the key that Windows saved to open it instead.
 			/// </summary>
-			/// <returns>Whether the drive will be locked at startup instead.</returns>
-			public bool DisableAutoUnlock()
+			public void DisableAutoUnlock()
 			{
 				if (!HasPassword && !HasRecoveryKey)
 					throw new BitlockerException(Strings.Join(Strings.Get("NoOtherWayIn"), CanSetPassword ? Strings.Get("SetPasswordFirst") : ""));
@@ -243,23 +237,36 @@ namespace BitLocker.Lib
 				OperationResults result = Invoke(() => _drive.DisableAutoUnlock());
 				if (result == OperationResults.EditionNotSupported)
 				{
-					SetStartupLock(DeviceID, true);
-					return true;
+					// Windows saves a new key if it goes on encrypting after this one is deleted.
+					var conversion = ConversionStatus.FullyEncrypted;
+					if (Invoke(() => _drive.GetConversionStatus(out conversion)) == OperationResults.S_OK && conversion != ConversionStatus.FullyEncrypted)
+						throw new BitlockerException(Strings.Get("StillEncrypting"));
+					if (!DeleteAutoUnlockKey())
+						throw new BitlockerException(Strings.Get("AutoUnlockStaysOn"));
 				}
-				if (result != OperationResults.S_OK)
+				else if (result != OperationResults.S_OK)
+				{
 					throw new BitlockerException(DescribeError(result));
-				// Left over from before this edition of Windows could turn off auto-unlock.
-				if (_startupLock != StartupLockState.Off)
-					SetStartupLock(DeviceID, false);
-				return false;
+				}
 			}
 
-			/// <summary>
-			/// Stops locking the drive each time Windows starts, so auto-unlock leaves it open again.
-			/// </summary>
-			public void StopLockingAtStartup()
+			/// <summary>For editions that refuse to turn off auto-unlock. Returns whether it's now off.</summary>
+			private bool DeleteAutoUnlockKey()
 			{
-				SetStartupLock(DeviceID, false);
+				string id = null;
+				Invoke(() =>
+				{
+					id = _drive.PersistentVolumeID;
+					return OperationResults.S_OK;
+				});
+				byte[] deleted = AutoUnlockKey.Delete(id);
+				if (deleted == null)
+					return false;
+				bool enabled = true;
+				if (Invoke(() => _drive.IsAutoUnlockEnabled(out enabled)) == OperationResults.S_OK && !enabled)
+					return true;
+				AutoUnlockKey.Restore(id, deleted);
+				return false;
 			}
 
 			/// <summary>
@@ -269,7 +276,10 @@ namespace BitLocker.Lib
 			{
 				OperationResults result = Invoke(() => _drive.Lock(false));
 				if (result == OperationResults.E_ACCESSDENIED)
-					throw new BitlockerException(Strings.Get("DriveInUse"));
+				{
+					string users = DescribeUsers(DriveUsers.Find(DeviceID));
+					throw new BitlockerException(users == null ? Strings.Get("DriveInUse") : Strings.Get("DriveInUseBy", users));
+				}
 				if (result != OperationResults.S_OK)
 					throw new BitlockerException(DescribeError(result));
 			}
@@ -287,14 +297,13 @@ namespace BitLocker.Lib
 		/// Whether this edition of Windows can turn off auto-unlock. Windows Home refuses, and won't delete the key that
 		/// auto-unlock uses either.
 		/// </summary>
+		// Elsewhere, the app deletes the key that Windows saved instead.
 		public static bool EditionCanDisableAutoUnlock => EditionCanAddPasswords;
 
 		// Where the drives' details come from. Replaced in tests.
 		internal static Func<IEnumerable<EncryptedDrive>> ReadDrives = () => new EncryptedDrives().Drives;
 		internal static Func<IDictionary<string, ulong>> ReadSizes = GetVolumeSizes;
 		internal static Func<IDictionary<Guid, DateTime>> ReadBackups = GetAccountBackups;
-		internal static Func<IDictionary<string, StartupLockState>> ReadStartupLocks = StartupLock.GetAll;
-		internal static Action<string, bool> SetStartupLock = StartupLock.Set;
 
 		/// <summary>
 		/// Reads the current state of every drive BitLocker can manage. Requires administrator rights.
@@ -305,9 +314,8 @@ namespace BitLocker.Lib
 			{
 				IDictionary<string, ulong> sizes = ReadSizes();
 				IDictionary<Guid, DateTime> backups = ReadBackups();
-				IDictionary<string, StartupLockState> startupLocks = ReadStartupLocks();
 				return ReadDrives()
-					.Select(d => new Drive(d, sizes, backups, startupLocks))
+					.Select(d => new Drive(d, sizes, backups))
 					.OrderBy(d => d.Name, StringComparer.OrdinalIgnoreCase)
 					.ToList();
 			});
@@ -473,6 +481,9 @@ namespace BitLocker.Lib
 				throw new BitlockerException(Strings.Get("WindowsFailed", ex.Message.Trim()), ex);
 			}
 		}
+
+		private static string DescribeUsers(List<DriveUser> users) => users.Count == 0 ? null
+			: Strings.List(users.Select(u => u.Name).Distinct(StringComparer.OrdinalIgnoreCase));
 
 		private static string DescribeError(OperationResults result)
 		{

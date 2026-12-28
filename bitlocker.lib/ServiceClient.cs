@@ -54,11 +54,8 @@ namespace BitLocker.Lib
 		public void RemoveAppPassword(string deviceID, string recoveryKey) =>
 			Send(new Request { Command = Command.RemoveAppPassword, DeviceID = deviceID, Proof = recoveryKey });
 
-		public bool DisableAutoUnlock(string deviceID) =>
-			Send(new Request { Command = Command.DisableAutoUnlock, DeviceID = deviceID }).Result;
-
-		public void StopLockingAtStartup(string deviceID, string proof = null) =>
-			Send(new Request { Command = Command.StopLockingAtStartup, DeviceID = deviceID, Proof = proof });
+		public void DisableAutoUnlock(string deviceID) =>
+			Send(new Request { Command = Command.DisableAutoUnlock, DeviceID = deviceID });
 
 		private Response Send(Request request)
 		{

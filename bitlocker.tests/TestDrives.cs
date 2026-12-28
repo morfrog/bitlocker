@@ -30,7 +30,12 @@ namespace Bitlocker.Tests
 
 		internal FakeDrive E, F, G, Q, R, S;
 		internal bool FailReads;
-		internal readonly Dictionary<string, StartupLockState> StartupLocks = new Dictionary<string, StartupLockState>();
+
+		/// <summary>Whether Windows Home counts auto-unlock as off once the key it saved is deleted.</summary>
+		internal bool KeysCanBeDeleted;
+
+		/// <summary>The programs using each drive, by its DeviceID.</summary>
+		internal readonly Dictionary<string, List<DriveUser>> Users = new Dictionary<string, List<DriveUser>>();
 
 		[TestInitialize]
 		public void UseFakeDrives()
@@ -43,7 +48,17 @@ namespace Bitlocker.Tests
 			Q = new FakeDrive("Q:") { AutoUnlock = true, Passphrase = "q password", RecoveryKeyID = keyOfQ, RecoveryKey = RecoveryKeyOfQ };
 			R = new FakeDrive("R:") { AutoUnlock = true, RecoveryKeyID = new Guid("bbbb2222-0000-0000-0000-000000000000"), RecoveryKey = RecoveryKeyOfR };
 			S = new FakeDrive("S:") { AutoUnlock = true };
-			FailReads = false;
+			FailReads = KeysCanBeDeleted = false;
+			AutoUnlockKey.Delete = id =>
+			{
+				if (!KeysCanBeDeleted)
+					return null;
+				FakeDrive drive = new[] { Q, R, S }.Single(d => d.PersistentVolumeID == id);
+				FakeDrive.Log.Add(drive.DriveLetter + " key deleted");
+				drive.AutoUnlock = drive.KeepsAutoUnlock;
+				return new byte[] { 1, 2 };
+			};
+			AutoUnlockKey.Restore = (id, saved) => FakeDrive.Log.Add($"{id} restored {saved.Length}");
 			FakeDrive.Log.Clear();
 
 			const ulong gigabyte = 1UL << 30;
@@ -59,18 +74,12 @@ namespace Bitlocker.Tests
 			Lib.ReadSizes = () => sizes;
 			Lib.ReadBackups = () => new Dictionary<Guid, DateTime> { [keyOfQ] = new DateTime(2026, 12, 26, 8, 14, 0) };
 			Lib.EditionCanAddPasswords = true;
-			StartupLocks.Clear();
-			Lib.ReadStartupLocks = () => new Dictionary<string, StartupLockState>(StartupLocks);
-			Lib.SetStartupLock = (id, on) =>
-			{
-				if (on)
-					StartupLocks[id] = StartupLockState.On;
-				else
-					StartupLocks.Remove(id);
-			};
+			Users.Clear();
+			DriveUsers.Find = id => Users.TryGetValue(id, out List<DriveUser> users) ? users.ToList() : new List<DriveUser>();
 
 			ProtectedFolder.Path = Path.Combine(Path.GetTempPath(), "bitlocker.tests " + Guid.NewGuid());
 			ProtectedFolder.Security = () => null;
+			ProtectedFolder.IsTrusted = path => true;
 			SavedKeys.Cost = 16;
 			SavedKeys.EncryptForThisPC = secret => secret.Reverse().ToArray();
 			SavedKeys.DecryptOnThisPC = SavedKeys.EncryptForThisPC;

@@ -15,9 +15,6 @@ namespace BitLocker.Lib
 		/// <summary>Whether the app starts minimised. False if it is off.</summary>
 		bool IsMinimised { get; }
 
-		/// <summary>Whether Windows will ask for administrator rights each time.</summary>
-		bool AsksForRights { get; }
-
 		void Set(bool on, bool minimised);
 	}
 
@@ -55,8 +52,6 @@ namespace BitLocker.Lib
 		public bool IsOn => GetOptions() != null;
 
 		public bool IsMinimised => GetOptions()?.Contains(MinimisedOption) == true;
-
-		public bool AsksForRights => _standalone && !_useTask;
 
 		public void Set(bool on, bool minimised)
 		{

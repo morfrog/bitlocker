@@ -23,8 +23,6 @@ namespace BitLocker.Lib
 			Locked = other.Locked;
 			CanLock = other.CanLock;
 			AutoUnlock = other.AutoUnlock;
-			LocksAtStartup = other.LocksAtStartup;
-			StartupLockFailed = other.StartupLockFailed;
 			HasPassword = other.HasPassword;
 			HasAppPassword = other.HasAppPassword;
 			HasPasswordText = other.HasPasswordText;
@@ -57,20 +55,10 @@ namespace BitLocker.Lib
 		[DataMember]
 		public bool AutoUnlock { get; protected set; }
 
-		/// <summary>
-		/// Whether the drive is locked each time Windows starts, which stands in for turning off auto-unlock.
-		/// </summary>
-		[DataMember]
-		public bool LocksAtStartup { get; protected set; }
-
-		/// <summary>Whether the drive is open because it was in use when it should have been locked at startup.</summary>
-		[DataMember]
-		public bool StartupLockFailed { get; protected set; }
-
-		public string AutoUnlockText => LocksAtStartup ? Strings.Get("LocksAtStartup") : AutoUnlock ? Strings.Get("On") : "";
+		public string AutoUnlockText => AutoUnlock ? Strings.Get("On") : "";
 
 		/// <summary>Whether turning off auto-unlock has anything to do.</summary>
-		public bool CanDisableAutoUnlock => AutoUnlock && (Bitlocker.EditionCanDisableAutoUnlock || !LocksAtStartup);
+		public bool CanDisableAutoUnlock => AutoUnlock;
 
 		/// <summary>Whether the drive itself has a password, which works anywhere.</summary>
 		[DataMember]

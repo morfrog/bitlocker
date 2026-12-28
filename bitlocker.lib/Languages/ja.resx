@@ -57,9 +57,6 @@
   <data name="TurnOffMenu" xml:space="preserve">
     <value>自動ロック解除をオフにする(_T)...</value>
   </data>
-  <data name="StopLocking" xml:space="preserve">
-    <value>起動時のロックをやめる(_T)</value>
-  </data>
   <data name="ColumnDrive" xml:space="preserve">
     <value>ドライブ</value>
   </data>
@@ -117,9 +114,6 @@
   <data name="On" xml:space="preserve">
     <value>オン</value>
   </data>
-  <data name="LocksAtStartup" xml:space="preserve">
-    <value>起動時にロック</value>
-  </data>
   <data name="Yes" xml:space="preserve">
     <value>あり</value>
   </data>
@@ -159,9 +153,6 @@
   <data name="ReadingDrives" xml:space="preserve">
     <value>ドライブを読み込んでいます...</value>
   </data>
-  <data name="LockingDrives" xml:space="preserve">
-    <value>ドライブをロックしています...</value>
-  </data>
   <data name="SavingSettings" xml:space="preserve">
     <value>設定を保存しています...</value>
   </data>
@@ -170,9 +161,6 @@
   </data>
   <data name="LockingNames" xml:space="preserve">
     <value>{0} をロックしています...</value>
-  </data>
-  <data name="ChangingNames" xml:space="preserve">
-    <value>{0} の設定を変更しています...</value>
   </data>
   <data name="TurningOffNames" xml:space="preserve">
     <value>{0} の自動ロック解除をオフにしています...</value>
@@ -195,38 +183,11 @@
   <data name="NowLocked_Many" xml:space="preserve">
     <value>{0} をロックしました。</value>
   </data>
-  <data name="StoppedLocking_One" xml:space="preserve">
-    <value>Windows の起動時に {0} をロックしないようにしました。今後は自動ロック解除により、ロックが解除されたままになります。</value>
-  </data>
-  <data name="StoppedLocking_Many" xml:space="preserve">
-    <value>Windows の起動時に {0} をロックしないようにしました。今後は自動ロック解除により、どれもロックが解除されたままになります。</value>
-  </data>
   <data name="StaysLocked_One" xml:space="preserve">
     <value>{0} は、再起動後にロックされたままになるように設定されました。今はロックが解除されています。</value>
   </data>
   <data name="StaysLocked_Many" xml:space="preserve">
     <value>{0} は、再起動後にロックされたままになるように設定されました。今はどれもロックが解除されています。</value>
-  </data>
-  <data name="AppLocks_One" xml:space="preserve">
-    <value>Windows Home では自動ロック解除をオフにできないため、サインインするたびにこのアプリが {0} をロックするように設定しました。[設定] の [Windows 起動時に実行] と [最小化して実行] がオンになりました。</value>
-  </data>
-  <data name="AppLocks_Many" xml:space="preserve">
-    <value>Windows Home では自動ロック解除をオフにできないため、サインインするたびにこのアプリが {0} をロックするように設定しました。[設定] の [Windows 起動時に実行] と [最小化して実行] がオンになりました。</value>
-  </data>
-  <data name="ServiceLocks_One" xml:space="preserve">
-    <value>Windows Home では自動ロック解除をオフにできないため、Windows が起動するたびに {0} をロックするように設定しました。</value>
-  </data>
-  <data name="ServiceLocks_Many" xml:space="preserve">
-    <value>Windows Home では自動ロック解除をオフにできないため、Windows が起動するたびに {0} をロックするように設定しました。</value>
-  </data>
-  <data name="StartupLockFailed_One" xml:space="preserve">
-    <value>{0} は使用中だったため、Windows の起動時にロックできませんでした。必要な場合は、今ロックしてください。</value>
-  </data>
-  <data name="StartupLockFailed_Many" xml:space="preserve">
-    <value>{0} は使用中だったため、Windows の起動時にロックできませんでした。必要な場合は、今ロックしてください。</value>
-  </data>
-  <data name="WontLock" xml:space="preserve">
-    <value>[設定] の [Windows 起動時に実行] をオンにするまで、{0} は起動時にロックされません。</value>
   </data>
   <data name="PasswordSet" xml:space="preserve">
     <value>{0} にパスワードを設定しました。</value>
@@ -251,11 +212,6 @@
     <value>{0} にはパスワードがありません。自動ロック解除を使わない場合、ロックを解除する方法がなくなります。
 
 先にパスワードを設定しますか?</value>
-  </data>
-  <data name="AskStopRunning" xml:space="preserve">
-    <value>{0} をロックするには、このアプリを起動時に実行する必要があります。オフにすると、ロックされなくなります。
-
-オフにしますか?</value>
   </data>
   <data name="SelectADrive" xml:space="preserve">
     <value>先にドライブを選択してください。</value>
@@ -376,15 +332,6 @@
   <data name="PasswordsDontMatch" xml:space="preserve">
     <value>パスワードが一致しません。</value>
   </data>
-  <data name="OwnerTitle" xml:space="preserve">
-    <value>ドライブの所有者の確認</value>
-  </data>
-  <data name="OwnerIntro_Password" xml:space="preserve">
-    <value>Windows の起動後、{0} はロックが解除されたままになり、この PC を使う人ならだれでも開けるようになります。自分のドライブであることを示すため、パスワードまたは回復キーを入力してください。</value>
-  </data>
-  <data name="OwnerIntro_Key" xml:space="preserve">
-    <value>Windows の起動後、{0} はロックが解除されたままになり、この PC を使う人ならだれでも開けるようになります。自分のドライブであることを示すため、回復キーを入力してください。</value>
-  </data>
   <data name="TurnOffTitle" xml:space="preserve">
     <value>自動ロック解除をオフにする</value>
   </data>
@@ -474,20 +421,8 @@
   <data name="PhraseKeys" xml:space="preserve">
     <value>すべてのキーを持っています</value>
   </data>
-  <data name="ServiceWillLock" xml:space="preserve">
-    <value>Windows Home では自動ロック解除をオフにできません。代わりに、Windows が起動するたび、またはだれかがサインインするたびに、BitLocker Manager サービスが {0} をロックします。</value>
-  </data>
-  <data name="AppWillLock" xml:space="preserve">
-    <value>Windows Home では自動ロック解除をオフにできません。代わりに、サインインするたびにこのアプリが {0} をロックします。そのために、[設定] の [Windows 起動時に実行] と [最小化して実行] をオンにします。</value>
-  </data>
-  <data name="WillAskForRights" xml:space="preserve">
-    <value>毎回、Windows から管理者権限を求められます。</value>
-  </data>
-  <data name="OthersFirst" xml:space="preserve">
-    <value>ほかの人が先にサインインした場合、その人はドライブの中身を開くことができます。</value>
-  </data>
-  <data name="OpenBriefly" xml:space="preserve">
-    <value>最初の数秒間は、Windows によってドライブのロックが解除されます。すでにプログラムがドライブを使っている場合は、ロックが解除されたままになります。</value>
+  <data name="HomeWillDelete" xml:space="preserve">
+    <value>Windows Home にはこの設定がないため、このアプリは Windows が {0} を開くために保存したキーを削除します。これは Microsoft が公開している方法ではなく、自動ロック解除をオンに戻せない場合があります。</value>
   </data>
   <data name="WrongPassword" xml:space="preserve">
     <value>パスワードが正しくありません。</value>
@@ -537,6 +472,12 @@
   <data name="NoOtherWayIn" xml:space="preserve">
     <value>このドライブにはパスワードも回復キーもないため、ロックを解除する方法は自動ロック解除だけです。</value>
   </data>
+  <data name="StillEncrypting" xml:space="preserve">
+    <value>Windows がこのドライブをまだ暗号化しています。完了してから、もう一度お試しください。</value>
+  </data>
+  <data name="AutoUnlockStaysOn" xml:space="preserve">
+    <value>自動ロック解除をオフにできなかったため、このドライブは今後も Windows の起動時に自動的に開きます。</value>
+  </data>
   <data name="SetPasswordFirst" xml:space="preserve">
     <value>先にパスワードを設定してください。</value>
   </data>
@@ -561,6 +502,9 @@
   <data name="DriveInUse" xml:space="preserve">
     <value>ドライブは使用中です。ドライブ内の開いているファイルやウィンドウを閉じてから、もう一度お試しください。</value>
   </data>
+  <data name="DriveInUseBy" xml:space="preserve">
+    <value>ドライブは {0} が使用中です。そのプログラム、またはそのプログラムがドライブで開いているものを閉じてから、もう一度お試しください。</value>
+  </data>
   <data name="NeedsAdministrator" xml:space="preserve">
     <value>BitLocker ドライブを管理するには、管理者権限が必要です。</value>
   </data>
@@ -584,12 +528,6 @@
   </data>
   <data name="LanguageNotSaved" xml:space="preserve">
     <value>言語を保存できませんでした: {0}</value>
-  </data>
-  <data name="StartupListUnreadable" xml:space="preserve">
-    <value>起動時にロックするドライブの一覧を読み取れませんでした: {0}</value>
-  </data>
-  <data name="StartupListNotSaved" xml:space="preserve">
-    <value>起動時にロックするドライブの一覧を保存できませんでした: {0}</value>
   </data>
   <data name="ServiceImpostor" xml:space="preserve">
     <value>別のプログラムが BitLocker Manager サービスになりすましているため、何も送信しませんでした。</value>

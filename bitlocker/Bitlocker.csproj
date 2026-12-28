@@ -111,13 +111,6 @@
       <Link>Version.cs</Link>
     </Compile>
     <Compile Include="NewPassword.cs" />
-    <Compile Include="ConfirmOwnerWindow.xaml.cs">
-      <DependentUpon>ConfirmOwnerWindow.xaml</DependentUpon>
-    </Compile>
-    <Page Include="ConfirmOwnerWindow.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
     <Compile Include="TextExtension.cs" />
     <Compile Include="TrustedFiles.cs" />
     <Compile Include="AboutWindow.xaml.cs">

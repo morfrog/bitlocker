@@ -164,10 +164,7 @@ namespace BitlockerService
 					_drives.RemoveAppPassword(request.DeviceID, request.Proof);
 					break;
 				case Command.DisableAutoUnlock:
-					response.Result = _drives.DisableAutoUnlock(request.DeviceID);
-					break;
-				case Command.StopLockingAtStartup:
-					_drives.StopLockingAtStartup(request.DeviceID, request.Proof);
+					_drives.DisableAutoUnlock(request.DeviceID);
 					break;
 				default:
 					throw new BitlockerException(Strings.Get("ServiceOutdated"));

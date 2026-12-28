@@ -23,9 +23,6 @@ namespace BitLocker.Lib
 
 		private const string NamePrefix = "BitLocker Manager - run at startup ";
 
-		// Earlier versions used one task for each drive.
-		private const string OldNamePrefix = "BitLocker drives - lock ";
-
 		// Only administrators and Windows can see or change the task.
 		private const string Permissions = "D:P(A;;FA;;;BA)(A;;FA;;;SY)";
 
@@ -56,22 +53,6 @@ namespace BitLocker.Lib
 
 		/// <summary>For the service, which replaces a standalone app: removes every user's task.</summary>
 		public static void RemoveForAllUsers() => RemoveAll(NamePrefix);
-
-		/// <summary>Makes sure drives chosen in an earlier version are still locked, and removes their tasks.</summary>
-		public static void ReplaceOldTasks() => Try<object>(() =>
-		{
-			foreach (dynamic task in GetTasks(OldNamePrefix))
-			{
-				string name = task.Name;
-				if (Guid.TryParseExact(name.Substring(OldNamePrefix.Length), "B", out Guid volume))
-				{
-					if ((bool)task.Enabled) // Otherwise the user had switched it off.
-						StartupLock.Set($@"\\?\Volume{volume:B}\", true);
-					GetRootFolder().DeleteTask(name, 0);
-				}
-			}
-			return null;
-		});
 
 		/// <summary>Checks that Task Scheduler accepts the task, without creating it.</summary>
 		internal static void Validate(string program, string arguments) => GetRootFolder().RegisterTask(NamePrefix + CurrentUser,

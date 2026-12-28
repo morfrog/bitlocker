@@ -14,7 +14,7 @@ namespace BitLocker.Lib
 		internal static Action DeleteChipKey = SecurityChip.DeleteKey;
 
 		/// <param name="program">The app that is being removed.</param>
-		/// <param name="deletePasswords">Also deletes the passwords that work in this app only, and the list of drives to lock.</param>
+		/// <param name="deletePasswords">Also deletes the passwords that work in this app only.</param>
 		public static void Run(string program, bool deletePasswords)
 		{
 			Try(RemoveTasks);

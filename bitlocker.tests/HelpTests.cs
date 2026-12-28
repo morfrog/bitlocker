@@ -22,7 +22,7 @@ namespace Bitlocker.Tests
 			var window = new HelpWindow { _openLink = u => opened.Add(u.AbsoluteUri) };
 			string text = TextOf(window.Contents.Document);
 			StringAssert.Contains(text, "Making a password-protected drive on Windows Home");
-			StringAssert.Contains(text, "Stop locking at startup");
+			StringAssert.Contains(text, "How this works on Windows Home");
 			foreach (string unwanted in new[] { "Test Explorer", "Bitlocker.sln", "**", "](", "`", "##" })
 				Assert.IsFalse(text.Contains(unwanted), unwanted);
 

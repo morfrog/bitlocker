@@ -72,7 +72,7 @@ namespace Bitlocker.Tests
 			string[][] together =
 			{
 				new[] { "Unlock", "PasswordLabel", "Help", "Settings", "Lock", "Refresh" },
-				new[] { "SetPasswordMenu", "TurnOffMenu" }, new[] { "SetPasswordMenu", "StopLocking" },
+				new[] { "SetPasswordMenu", "TurnOffMenu" },
 				new[] { "RunAtStartup", "RunMinimised", "LanguageLabel" },
 				new[] { "ProofLabel_PasswordOrKey", "NewPasswordLabel", "AgainLabel", "SetPasswordButton" },
 				new[] { "ProofLabel_Password", "NewPasswordLabel", "AgainLabel", "SetPasswordButton" },
@@ -217,7 +217,7 @@ namespace Bitlocker.Tests
 					Assert.AreEqual(Regex.Matches(english[i], "`[^`]*`").Count, Regex.Matches(lines[i], "`[^`]*`").Count, $"{code} line {i + 1}");
 				}
 				// So that the help and the app call things the same.
-				foreach (string key in new[] { "SetPasswordMenu", "TurnOffMenu", "StopLocking", "Refresh", "RunAtStartup", "RunMinimised", "LocksAtStartup" })
+				foreach (string key in new[] { "SetPasswordMenu", "TurnOffMenu", "Refresh", "RunAtStartup" })
 				{
 					string name = Regex.Replace(Strings.Get(key), @"\(_.\)|_|\.\.\.", "");
 					Assert.IsTrue(help.Contains($"**{name}**"), $"{code}: {name}");
@@ -233,7 +233,6 @@ namespace Bitlocker.Tests
 		public void ANewLanguageStays() => WindowDriver.Run(() =>
 		{
 			Lib.EditionCanAddPasswords = false;
-			StartupLocks[Q.DeviceID] = StartupLockState.On;
 			MainWindow window = new WindowDriver().Window;
 			Launcher.Watch(window, SingleInstance.Claim(SingleInstance.GetName("test " + Guid.NewGuid())));
 			// One change after another, each starting from a click on Settings as it does in the app.
@@ -276,7 +275,7 @@ namespace Bitlocker.Tests
 			string Expected(string key) => Strings.Find(code, key);
 
 			DriveDetails q = window.listDrives.Items.Cast<DriveDetails>().Single(d => d.DeviceID == Q.DeviceID);
-			Assert.AreEqual(Expected("LocksAtStartup"), q.AutoUnlockText);
+			Assert.AreEqual(Expected("On"), q.AutoUnlockText);
 			Assert.AreEqual(Expected("On"), window.listDrives.Items.Cast<DriveDetails>().Single(d => d.DeviceID == R.DeviceID).AutoUnlockText);
 			Assert.AreEqual(Expected("UnlockedStatus"), q.Status);
 			Assert.AreEqual(Expected("Yes"), q.HasPasswordText);
@@ -288,7 +287,6 @@ namespace Bitlocker.Tests
 			WindowDriver.Pump();
 			Assert.AreEqual(Expected("SetPasswordMenu"), window.menuSetPassword.Header);
 			Assert.AreEqual(Expected("HasWindowsPassword"), window.menuSetPassword.ToolTip);
-			Assert.AreEqual(Expected("StopLocking"), window.menuDisableAutoUnlock.Header);
 			window.listDrives.SelectedItem = window.listDrives.Items.Cast<DriveDetails>().Single(d => d.DeviceID == R.DeviceID);
 			WindowDriver.Pump();
 			Assert.AreEqual(Expected("TurnOffMenu"), window.menuDisableAutoUnlock.Header);
@@ -304,8 +302,7 @@ namespace Bitlocker.Tests
 				dialog.Close();
 			}
 			CheckTitle(new SetPasswordWindow(Read(R), true), "SetPasswordTitle");
-			CheckTitle(new ConfirmOwnerWindow(Read(R)), "OwnerTitle");
-			CheckTitle(new DisableAutoUnlockWindow(new List<DriveDetails> { Read(R) }, null), "TurnOffTitle");
+			CheckTitle(new DisableAutoUnlockWindow(new List<DriveDetails> { Read(R) }), "TurnOffTitle");
 			CheckTitle(new SettingsWindow(false, false), "SettingsTitle");
 			CheckTitle(new HelpWindow(), "HelpTitle");
 		}
@@ -314,7 +311,7 @@ namespace Bitlocker.Tests
 		public void ThePhraseCanBeTypedWithoutAccents() => WindowDriver.Run(() =>
 		{
 			UserLanguage.Use("es");
-			var window = new DisableAutoUnlockWindow(new List<DriveDetails> { Read(Q) }, null);
+			var window = new DisableAutoUnlockWindow(new List<DriveDetails> { Read(Q) });
 			string phrase = (string)typeof(DisableAutoUnlockWindow).GetField("_phrase", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(window);
 			Assert.IsTrue(Strings.Find("es", "PhraseKey") == phrase || Strings.Find("es", "PhrasePassword") == phrase);
 			window.textConfirm.Text = phrase.ToUpperInvariant().Replace('\u00D1', 'N');

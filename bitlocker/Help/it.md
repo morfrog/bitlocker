@@ -7,7 +7,7 @@ Una piccola app per Windows che elenca le tue unità BitLocker e ne sblocca o bl
 - Elenca dimensioni e stato di ogni unità, e indica se Windows la sblocca automaticamente e se ha una password. Fai clic su una colonna per ordinare l'elenco in base a essa, oppure usa il relativo pulsante di filtro.
 - Sblocca tutte le unità bloccate che selezioni, con una password o una chiave di ripristino di 48 cifre. **CTRL+L** seleziona tutte le unità bloccate.
 - Blocca le unità. Non forza mai la chiusura di un'unità mentre ci sono file aperti.
-- Disattiva lo sblocco automatico, così dopo un riavvio un'unità resta bloccata finché non la sblocchi. Windows Home non può farlo, quindi in quel caso l'app blocca invece l'unità a ogni avvio di Windows.
+- Disattiva lo sblocco automatico, così dopo un riavvio un'unità resta bloccata finché non la sblocchi. Funziona anche in Windows Home.
 - Imposta una password su un'unità che non ne ha. In Windows Home la password funziona solo in questa app. Vedi [come creare un'unità protetta da password in Windows Home](#creare-ununità-protetta-da-password-in-windows-home).
 - Funziona in inglese, tedesco, francese, spagnolo, italiano, portoghese brasiliano, giapponese e cinese semplificato. Usa la stessa lingua di Windows, a meno che tu non ne scelga un'altra in **Impostazioni**.
 
@@ -24,7 +24,7 @@ Per cambiare modalità in seguito, disinstalla l'app ed esegui di nuovo il progr
 
 L'ultima pagina può aprire l'app per te.
 
-La disinstallazione dell'app disattiva **Esegui all'avvio** e le unità non vengono più bloccate all'avvio di Windows. Le password che funzionano solo in questa app vengono conservate, nel caso la installassi di nuovo. Per eliminare anche quelle, rimuovile prima una per una, come descritto in [Password in Windows Home](#password-in-windows-home), oppure elimina la cartella indicata in quella sezione.
+La disinstallazione dell'app disattiva **Esegui all'avvio**. Le password che funzionano solo in questa app vengono conservate, nel caso la installassi di nuovo. Per eliminare anche quelle, rimuovile prima una per una, come descritto in [Password in Windows Home](#password-in-windows-home), oppure elimina la cartella indicata in quella sezione. Le unità con lo sblocco automatico disattivato restano così e richiedono quindi la chiave di ripristino.
 
 Puoi anche eseguire l'app senza installarla. Ti proporrà di installare il servizio o di eseguirla in modo autonomo.
 
@@ -32,7 +32,7 @@ Puoi anche eseguire l'app senza installarla. Ti proporrà di installare il servi
 
 Windows Home non ha un'opzione per attivare BitLocker su un'unità a tua scelta. Se però la funzionalità Crittografia dispositivo è attiva, Windows può crittografare da solo una nuova partizione sull'unità interna. Questa app può poi bloccare quella partizione e aprirla con una password.
 
-**Il limite di Windows Home:** Windows apre da solo l'unità a ogni avvio e l'edizione Home non può disattivare questo comportamento. L'app può bloccarla di nuovo subito, ma prima l'unità resta aperta per alcuni secondi. Windows Pro non ha questo limite.
+**Come funziona in Windows Home:** l'edizione Home non ha un'impostazione per disattivare lo sblocco automatico. L'app elimina invece la chiave che Windows ha salvato per aprire l'unità da solo. Microsoft non documenta questo metodo, quindi un aggiornamento di Windows potrebbe impedirne il funzionamento e potresti non riuscire a riattivare lo sblocco automatico.
 
 **1. Verifica che Crittografia dispositivo sia attiva.** Apri **Impostazioni > Privacy e sicurezza > Crittografia dispositivo**. Se non è nell'elenco, non hai eseguito l'accesso come amministratore oppure questo PC non la supporta. Senza di essa, questi passaggi non funzioneranno. Se la attivi, viene crittografata anche l'unità di Windows, quindi assicurati di poter trovare anche la chiave di ripristino di quell'unità.
 
@@ -48,13 +48,9 @@ Windows Home non ha un'opzione per attivare BitLocker su un'unità a tua scelta.
 
 **5. Imposta una password.** Seleziona l'unità, premi la freccia accanto a **Blocca** e scegli **Imposta password**. Se hai installato il servizio, immetti anche la chiave di ripristino dell'unità, per dimostrare che è tua. Poi fai una prova: premi **Blocca** e sblocca l'unità con la password.
 
-**6. Disattiva lo sblocco automatico.** Seleziona l'unità, scegli **Disattiva sblocco automatico** dallo stesso menu e segui i passaggi. Poiché Windows Home non lo consente, l'unità viene invece bloccata a ogni avvio di Windows. Il servizio lo fa da solo. Un'app autonoma lo fa quando accedi, quindi attiva **Esegui all'avvio** ed **Esegui ridotta a icona** in **Impostazioni**. La colonna Sblocco autom. mostra quindi **Blocco all'avvio**. Per annullare, scegli **Non bloccare più all'avvio**.
+**6. Disattiva lo sblocco automatico.** Seleziona l'unità, scegli **Disattiva sblocco automatico** dallo stesso menu e segui i passaggi. La colonna Sblocco autom. dovrebbe quindi essere vuota. Se Windows sta ancora crittografando l'unità, attendi che finisca.
 
-**7. Riavvia e verifica che l'unità sia bloccata.** Poi apri questa app per sbloccarla. Se un programma stava usando l'unità durante l'avvio di Windows, l'unità resta aperta e l'app te lo segnala quando la apri.
-
-Con un'app autonoma, l'unità resta aperta finché non accedi a Windows e, se qualcun altro accede per primo, può aprirne il contenuto. Il servizio la blocca chiunque acceda. Se esegui un'app autonoma senza installarla, Windows chiede i diritti di amministratore a ogni avvio dell'app.
-
-Windows conserva comunque una propria chiave per l'unità nell'unità di Windows. Il blocco all'avvio tiene fuori gli altri nell'uso quotidiano, ma non è sicuro quanto disattivare davvero lo sblocco automatico.
+**7. Riavvia e verifica che l'unità sia bloccata.** Poi apri questa app per sbloccarla.
 
 Una volta sbloccata, l'unità è aperta a chiunque usi il PC e a qualsiasi programma, finché non la blocchi. Non installarvi programmi e non conservarvi file di cui Windows ha bisogno all'avvio.
 
@@ -74,7 +70,7 @@ Windows Home non può aggiungere password alle unità. In alternativa, l'app leg
 
 - Funziona solo in questa app, su questo PC. Con un'app autonoma, funziona inoltre solo dallo stesso account di Windows. Esplora file e gli altri PC continuano a chiedere la chiave di ripristino.
 - **Conserva la chiave di ripristino anche altrove.** Se dimentichi la password, reinstalli Windows o il TPM viene reimpostato, è l'unico modo per accedere.
-- I file si trovano in `C:\ProgramData\BitLocker drives`, che solo gli amministratori possono aprire. Il nome di ogni file è l'ID della chiave di ripristino.
+- I file si trovano in `C:\ProgramData\BitLockerManager`, che solo gli amministratori possono aprire. Il nome di ogni file è l'ID della chiave di ripristino.
 - Per rimuovere una password, scegli **Imposta password** e immetti la chiave di ripristino dell'unità come nuova password. L'app ti proporrà quindi di eliminare quella che ha salvato.
 - Una copia di un file è inutile su un altro PC, anche con la password corretta.
 - Un software eseguito come amministratore su questo PC potrebbe comunque provare a indovinare la password, quindi usane una lunga. Ogni tentativo richiede 512 MB di memoria e circa un secondo.
@@ -90,7 +86,7 @@ L'app comunica con il servizio tramite una named pipe, che funziona solo su ques
 - Il servizio controlla quale programma lo sta chiamando. Deve essere l'app nella cartella di installazione, che solo gli amministratori possono modificare. Se il servizio è firmato, l'app deve avere la stessa firma.
 - L'app deve anche rispondere a una richiesta di verifica casuale, usando un segreto che il servizio crea a ogni avvio.
 - Chiunque abbia eseguito l'accesso a questo PC può usare l'app per elencare le unità, bloccarle, sbloccarle con la password o la chiave corretta e disattivare lo sblocco automatico.
-- Per impostare una password, o per fare in modo che un'unità non venga più bloccata all'avvio, serve la chiave di ripristino dell'unità o la sua password attuale. È il servizio stesso a verificarla. Dopo un tentativo errato, attende un secondo prima di provarne un'altra.
+- Per impostare una password, serve la chiave di ripristino dell'unità o la sua password attuale. È il servizio stesso a verificarla. Dopo un tentativo errato, attende un secondo prima di provarne un'altra.
 - Le versioni firmate rifiutano di caricare librerie che non hanno la stessa firma.
 
 Questo non ferma i software eseguiti come amministratore. Un software eseguito con il tuo account potrebbe comunque manomettere l'app mentre è aperta o vedere ciò che digiti.

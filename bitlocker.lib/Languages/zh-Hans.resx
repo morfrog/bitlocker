@@ -57,9 +57,6 @@
   <data name="TurnOffMenu" xml:space="preserve">
     <value>关闭自动解锁(_T)...</value>
   </data>
-  <data name="StopLocking" xml:space="preserve">
-    <value>不再在启动时锁定(_T)</value>
-  </data>
   <data name="ColumnDrive" xml:space="preserve">
     <value>驱动器</value>
   </data>
@@ -117,9 +114,6 @@
   <data name="On" xml:space="preserve">
     <value>开</value>
   </data>
-  <data name="LocksAtStartup" xml:space="preserve">
-    <value>启动时锁定</value>
-  </data>
   <data name="Yes" xml:space="preserve">
     <value>有</value>
   </data>
@@ -159,9 +153,6 @@
   <data name="ReadingDrives" xml:space="preserve">
     <value>正在读取驱动器...</value>
   </data>
-  <data name="LockingDrives" xml:space="preserve">
-    <value>正在锁定驱动器...</value>
-  </data>
   <data name="SavingSettings" xml:space="preserve">
     <value>正在保存设置...</value>
   </data>
@@ -170,9 +161,6 @@
   </data>
   <data name="LockingNames" xml:space="preserve">
     <value>正在锁定 {0}...</value>
-  </data>
-  <data name="ChangingNames" xml:space="preserve">
-    <value>正在更改 {0}...</value>
   </data>
   <data name="TurningOffNames" xml:space="preserve">
     <value>正在关闭 {0} 的自动解锁...</value>
@@ -195,38 +183,11 @@
   <data name="NowLocked_Many" xml:space="preserve">
     <value>{0} 均已锁定。</value>
   </data>
-  <data name="StoppedLocking_One" xml:space="preserve">
-    <value>Windows 启动时将不再锁定 {0}，因此自动解锁会让它保持解锁状态。</value>
-  </data>
-  <data name="StoppedLocking_Many" xml:space="preserve">
-    <value>Windows 启动时将不再锁定 {0}，因此自动解锁会让它们保持解锁状态。</value>
-  </data>
   <data name="StaysLocked_One" xml:space="preserve">
     <value>{0} 已设为重启后保持锁定，但目前仍处于解锁状态。</value>
   </data>
   <data name="StaysLocked_Many" xml:space="preserve">
     <value>{0} 均已设为重启后保持锁定，但目前仍处于解锁状态。</value>
-  </data>
-  <data name="AppLocks_One" xml:space="preserve">
-    <value>由于 Windows 家庭版无法关闭自动解锁，已设为每次登录时由此应用锁定 {0}。设置中的“开机时自动运行”和“运行时最小化”现已开启。</value>
-  </data>
-  <data name="AppLocks_Many" xml:space="preserve">
-    <value>由于 Windows 家庭版无法关闭自动解锁，已设为每次登录时由此应用锁定 {0}。设置中的“开机时自动运行”和“运行时最小化”现已开启。</value>
-  </data>
-  <data name="ServiceLocks_One" xml:space="preserve">
-    <value>由于 Windows 家庭版无法关闭自动解锁，已设为每次 Windows 启动时锁定 {0}。</value>
-  </data>
-  <data name="ServiceLocks_Many" xml:space="preserve">
-    <value>由于 Windows 家庭版无法关闭自动解锁，已设为每次 Windows 启动时锁定 {0}。</value>
-  </data>
-  <data name="StartupLockFailed_One" xml:space="preserve">
-    <value>Windows 启动时未能锁定 {0}，因为它正在被使用。如有需要，请立即锁定它。</value>
-  </data>
-  <data name="StartupLockFailed_Many" xml:space="preserve">
-    <value>Windows 启动时未能锁定 {0}，因为它们正在被使用。如有需要，请立即锁定它们。</value>
-  </data>
-  <data name="WontLock" xml:space="preserve">
-    <value>在设置中开启“开机时自动运行”之前，启动时不会锁定 {0}。</value>
   </data>
   <data name="PasswordSet" xml:space="preserve">
     <value>{0} 现已设置密码。</value>
@@ -251,11 +212,6 @@
     <value>{0} 没有密码。如果不使用自动解锁，将无法打开它。
 
 是否先设置密码？</value>
-  </data>
-  <data name="AskStopRunning" xml:space="preserve">
-    <value>此应用需要在开机时运行，才能锁定 {0}。如果关闭此设置，将不再自动锁定。
-
-仍要关闭吗？</value>
   </data>
   <data name="SelectADrive" xml:space="preserve">
     <value>请先选择一个驱动器。</value>
@@ -376,15 +332,6 @@
   <data name="PasswordsDontMatch" xml:space="preserve">
     <value>两次输入的密码不一致。</value>
   </data>
-  <data name="OwnerTitle" xml:space="preserve">
-    <value>确认这是你的驱动器</value>
-  </data>
-  <data name="OwnerIntro_Password" xml:space="preserve">
-    <value>Windows 启动后，{0} 将保持解锁状态，使用这台电脑的任何人都能打开它。为证明这是你的驱动器，请输入它的密码或恢复密钥。</value>
-  </data>
-  <data name="OwnerIntro_Key" xml:space="preserve">
-    <value>Windows 启动后，{0} 将保持解锁状态，使用这台电脑的任何人都能打开它。为证明这是你的驱动器，请输入它的恢复密钥。</value>
-  </data>
   <data name="TurnOffTitle" xml:space="preserve">
     <value>关闭自动解锁</value>
   </data>
@@ -474,20 +421,8 @@
   <data name="PhraseKeys" xml:space="preserve">
     <value>我有所有密钥</value>
   </data>
-  <data name="ServiceWillLock" xml:space="preserve">
-    <value>Windows 家庭版无法关闭自动解锁。作为替代，BitLocker Manager 服务会在每次 Windows 启动或有人登录时锁定 {0}。</value>
-  </data>
-  <data name="AppWillLock" xml:space="preserve">
-    <value>Windows 家庭版无法关闭自动解锁。作为替代，此应用会在你每次登录时锁定 {0}。为此，它将在设置中开启“开机时自动运行”和“运行时最小化”。</value>
-  </data>
-  <data name="WillAskForRights" xml:space="preserve">
-    <value>Windows 每次都会请求管理员权限。</value>
-  </data>
-  <data name="OthersFirst" xml:space="preserve">
-    <value>如果其他人先登录，他们就能打开其中的内容。</value>
-  </data>
-  <data name="OpenBriefly" xml:space="preserve">
-    <value>Windows 会先将驱动器解锁几秒钟；如果已有程序正在使用某个驱动器，它将保持解锁状态。</value>
+  <data name="HomeWillDelete" xml:space="preserve">
+    <value>Windows 家庭版没有相应的设置，因此此应用会删除 Windows 为打开 {0} 而保存的密钥。Microsoft 没有公开说明这种方法，之后你可能无法重新开启自动解锁。</value>
   </data>
   <data name="WrongPassword" xml:space="preserve">
     <value>密码不正确。</value>
@@ -537,6 +472,12 @@
   <data name="NoOtherWayIn" xml:space="preserve">
     <value>此驱动器没有密码或恢复密钥，因此自动解锁是打开它的唯一方法。</value>
   </data>
+  <data name="StillEncrypting" xml:space="preserve">
+    <value>Windows 仍在加密此驱动器。请在加密完成后重试。</value>
+  </data>
+  <data name="AutoUnlockStaysOn" xml:space="preserve">
+    <value>未能关闭自动解锁，因此 Windows 启动时仍会自动打开此驱动器。</value>
+  </data>
   <data name="SetPasswordFirst" xml:space="preserve">
     <value>请先设置密码。</value>
   </data>
@@ -561,6 +502,9 @@
   <data name="DriveInUse" xml:space="preserve">
     <value>该驱动器正在使用中。请关闭在其中打开的所有文件或窗口，然后重试。</value>
   </data>
+  <data name="DriveInUseBy" xml:space="preserve">
+    <value>该驱动器正在被 {0} 使用。请关闭该程序或它在此驱动器上打开的内容，然后重试。</value>
+  </data>
   <data name="NeedsAdministrator" xml:space="preserve">
     <value>管理 BitLocker 驱动器需要管理员权限。</value>
   </data>
@@ -584,12 +528,6 @@
   </data>
   <data name="LanguageNotSaved" xml:space="preserve">
     <value>无法保存语言设置: {0}</value>
-  </data>
-  <data name="StartupListUnreadable" xml:space="preserve">
-    <value>无法读取启动时要锁定的驱动器列表: {0}</value>
-  </data>
-  <data name="StartupListNotSaved" xml:space="preserve">
-    <value>无法保存启动时要锁定的驱动器列表: {0}</value>
   </data>
   <data name="ServiceImpostor" xml:space="preserve">
     <value>有其他程序在冒充 BitLocker Manager 服务，因此未向它发送任何内容。</value>

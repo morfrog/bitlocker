@@ -9,6 +9,7 @@ namespace BitLocker.Lib
 	/// </summary>
 	internal static class SecurityChip
 	{
+		// Named before the app was renamed. Changing it would lose saved passwords, as the key can't be moved.
 		private const string KeyName = "BitLocker drives";
 		private static readonly CngProvider Provider = new CngProvider("Microsoft Platform Crypto Provider");
 

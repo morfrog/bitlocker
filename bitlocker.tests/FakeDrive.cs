@@ -20,8 +20,10 @@ namespace Bitlocker.Tests
 
 		public bool IsLocked;
 		public bool AutoUnlock;
+		public bool KeepsAutoUnlock;
 		public bool InUse;
 		public bool Unreadable;
+		public OperationResults LockResult = OperationResults.S_OK;
 		public string Passphrase;
 		public Guid? RecoveryKeyID;
 		public string RecoveryKey;
@@ -32,6 +34,8 @@ namespace Bitlocker.Tests
 		public OperationResults GetRecoveryKeyResult = OperationResults.S_OK;
 
 		public override string DeviceID => $@"\\?\Volume{{{_letter}}}\";
+
+		public override string PersistentVolumeID => "id of " + _letter;
 
 		public override string DriveLetter => _letter;
 
@@ -79,6 +83,8 @@ namespace Bitlocker.Tests
 			Assert(!forceDismount, "the app must never force a drive closed");
 			if (InUse)
 				return OperationResults.E_ACCESSDENIED;
+			if (LockResult != OperationResults.S_OK)
+				return LockResult;
 			Log.Add($"{_letter} lock");
 			IsLocked = true;
 			return OperationResults.S_OK;

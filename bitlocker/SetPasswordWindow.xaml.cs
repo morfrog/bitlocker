@@ -24,13 +24,20 @@ namespace Bitlocker
 			if (needsProof)
 			{
 				panelProof.Visibility = Visibility.Visible;
-				labelProof.Content = ConfirmOwnerWindow.DescribeProof(drive);
+				labelProof.Content = DescribeProof(drive);
 			}
 			_minimumLength = drive.MinimumPasswordLength;
 			labelNew.Content = Strings.Get("NewPasswordLabel", _minimumLength);
 			textIntro.Text = BitLocker.Lib.Bitlocker.EditionCanAddPasswords
 				? Strings.Get("SetPasswordIntro", drive.Name)
 				: Strings.Get("SetAppPasswordIntro", drive.Name, drive.RecoveryKeyID);
+		}
+
+		private static string DescribeProof(Drive drive)
+		{
+			if (!drive.HasPasswordOrAppPassword)
+				return Strings.Get("ProofLabel_Key", drive.RecoveryKeyID);
+			return drive.HasRecoveryKey ? Strings.Get("ProofLabel_PasswordOrKey", drive.RecoveryKeyID) : Strings.Get("ProofLabel_Password");
 		}
 
 		public SecureString Password => textNew.SecurePassword;

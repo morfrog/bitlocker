@@ -38,6 +38,11 @@
         <ListView x:Name="listDrives" SelectionMode="Extended" SelectionChanged="ListDrives_SelectionChanged"
                   GridViewColumnHeader.Click="ColumnHeader_Click"
                   AutomationProperties.Name="{local:Text Drives}">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <EventSetter Event="ContextMenuOpening" Handler="Drive_ContextMenuOpening"/>
+                </Style>
+            </ListView.ItemContainerStyle>
             <ListView.View>
                 <GridView x:Name="gridView" ColumnHeaderTemplate="{StaticResource columnHeader}">
                     <GridView.ColumnHeaderContainerStyle>

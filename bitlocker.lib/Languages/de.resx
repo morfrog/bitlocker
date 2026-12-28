@@ -57,9 +57,6 @@
   <data name="TurnOffMenu" xml:space="preserve">
     <value>_Automatische Entsperrung deaktivieren...</value>
   </data>
-  <data name="StopLocking" xml:space="preserve">
-    <value>_Nicht mehr beim Start sperren</value>
-  </data>
   <data name="ColumnDrive" xml:space="preserve">
     <value>Laufwerk</value>
   </data>
@@ -117,9 +114,6 @@
   <data name="On" xml:space="preserve">
     <value>Ein</value>
   </data>
-  <data name="LocksAtStartup" xml:space="preserve">
-    <value>Sperrt beim Start</value>
-  </data>
   <data name="Yes" xml:space="preserve">
     <value>Ja</value>
   </data>
@@ -159,9 +153,6 @@
   <data name="ReadingDrives" xml:space="preserve">
     <value>Laufwerke werden gelesen...</value>
   </data>
-  <data name="LockingDrives" xml:space="preserve">
-    <value>Laufwerke werden gesperrt...</value>
-  </data>
   <data name="SavingSettings" xml:space="preserve">
     <value>Einstellungen werden gespeichert...</value>
   </data>
@@ -170,9 +161,6 @@
   </data>
   <data name="LockingNames" xml:space="preserve">
     <value>Sperren: {0}...</value>
-  </data>
-  <data name="ChangingNames" xml:space="preserve">
-    <value>Ändern: {0}...</value>
   </data>
   <data name="TurningOffNames" xml:space="preserve">
     <value>Automatische Entsperrung für {0} wird deaktiviert...</value>
@@ -195,38 +183,11 @@
   <data name="NowLocked_Many" xml:space="preserve">
     <value>{0} sind gesperrt.</value>
   </data>
-  <data name="StoppedLocking_One" xml:space="preserve">
-    <value>{0} wird beim Start von Windows nicht mehr gesperrt und bleibt daher durch die automatische Entsperrung offen.</value>
-  </data>
-  <data name="StoppedLocking_Many" xml:space="preserve">
-    <value>{0} werden beim Start von Windows nicht mehr gesperrt und bleiben daher durch die automatische Entsperrung offen.</value>
-  </data>
   <data name="StaysLocked_One" xml:space="preserve">
     <value>{0} bleibt künftig nach einem Neustart gesperrt, ist aber im Moment noch offen.</value>
   </data>
   <data name="StaysLocked_Many" xml:space="preserve">
     <value>{0} bleiben künftig nach einem Neustart gesperrt, sind aber im Moment noch offen.</value>
-  </data>
-  <data name="AppLocks_One" xml:space="preserve">
-    <value>{0} wird künftig bei jeder Anmeldung von dieser App gesperrt, weil Windows Home die automatische Entsperrung nicht deaktivieren kann. „Beim Start ausführen“ und „Minimiert ausführen“ sind jetzt in den Einstellungen aktiviert.</value>
-  </data>
-  <data name="AppLocks_Many" xml:space="preserve">
-    <value>{0} werden künftig bei jeder Anmeldung von dieser App gesperrt, weil Windows Home die automatische Entsperrung nicht deaktivieren kann. „Beim Start ausführen“ und „Minimiert ausführen“ sind jetzt in den Einstellungen aktiviert.</value>
-  </data>
-  <data name="ServiceLocks_One" xml:space="preserve">
-    <value>{0} wird künftig bei jedem Start von Windows gesperrt, weil Windows Home die automatische Entsperrung nicht deaktivieren kann.</value>
-  </data>
-  <data name="ServiceLocks_Many" xml:space="preserve">
-    <value>{0} werden künftig bei jedem Start von Windows gesperrt, weil Windows Home die automatische Entsperrung nicht deaktivieren kann.</value>
-  </data>
-  <data name="StartupLockFailed_One" xml:space="preserve">
-    <value>{0} konnte beim Start von Windows nicht gesperrt werden, weil das Laufwerk verwendet wurde. Sperren Sie es bei Bedarf jetzt.</value>
-  </data>
-  <data name="StartupLockFailed_Many" xml:space="preserve">
-    <value>{0} konnten beim Start von Windows nicht gesperrt werden, weil die Laufwerke verwendet wurden. Sperren Sie sie bei Bedarf jetzt.</value>
-  </data>
-  <data name="WontLock" xml:space="preserve">
-    <value>Beim Start wird Folgendes erst gesperrt, wenn Sie „Beim Start ausführen“ in den Einstellungen aktivieren: {0}</value>
   </data>
   <data name="PasswordSet" xml:space="preserve">
     <value>{0} hat jetzt ein Kennwort.</value>
@@ -251,11 +212,6 @@ Möchten Sie zuerst ein Kennwort festlegen?</value>
     <value>{0} hat kein Kennwort. Ohne automatische Entsperrung gäbe es keine Möglichkeit, das Laufwerk zu öffnen.
 
 Möchten Sie zuerst ein Kennwort festlegen?</value>
-  </data>
-  <data name="AskStopRunning" xml:space="preserve">
-    <value>Diese App muss beim Start ausgeführt werden, um {0} zu sperren. Wenn Sie das deaktivieren, wird nicht mehr automatisch gesperrt.
-
-Trotzdem deaktivieren?</value>
   </data>
   <data name="SelectADrive" xml:space="preserve">
     <value>Wählen Sie zuerst ein Laufwerk aus.</value>
@@ -376,15 +332,6 @@ Stellen Sie sicher, dass Sie den Wiederherstellungsschlüssel an einem anderen O
   <data name="PasswordsDontMatch" xml:space="preserve">
     <value>Die Kennwörter stimmen nicht überein.</value>
   </data>
-  <data name="OwnerTitle" xml:space="preserve">
-    <value>Bestätigen, dass es Ihr Laufwerk ist</value>
-  </data>
-  <data name="OwnerIntro_Password" xml:space="preserve">
-    <value>{0} bleibt nach dem Start von Windows für alle offen, die diesen PC verwenden. Geben Sie das Kennwort oder den Wiederherstellungsschlüssel ein, um zu bestätigen, dass es Ihr Laufwerk ist.</value>
-  </data>
-  <data name="OwnerIntro_Key" xml:space="preserve">
-    <value>{0} bleibt nach dem Start von Windows für alle offen, die diesen PC verwenden. Geben Sie den Wiederherstellungsschlüssel ein, um zu bestätigen, dass es Ihr Laufwerk ist.</value>
-  </data>
   <data name="TurnOffTitle" xml:space="preserve">
     <value>Automatische Entsperrung deaktivieren</value>
   </data>
@@ -474,20 +421,8 @@ Jedes Laufwerk hat einen eigenen Schlüssel. Sie verlieren den Zugriff auf alle 
   <data name="PhraseKeys" xml:space="preserve">
     <value>Ich habe alle Schlüssel</value>
   </data>
-  <data name="ServiceWillLock" xml:space="preserve">
-    <value>Windows Home kann die automatische Entsperrung nicht deaktivieren. Stattdessen sperrt der BitLocker Manager-Dienst {0} bei jedem Start von Windows und bei jeder Anmeldung eines Benutzers.</value>
-  </data>
-  <data name="AppWillLock" xml:space="preserve">
-    <value>Windows Home kann die automatische Entsperrung nicht deaktivieren. Stattdessen sperrt diese App {0} bei jeder Ihrer Anmeldungen. Dazu aktiviert sie „Beim Start ausführen“ und „Minimiert ausführen“ in den Einstellungen.</value>
-  </data>
-  <data name="WillAskForRights" xml:space="preserve">
-    <value>Windows fragt jedes Mal nach Administratorrechten.</value>
-  </data>
-  <data name="OthersFirst" xml:space="preserve">
-    <value>Wenn sich jemand anderes zuerst anmeldet, kann diese Person auf die Daten zugreifen.</value>
-  </data>
-  <data name="OpenBriefly" xml:space="preserve">
-    <value>Windows öffnet Laufwerke zunächst für einige Sekunden. Ein Laufwerk bleibt offen, wenn es dann bereits von einem Programm verwendet wird.</value>
+  <data name="HomeWillDelete" xml:space="preserve">
+    <value>Windows Home hat dafür keine Einstellung. Deshalb löscht die App den Schlüssel, den Windows zum Öffnen von {0} gespeichert hat. Microsoft dokumentiert das nicht, und möglicherweise lässt sich die automatische Entsperrung nicht wieder aktivieren.</value>
   </data>
   <data name="WrongPassword" xml:space="preserve">
     <value>Das Kennwort ist falsch.</value>
@@ -537,6 +472,12 @@ Jedes Laufwerk hat einen eigenen Schlüssel. Sie verlieren den Zugriff auf alle 
   <data name="NoOtherWayIn" xml:space="preserve">
     <value>Dieses Laufwerk hat weder ein Kennwort noch einen Wiederherstellungsschlüssel. Es lässt sich daher nur durch die automatische Entsperrung öffnen.</value>
   </data>
+  <data name="StillEncrypting" xml:space="preserve">
+    <value>Windows verschlüsselt dieses Laufwerk noch. Versuchen Sie es erneut, wenn die Verschlüsselung abgeschlossen ist.</value>
+  </data>
+  <data name="AutoUnlockStaysOn" xml:space="preserve">
+    <value>Die automatische Entsperrung konnte nicht deaktiviert werden. Dieses Laufwerk wird beim Start von Windows also weiterhin von selbst geöffnet.</value>
+  </data>
   <data name="SetPasswordFirst" xml:space="preserve">
     <value>Legen Sie zuerst ein Kennwort fest.</value>
   </data>
@@ -561,6 +502,9 @@ Jedes Laufwerk hat einen eigenen Schlüssel. Sie verlieren den Zugriff auf alle 
   <data name="DriveInUse" xml:space="preserve">
     <value>Das Laufwerk wird verwendet. Schließen Sie alle Dateien und Fenster, die darauf geöffnet sind, und versuchen Sie es erneut.</value>
   </data>
+  <data name="DriveInUseBy" xml:space="preserve">
+    <value>Das Laufwerk wird von {0} verwendet. Schließen Sie das Programm oder alles, was es auf dem Laufwerk geöffnet hat, und versuchen Sie es erneut.</value>
+  </data>
   <data name="NeedsAdministrator" xml:space="preserve">
     <value>Zum Verwalten von BitLocker-Laufwerken sind Administratorrechte erforderlich.</value>
   </data>
@@ -584,12 +528,6 @@ Jedes Laufwerk hat einen eigenen Schlüssel. Sie verlieren den Zugriff auf alle 
   </data>
   <data name="LanguageNotSaved" xml:space="preserve">
     <value>Die Sprache konnte nicht gespeichert werden: {0}</value>
-  </data>
-  <data name="StartupListUnreadable" xml:space="preserve">
-    <value>Die Liste der Laufwerke, die beim Start gesperrt werden sollen, konnte nicht gelesen werden: {0}</value>
-  </data>
-  <data name="StartupListNotSaved" xml:space="preserve">
-    <value>Die Liste der Laufwerke, die beim Start gesperrt werden sollen, konnte nicht gespeichert werden: {0}</value>
   </data>
   <data name="ServiceImpostor" xml:space="preserve">
     <value>Ein anderes Programm gibt sich als BitLocker Manager-Dienst aus. Daher wurde nichts an dieses Programm gesendet.</value>
