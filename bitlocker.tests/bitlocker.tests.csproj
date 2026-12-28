@@ -14,10 +14,16 @@
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System.Management" />
+    <!-- Part of Windows. For signing test files. -->
+    <Reference Include="System.Management.Automation">
+      <HintPath>$(windir)\Microsoft.NET\assembly\GAC_MSIL\System.Management.Automation\v4.0_3.0.0.0__31bf3856ad364e35\System.Management.Automation.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\BDEWrapper\BDEWrapper.csproj" />
     <ProjectReference Include="..\bitlocker.lib\bitlocker.lib.csproj" />
     <ProjectReference Include="..\bitlocker\Bitlocker.csproj" />
+    <ProjectReference Include="..\bitlocker.service\bitlocker.service.csproj" />
   </ItemGroup>
 </Project>

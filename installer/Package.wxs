@@ -1,0 +1,69 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="BitLocker Manager" Manufacturer="BitLocker Manager" Version="1.0.0" UpgradeCode="5E1B7C0A-93D4-4F0E-A1B6-7D2C8F3E5A94" Scope="perMachine">
+    <!-- Rebuilding keeps the version, so allow the same one. Otherwise both builds would be installed. -->
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of BitLocker Manager is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <Icon Id="AppIcon.exe" SourceFile="..\bitlocker\app.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.exe" />
+
+    <!-- For deployment, on the command line: MODE is "service" or "standalone", and RUNNOW is 1 or 0. -->
+    <Property Id="MODE" Secure="yes" />
+    <Property Id="RUNNOW" Secure="yes" />
+    <Launch Condition="Installed OR NOT MODE OR MODE ~= &quot;service&quot; OR MODE ~= &quot;standalone&quot;" Message="MODE must be service or standalone." />
+    <Launch Condition="Installed OR NOT RUNNOW OR RUNNOW = &quot;1&quot; OR RUNNOW = &quot;0&quot;" Message="RUNNOW must be 1 or 0." />
+
+    <!-- How it will run. MODE comes first, then the choice from an earlier version. The user can change it in the dialogs. -->
+    <Property Id="CHOSENMODE" Value="service" Secure="yes" />
+    <Property Id="SAVEDMODE" Secure="yes">
+      <RegistrySearch Root="HKLM" Key="SOFTWARE\BitLocker Manager" Name="Mode" Type="raw" />
+    </Property>
+    <!-- Only once, before the dialogs, so it can't undo what the user picks in them. -->
+    <SetProperty Action="ChooseStandalone" Id="CHOSENMODE" Value="standalone" After="AppSearch" Sequence="first"
+                 Condition="MODE ~= &quot;standalone&quot; OR (NOT MODE AND SAVEDMODE = &quot;standalone&quot;)" />
+
+    <!-- The box on the last page. Any value ticks it, so 0 has to become no value. -->
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Run BitLocker Manager now" />
+    <SetProperty Action="TickRunNow" Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" After="AppSearch" Sequence="ui" Condition="RUNNOW &lt;&gt; &quot;0&quot;" />
+    <CustomAction Id="RunApp" FileRef="AppFile" ExeCommand="" Return="asyncNoWait" />
+    <InstallExecuteSequence>
+      <!-- With no last page, only run it if asked to. Never as the system account, which has no screen to show it on. -->
+      <Custom Action="RunApp" After="InstallFinalize" Condition="NOT Installed AND RUNNOW = &quot;1&quot; AND UILevel &lt; 5 AND UserSID &lt;&gt; &quot;S-1-5-18&quot;" />
+    </InstallExecuteSequence>
+
+    <Property Id="NETRELEASE">
+      <RegistrySearch Root="HKLM" Key="SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full" Name="Release" Type="raw" />
+    </Property>
+    <Launch Condition="Installed OR NETRELEASE &gt;= &quot;#528040&quot;" Message="BitLocker Manager needs .NET Framework 4.8." />
+
+    <!-- The folder can't be changed, because the service only trusts the app in this one. -->
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="BitLocker Manager">
+        <Component Id="App">
+          <File Id="AppFile" Source="$(Files)\Bitlocker.exe" KeyPath="yes">
+            <Shortcut Id="AppShortcut" Name="BitLocker Manager" Directory="ProgramMenuFolder" WorkingDirectory="INSTALLFOLDER" Icon="AppIcon.exe" Advertise="yes" />
+          </File>
+          <RegistryValue Root="HKLM" Key="SOFTWARE\BitLocker Manager" Name="Mode" Value="[CHOSENMODE]" Type="string" />
+        </Component>
+        <Component><File Source="$(Files)\Bitlocker.exe.config" /></Component>
+        <Component><File Source="$(Files)\bitlocker.lib.dll" /></Component>
+        <Component><File Source="$(Files)\BDEWrapper.dll" /></Component>
+
+        <Component Id="Service" Condition="CHOSENMODE &lt;&gt; &quot;standalone&quot;">
+          <File Source="$(Files)\BitlockerService.exe" KeyPath="yes" />
+          <!-- Has no account, so it runs as the system. -->
+          <ServiceInstall Name="BitLockerManager" DisplayName="BitLocker Manager" Type="ownProcess" Start="auto" ErrorControl="normal"
+                          Description="Unlocks and locks BitLocker drives for the BitLocker Manager app.">
+            <ServiceDependency Id="Winmgmt" />
+          </ServiceInstall>
+          <ServiceControl Id="ServiceControl" Name="BitLockerManager" Start="install" Stop="both" Remove="uninstall" Wait="yes" />
+          <!-- The service makes this each time it starts. -->
+          <RemoveFile Id="Handshake" Name="handshake.key" On="uninstall" />
+        </Component>
+        <Component Condition="CHOSENMODE &lt;&gt; &quot;standalone&quot;"><File Source="$(Files)\BitlockerService.exe.config" /></Component>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <UIRef Id="InstallerUI" />
+  </Package>
+</Wix>

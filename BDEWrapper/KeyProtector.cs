@@ -50,6 +50,21 @@ namespace BDEWrapper
         }
 
         /// <summary>
+        /// Reads the 48-digit recovery key of a numerical password protector. The volume must be unlocked.
+        /// </summary>
+        /// <param name="NumericalPassword">The recovery key; only meaningful when the result is S_OK.</param>
+        /// <returns>The Win32 Return Code</returns>
+        public virtual OperationResults GetNumericalPassword(out string NumericalPassword)
+        {
+            ManagementBaseObject oInParams = m_oEncryptedDrive.GetMethodInputParameters("GetKeyProtectorNumericalPassword");
+            oInParams["VolumeKeyProtectorID"] = m_sVolumeKeyProtectorID;
+            ManagementBaseObject oResults;
+            OperationResults iResult = m_oEncryptedDrive.ExecuteMethod("GetKeyProtectorNumericalPassword", oInParams, out oResults);
+            NumericalPassword = iResult == OperationResults.S_OK ? (string)oResults["NumericalPassword"] : null;
+            return iResult;
+        }
+
+        /// <summary>
         /// Changes a PIN associated with an encrypted volume.
         /// </summary>
         /// <param name="NewPIN">A user-specified personal identification string. This string must consist of a sequence of 4 to 20 digits or, if the "Allow enhanced PINs for startup" group policy is enabled, 4 to 20 letters, symbols, spaces, or numbers.</param>

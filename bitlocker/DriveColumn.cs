@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel;
-using Drive = BitLocker.Lib.Bitlocker.Drive;
+using Drive = BitLocker.Lib.DriveDetails;
 
 namespace Bitlocker
 {

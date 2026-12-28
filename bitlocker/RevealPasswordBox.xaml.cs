@@ -1,4 +1,5 @@
-﻿using System.Security;
+﻿using System.Net;
+using System.Security;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -18,6 +19,11 @@ namespace Bitlocker
 		public string Password => textHidden.Password;
 
 		public SecureString SecurePassword => textHidden.SecurePassword;
+
+		public void SetPassword(SecureString password)
+		{
+			textHidden.Password = new NetworkCredential("", password).Password;
+		}
 
 		public void SelectAll()
 		{

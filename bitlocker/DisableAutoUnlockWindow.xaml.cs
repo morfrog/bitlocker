@@ -1,12 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Navigation;
-using Drive = BitLocker.Lib.Bitlocker.Drive;
+using BitLocker.Lib;
+using Drive = BitLocker.Lib.DriveDetails;
 
 namespace Bitlocker
 {
@@ -18,15 +17,27 @@ namespace Bitlocker
 		private readonly string _phrase;
 
 		// Replaced in tests, so they don't open a browser.
-		internal Action<Uri> _openLink = OpenLink;
+		internal Action<Uri> _openLink = WebLink.Open;
 
 		/// <param name="drives">Drives that each have a password, a recovery key or both.</param>
-		public DisableAutoUnlockWindow(List<Drive> drives)
+		/// <param name="autostart">If this app has to do the locking, what makes it run at startup. Null if the service does it.</param>
+		public DisableAutoUnlockWindow(List<Drive> drives, IAutostart autostart)
 		{
 			InitializeComponent();
 
 			_phrase = drives.Count == 1 ? DescribeDrive(drives[0]) : DescribeDrives(drives);
 			labelConfirm.Content = $"To continue, type: {_phrase}";
+			if (!BitLocker.Lib.Bitlocker.EditionCanDisableAutoUnlock)
+			{
+				string names = string.Join(", ", drives.Select(d => d.Name));
+				textStartup.Text = "Windows Home can't turn off auto-unlock. Instead, " + (autostart == null
+						? $"the BitLocker Manager service will lock {names} each time Windows starts or someone signs in. "
+						: $"this app will lock {names} each time you sign in. To do that, it will turn on Run at startup and Run minimised in Settings. " +
+							(autostart.AsksForRights ? "Windows will ask for administrator rights each time. " : "") +
+							"If someone else signs in first, they can open what's on it. ") +
+					"Windows opens drives for a few seconds first, and a drive stays open if a program is already using it.";
+				textStartup.Visibility = Visibility.Visible;
+			}
 			if (!drives.Any(d => d.HasRecoveryKey))
 				textBackup.Visibility = Visibility.Collapsed;
 		}
@@ -37,8 +48,10 @@ namespace Bitlocker
 			string key = DescribeKey(drive);
 			textWarning.Text = $"{drive.Name} will stay locked after Windows restarts until you enter its {key}. " +
 				"Programs that use files on it may not work until then.\n\n" +
-				(drive.HasPassword ? "" : "It has no password, so the recovery key is the only way in. ") +
-				$"If you don't have the {key}, you will lose access to everything on the drive.";
+				(drive.HasPassword ? ""
+					: drive.HasAppPassword ? "Its password works in this app only, so make sure you have the recovery key as well. "
+					: "It has no password, so the recovery key is the only way in. ") +
+				$"If you don't have the {(drive.HasAppPassword ? "recovery key" : key)}, you will lose access to everything on the drive.";
 
 			if (drive.HasRecoveryKey)
 			{
@@ -69,7 +82,8 @@ namespace Bitlocker
 
 		private static string DescribeKey(Drive drive)
 		{
-			return drive.HasPassword && drive.HasRecoveryKey ? "password or recovery key"
+			return drive.HasAppPassword ? "password in this app, or its recovery key"
+				: drive.HasPassword && drive.HasRecoveryKey ? "password or recovery key"
 				: drive.HasPassword ? "password"
 				: "48-digit recovery key";
 		}
@@ -88,13 +102,6 @@ namespace Bitlocker
 		{
 			_openLink(e.Uri);
 			e.Handled = true;
-		}
-
-		private static void OpenLink(Uri uri)
-		{
-			// This app runs as administrator. Going through Explorer opens the browser as the normal user instead.
-			string explorer = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe");
-			Process.Start(explorer, $"\"{uri.AbsoluteUri}\"");
 		}
 	}
 }

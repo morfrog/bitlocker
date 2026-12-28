@@ -7,6 +7,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Documents;
 using System.Windows.Threading;
+using BitLocker.Lib;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Bitlocker.Tests
@@ -47,7 +48,7 @@ namespace Bitlocker.Tests
 		public void TurningOffAutoUnlockNeedsThePhrase() => WindowDriver.Run(() =>
 		{
 			var opened = new List<string>();
-			var dialog = new DisableAutoUnlockWindow(new List<BitLocker.Lib.Bitlocker.Drive> { Read(Q) }) { _openLink = u => opened.Add(u.AbsoluteUri) };
+			var dialog = new DisableAutoUnlockWindow(new List<DriveDetails> { Read(Q) }, null) { _openLink = u => opened.Add(u.AbsoluteUri) };
 			bool? result = Show(dialog, () =>
 			{
 				string backup = TextOf(dialog.textBackup);
@@ -72,7 +73,7 @@ namespace Bitlocker.Tests
 		[TestMethod]
 		public void SeveralDrivesListEachKey() => WindowDriver.Run(() =>
 		{
-			var dialog = new DisableAutoUnlockWindow(new List<BitLocker.Lib.Bitlocker.Drive> { Read(Q), Read(R) });
+			var dialog = new DisableAutoUnlockWindow(new List<DriveDetails> { Read(Q), Read(R) }, null);
 			bool? result = Show(dialog, () =>
 			{
 				string[] lines = dialog.textDrives.Text.Split('\n');
@@ -87,13 +88,66 @@ namespace Bitlocker.Tests
 		});
 
 		[TestMethod]
-		public void NewPasswordsMustMatch() => WindowDriver.Run(() =>
+		public void PasswordsForThisAppAreExplained() => WindowDriver.Run(() =>
 		{
-			var dialog = new SetPasswordWindow("Q:");
+			BitLocker.Lib.Bitlocker.EditionCanAddPasswords = false;
+			var dialog = new SetPasswordWindow(Read(R));
+			Show(dialog, () =>
+			{
+				StringAssert.Contains(dialog.textIntro.Text, "in this app, on this PC");
+				StringAssert.Contains(dialog.textIntro.Text, "BBBB2222");
+				dialog.textNew.textHidden.Password = dialog.textAgain.textHidden.Password = "11 letters.";
+				Click(dialog.buttonSet);
+				StringAssert.Contains(dialog.textError.Text, "12 characters");
+			});
+
+			Read(R).SetPassword("a password for the app");
+			var warning = new DisableAutoUnlockWindow(new List<DriveDetails> { Read(R) }, null);
+			StringAssert.Contains(warning.textWarning.Text, "works in this app only");
+			StringAssert.Contains(warning.textStartup.Text, "service will lock R: each time Windows starts");
+			Assert.IsFalse(warning.textStartup.Text.Contains("Settings"), "the service needs no settings");
+			StringAssert.Contains(warning.textWarning.Text, "If you don't have the recovery key, you will lose");
+			warning.Close();
+
+			foreach (bool asks in new[] { false, true })
+			{
+				warning = new DisableAutoUnlockWindow(new List<DriveDetails> { Read(R) }, new FakeAutostart { AsksForRights = asks });
+				StringAssert.Contains(warning.textStartup.Text, "this app will lock R: each time you sign in");
+				StringAssert.Contains(warning.textStartup.Text, "turn on Run at startup and Run minimised in Settings");
+				Assert.AreEqual(asks, warning.textStartup.Text.Contains("ask for administrator rights each time"));
+				warning.Close();
+			}
+		});
+
+		[TestMethod]
+		public void MinimisedNeedsRunAtStartup() => WindowDriver.Run(() =>
+		{
+			var dialog = new SettingsWindow(runAtStartup: false, runMinimised: false);
 			bool? result = Show(dialog, () =>
 			{
+				Assert.AreEqual("_Run at startup", dialog.checkStartup.Content);
+				Assert.IsFalse(dialog.checkMinimised.IsEnabled);
+				dialog.checkStartup.IsChecked = true;
+				Assert.IsTrue(dialog.checkMinimised.IsEnabled);
+				dialog.checkMinimised.IsChecked = true;
+				Assert.IsTrue(dialog.RunMinimised);
+				dialog.checkStartup.IsChecked = false;
+				Assert.IsFalse(dialog.RunMinimised);
+				Click(dialog.buttonOK);
+			});
+			Assert.AreEqual(true, result);
+		});
+
+		[TestMethod]
+		public void NewPasswordsMustMatch() => WindowDriver.Run(() =>
+		{
+			var dialog = new SetPasswordWindow(Read(Q));
+			bool? result = Show(dialog, () =>
+			{
+				Assert.AreEqual(System.Windows.Media.Brushes.Transparent.Color, ((System.Windows.Media.SolidColorBrush)dialog.textError.Background).Color);
 				dialog.textNew.textHidden.Password = dialog.textAgain.textHidden.Password = "short77";
 				Click(dialog.buttonSet);
+				Assert.AreEqual("#FFFFDCDC", dialog.textError.Background.ToString());
 				StringAssert.Contains(dialog.textError.Text, "8 characters");
 
 				dialog.textNew.textHidden.Password = "long enough";
@@ -110,7 +164,42 @@ namespace Bitlocker.Tests
 				Click(dialog.buttonSet);
 			});
 			Assert.AreEqual(true, result);
-			Assert.AreEqual("long enough", new NetworkCredential("", dialog.Password).Password);
+			Assert.AreEqual("long enough", new NetworkCredential("", dialog.Entered.Password).Password);
+		});
+
+		[TestMethod]
+		public void ProofIsAskedForAndKept() => WindowDriver.Run(() =>
+		{
+			var dialog = new SetPasswordWindow(Read(R), needsProof: true);
+			Assert.AreEqual("_Recovery key (key ID BBBB2222):", dialog.labelProof.Content);
+			dialog.ShowError(new NewPassword { Password = new NetworkCredential("", "long enough").SecurePassword,
+				Proof = new NetworkCredential("", "mistyped").SecurePassword }, "It didn't match.");
+			bool? result = Show(dialog, () =>
+			{
+				Assert.AreEqual("It didn't match.", dialog.textError.Text);
+				Assert.AreEqual("mistyped", dialog.textProof.Password);
+				Assert.AreEqual("long enough", dialog.textAgain.Password);
+				dialog.textProof.textHidden.Password = "";
+				Click(dialog.buttonSet);
+				Assert.AreEqual("Enter the recovery key.", dialog.textError.Text);
+				dialog.textProof.textHidden.Password = RecoveryKeyOfR;
+				Click(dialog.buttonSet);
+			});
+			Assert.AreEqual(true, result);
+			Assert.AreEqual(RecoveryKeyOfR, new NetworkCredential("", dialog.Entered.Proof).Password);
+			Assert.AreEqual(Visibility.Collapsed, new SetPasswordWindow(Read(R)).panelProof.Visibility);
+
+			var owner = new ConfirmOwnerWindow(Read(Q));
+			StringAssert.StartsWith((string)owner.labelProof.Content, "_Current password or recovery key (key ID");
+			result = Show(owner, () =>
+			{
+				Click(owner.buttonOK);
+				Assert.IsNull(owner.DialogResult, "nothing was entered");
+				owner.textProof.textHidden.Password = "q password";
+				Click(owner.buttonOK);
+			});
+			Assert.AreEqual(true, result);
+			Assert.AreEqual("q password", new NetworkCredential("", owner.Proof).Password);
 		});
 	}
 }

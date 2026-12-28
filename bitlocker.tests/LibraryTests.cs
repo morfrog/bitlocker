@@ -107,6 +107,21 @@ namespace Bitlocker.Tests
 		}
 
 		[TestMethod]
+		public void MistypedRecoveryKeysAreExplained()
+		{
+			string tooShort = RecoveryKeyOfQ.Substring(1);
+			StringAssert.EndsWith(ErrorFrom(() => Read(E).Unlock(tooShort)), "it should have 48 digits, but this has 47.");
+			StringAssert.EndsWith(ErrorFrom(() => Read(E).Unlock(RecoveryKeyOfQ + "1")), "but this has 49.");
+			StringAssert.EndsWith(ErrorFrom(() => Read(E).Unlock(RecoveryKeyOfQ.Replace("-", "--"))), "eight groups of six digits.");
+			Assert.AreEqual("That password is incorrect.", ErrorFrom(() => Read(E).Unlock("1234567890")));
+			Assert.AreEqual("That password is incorrect.", ErrorFrom(() => Read(E).Unlock(tooShort + "x")));
+
+			E.Passphrase = tooShort;
+			Read(E).Unlock(tooShort);
+			Assert.IsFalse(E.IsLocked, "a password can look like that");
+		}
+
+		[TestMethod]
 		public void MissingKeysAreExplained()
 		{
 			R.IsLocked = true;
@@ -135,6 +150,35 @@ namespace Bitlocker.Tests
 		}
 
 		[TestMethod]
+		public void DrivesAreLockedAtStartupIfWindowsKeepsAutoUnlockOn()
+		{
+			Q.DisableAutoUnlockResult = S.DisableAutoUnlockResult = OperationResults.EditionNotSupported;
+			Lib.EditionCanAddPasswords = false;
+			Assert.IsTrue(Read(Q).DisableAutoUnlock());
+			Assert.AreEqual("Locks at startup", Read(Q).AutoUnlockText);
+			Assert.IsTrue(Read(Q).LocksAtStartup && Read(Q).AutoUnlock && !Read(Q).CanDisableAutoUnlock);
+			ErrorFrom(() => Read(S).DisableAutoUnlock());
+			Assert.IsFalse(Read(S).LocksAtStartup, "it has no other way in");
+
+			Read(Q).StopLockingAtStartup();
+			Assert.AreEqual("On", Read(Q).AutoUnlockText);
+		}
+
+		[TestMethod]
+		public void AutoUnlockIsReallyTurnedOffWhereWindowsAllowsIt()
+		{
+			Assert.IsFalse(Read(Q).DisableAutoUnlock());
+			Assert.AreEqual(0, StartupLocks.Count);
+			AssertLog("Q: auto-unlock off");
+
+			// After upgrading from Windows Home.
+			StartupLocks[R.DeviceID] = StartupLockState.On;
+			Assert.IsTrue(Read(R).CanDisableAutoUnlock);
+			Read(R).DisableAutoUnlock();
+			Assert.AreEqual("", Read(R).AutoUnlockText);
+		}
+
+		[TestMethod]
 		public void PasswordsCanBeSetWhereWindowsAllowsIt()
 		{
 			Assert.IsTrue(Read(R).CanSetPassword);
@@ -143,8 +187,6 @@ namespace Bitlocker.Tests
 			Read(R).SetPassword("new password");
 			Assert.AreEqual("Yes", Read(R).HasPasswordText);
 
-			Lib.EditionCanAddPasswords = false;
-			Assert.IsFalse(Read(S).CanSetPassword);
 			S.SetPassphraseResult = OperationResults.EditionNotSupported;
 			StringAssert.Contains(ErrorFrom(() => Read(S).SetPassword("new password")), "This edition of Windows");
 		}

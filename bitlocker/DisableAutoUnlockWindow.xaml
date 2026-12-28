@@ -8,6 +8,7 @@
         <ScrollViewer x:Name="scrollDrives" MaxHeight="220" VerticalScrollBarVisibility="Auto" Margin="0,12,0,0" Visibility="Collapsed">
             <TextBlock x:Name="textDrives" TextWrapping="Wrap"/>
         </ScrollViewer>
+        <TextBlock x:Name="textStartup" TextWrapping="Wrap" Margin="0,12,0,0" Visibility="Collapsed"/>
         <TextBlock x:Name="textBackup" TextWrapping="Wrap" Margin="0,12,0,0">
             <Run x:Name="runBackup"/>
             <Hyperlink x:Name="linkAccount" NavigateUri="https://account.microsoft.com/devices/recoverykey"

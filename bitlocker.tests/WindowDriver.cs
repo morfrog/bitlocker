@@ -11,22 +11,37 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
-using Drive = BitLocker.Lib.Bitlocker.Drive;
+using Drive = BitLocker.Lib.DriveDetails;
 
 namespace Bitlocker.Tests
 {
+	/// <summary>
+	/// Remembers the choice without changing what this PC runs.
+	/// </summary>
+	internal class FakeAutostart : BitLocker.Lib.IAutostart
+	{
+		public string Error;
+
+		public bool IsOn { get; set; }
+		public bool IsMinimised { get; set; }
+		public bool AsksForRights { get; set; }
+
+		public void Set(bool on, bool minimised)
+		{
+			if (Error != null)
+				throw new BitLocker.Lib.BitlockerException(Error);
+			IsOn = on;
+			IsMinimised = minimised;
+		}
+	}
+
 	/// <summary>
 	/// Opens the real main window off screen, and stands in for the user.
 	/// </summary>
 	internal class WindowDriver
 	{
-		public readonly MainWindow Window = new MainWindow
-		{
-			WindowStartupLocation = WindowStartupLocation.Manual,
-			Left = -5000,
-			ShowInTaskbar = false,
-			ShowActivated = false,
-		};
+		public readonly MainWindow Window;
+		public readonly FakeAutostart Autostart;
 
 		/// <summary>Messages the user was asked, and the drives they were asked to confirm.</summary>
 		public readonly List<string> Asked = new List<string>();
@@ -35,8 +50,25 @@ namespace Bitlocker.Tests
 		public bool Confirm;
 		public string NewPassword;
 
-		public WindowDriver()
+		/// <summary>Passwords or recovery keys to give, in order, when asked to show who owns a drive.</summary>
+		public readonly Queue<string> Proofs = new Queue<string>();
+
+		/// <summary>The error shown each time a new password was asked for.</summary>
+		public readonly List<string> PasswordErrors = new List<string>();
+
+		private static SecureString Secure(string text) => new NetworkCredential("", text).SecurePassword;
+
+		/// <summary>What to do with the settings. Returns whether to press OK.</summary>
+		public Func<SettingsWindow, bool> Settings;
+
+		public WindowDriver(MainWindow window = null, FakeAutostart autostart = null)
 		{
+			Autostart = autostart ?? new FakeAutostart();
+			Window = window ?? new MainWindow(new BitLocker.Lib.DriveService(), Autostart);
+			Window.WindowStartupLocation = WindowStartupLocation.Manual;
+			Window.Left = -5000;
+			Window.ShowInTaskbar = false;
+			Window.ShowActivated = false;
 			Window._ask = (text, buttons) =>
 			{
 				Asked.Add(text);
@@ -47,7 +79,24 @@ namespace Bitlocker.Tests
 				Asked.Add("confirm " + Names(drives));
 				return Confirm;
 			};
-			Window._askNewPassword = name => NewPassword == null ? null : new NetworkCredential("", NewPassword).SecurePassword;
+			Window._askNewPassword = (drive, previous, error) =>
+			{
+				PasswordErrors.Add(error);
+				string proof = Proofs.Count > 0 ? Proofs.Dequeue() : null;
+				// Give up rather than try the same thing forever.
+				return NewPassword == null || (previous != null && proof == null) ? null : new NewPassword { Password = Secure(NewPassword), Proof = Secure(proof) };
+			};
+			Window._askOwner = drive =>
+			{
+				Asked.Add("owner " + drive.Name);
+				return Proofs.Count > 0 ? Secure(Proofs.Dequeue()) : null;
+			};
+			Window._showSettings = settings =>
+			{
+				bool result = Settings(settings);
+				settings.Close();
+				return result;
+			};
 			Window.Show();
 			WaitUntil(() => Window.buttonRefresh.IsEnabled);
 		}

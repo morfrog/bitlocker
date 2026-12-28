@@ -28,6 +28,8 @@ namespace Bitlocker.Tests
 		public ConversionStatus Conversion = ConversionStatus.FullyEncrypted;
 		public ProtectionStatus Protection = ProtectionStatus.ProtectionOn;
 		public OperationResults SetPassphraseResult = OperationResults.S_OK;
+		public OperationResults DisableAutoUnlockResult = OperationResults.S_OK;
+		public OperationResults GetRecoveryKeyResult = OperationResults.S_OK;
 
 		public override string DeviceID => $@"\\?\Volume{{{_letter}}}\";
 
@@ -90,6 +92,8 @@ namespace Bitlocker.Tests
 
 		public override OperationResults DisableAutoUnlock()
 		{
+			if (DisableAutoUnlockResult != OperationResults.S_OK)
+				return DisableAutoUnlockResult;
 			Log.Add($"{_letter} auto-unlock off");
 			AutoUnlock = false;
 			return OperationResults.S_OK;
@@ -124,12 +128,21 @@ namespace Bitlocker.Tests
 
 		private class FakeProtector : KeyProtector
 		{
-			public FakeProtector(EncryptedDrive drive, KeyProtectorType type, Guid id) : base(drive, id.ToString("B"))
+			private readonly FakeDrive _drive;
+
+			public FakeProtector(FakeDrive drive, KeyProtectorType type, Guid id) : base(drive, id.ToString("B"))
 			{
+				_drive = drive;
 				Type = type;
 			}
 
 			public override KeyProtectorType Type { get; }
+
+			public override OperationResults GetNumericalPassword(out string numericalPassword)
+			{
+				numericalPassword = _drive.RecoveryKey;
+				return _drive.GetRecoveryKeyResult;
+			}
 		}
 	}
 }

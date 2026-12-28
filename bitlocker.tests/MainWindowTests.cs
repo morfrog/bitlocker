@@ -1,11 +1,14 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Input;
+using System.Windows.Media;
 using BDEWrapper;
+using BitLocker.Lib;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Lib = BitLocker.Lib.Bitlocker;
 
@@ -36,6 +39,35 @@ namespace Bitlocker.Tests
 			Assert.AreEqual("That password is incorrect.", w.Message);
 			Assert.AreEqual("wrong", w.Password);
 			Assert.AreEqual("wrong", w.Window.textRevealed.Text);
+		});
+
+		[TestMethod]
+		public void ErrorsHaveARedBackground() => Run(w =>
+		{
+			void Expect(bool red, string when) =>
+				Assert.AreEqual(red ? "#FFFFDCDC" : "#00FFFFFF", ((SolidColorBrush)w.Window.textMessage.Background).Color.ToString(), when);
+			Expect(false, "at the start");
+			w.Unlock("wrong");
+			Expect(true, "after a failure");
+			w.Select("E:", "G:");
+			Expect(false, "once the message is cleared");
+			w.Unlock(SharedPassword);
+			Expect(true, "when only some drives fail");
+			w.Click(w.Window.buttonRefresh);
+			Expect(false, "after a refresh");
+			w.Unlock(OtherPassword);
+			Assert.AreEqual("G: is unlocked.", w.Message);
+			Expect(false, "after a success");
+		});
+
+		[TestMethod]
+		public void MessagesCanBeCopied() => Run(w =>
+		{
+			w.Unlock("wrong");
+			w.Window.textMessage.SelectAll();
+			Assert.AreEqual("That password is incorrect.", w.Window.textMessage.SelectedText);
+			Assert.IsTrue(ApplicationCommands.Copy.CanExecute(null, w.Window.textMessage));
+			Assert.IsTrue(w.Window.textMessage.IsReadOnly);
 		});
 
 		[TestMethod]
@@ -157,7 +189,8 @@ namespace Bitlocker.Tests
 		public void AFailedReloadIsStillReportedAsUnlocked() => Run(w =>
 		{
 			w.Password = SharedPassword;
-			FailReads = true;
+			// Only fails once the drive is open, as reading comes before unlocking too.
+			Lib.ReadDrives = () => E.IsLocked ? new[] { E } : throw new UnauthorizedAccessException();
 			w.Click(w.Window.buttonUnlock);
 			StringAssert.StartsWith(w.Message, "E: is unlocked.\nAdministrator rights");
 			Assert.AreEqual(Fake, w.Password);
@@ -218,18 +251,228 @@ namespace Bitlocker.Tests
 		});
 
 		[TestMethod]
-		public void WindowsHomeIsNotOfferedPasswords()
+		public void WindowsHomePasswordsWorkInThisApp()
 		{
+			// One for this app only has to be longer.
+			const string Password = "shared by both";
+			E.Passphrase = Password;
 			Lib.EditionCanAddPasswords = false;
 			Run(w =>
 			{
+				StringAssert.Contains((string)w.Window.buttonSetPassword.ToolTip, "this app only");
+				w.Select("S:");
+				Assert.IsFalse(w.Window.buttonSetPassword.IsEnabled, "no recovery key");
+
 				w.Select("R:");
-				Assert.IsFalse(w.Window.buttonSetPassword.IsEnabled);
-				StringAssert.Contains((string)w.Window.buttonSetPassword.ToolTip, "Windows Home");
+				w.NewPassword = Password;
+				w.Click(w.Window.buttonSetPassword);
+				StringAssert.StartsWith(w.Message, "R: now has a password that works in this app only.");
+
+				w.Confirm = true;
+				R.DisableAutoUnlockResult = OperationResults.EditionNotSupported;
 				w.Click(w.Window.buttonDisableAutoUnlock);
-				CollectionAssert.AreEqual(new[] { "confirm R:" }, w.Asked);
+				CollectionAssert.AreEqual(new[] { "confirm R:" }, w.Asked, "it has a password, so shouldn't offer to set one");
+				StringAssert.StartsWith(w.Message, "R: is set to be locked by this app each time you sign in, because Windows Home can't");
+				Assert.AreEqual("S_top locking at startup", w.Window.buttonDisableAutoUnlock.Content);
+				w.Select("Q:", "R:");
+				Assert.AreEqual("_Turn off auto-unlock...", w.Window.buttonDisableAutoUnlock.Content);
+				w.Select("R:");
+				w.Click(w.Window.buttonDisableAutoUnlock);
+				Assert.AreEqual(0, StartupLocks.Count);
+				Assert.AreEqual(1, w.Asked.Count, "undoing it needs no warning");
+
+				w.Click(w.Window.buttonLock);
+				w.Select("E:", "R:");
+				FakeDrive.Log.Clear();
+				w.Unlock(Password);
+				AssertLog($"E: password {Password}", $"R: key {RecoveryKeyOfR}");
+				Assert.AreEqual(MainWindow.MakeFake(Password.Length), w.Password);
 			});
 		}
+
+		[TestMethod]
+		public void AFailedStartupLockIsReported()
+		{
+			StartupLocks[Q.DeviceID] = StartupLockState.Failed;
+			Run(w =>
+			{
+				StringAssert.StartsWith(w.Message, "Q: couldn't be locked when Windows started");
+				Assert.AreEqual("Error", w.Window.textMessage.Tag);
+			});
+			Q.IsLocked = true;
+			WindowDriver.Run(() =>
+			{
+				var w = new WindowDriver(autostart: new FakeAutostart { IsOn = true });
+				Assert.AreEqual("", w.Message, "it has been locked since");
+				w.Window.Close();
+			});
+		}
+
+		[TestMethod]
+		public void AStandaloneAppRunsAtStartupToLockDrives()
+		{
+			Lib.EditionCanAddPasswords = false;
+			Q.DisableAutoUnlockResult = R.DisableAutoUnlockResult = OperationResults.EditionNotSupported;
+			Run(w =>
+			{
+				w.Confirm = true;
+				w.Answer = MessageBoxResult.No;
+				w.Select("Q:");
+				w.Autostart.Error = "no";
+				w.Click(w.Window.buttonDisableAutoUnlock);
+				StringAssert.Contains(w.Message, "no");
+				Assert.AreEqual(0, StartupLocks.Count, "nothing would lock it");
+
+				w.Autostart.Error = null;
+				w.Click(w.Window.buttonDisableAutoUnlock);
+				Assert.IsTrue(w.Autostart.IsOn && w.Autostart.IsMinimised);
+				StringAssert.Contains(w.Message, "Run at startup and Run minimised are now on in Settings");
+
+				void Change(bool on, bool minimised)
+				{
+					w.Settings = s =>
+					{
+						s.checkStartup.IsChecked = on;
+						s.checkMinimised.IsChecked = minimised;
+						return true;
+					};
+					w.Asked.Clear();
+					w.Click(w.Window.buttonSettings);
+				}
+
+				Change(on: true, minimised: false);
+				Assert.IsTrue(w.Autostart.IsOn && !w.Autostart.IsMinimised);
+				Assert.AreEqual("The app will run at startup.", w.Message);
+				Assert.AreEqual(0, w.Asked.Count);
+
+				Change(on: false, minimised: false);
+				StringAssert.Contains(w.Asked.Single(), "needs to run at startup to lock Q:");
+				Assert.IsTrue(w.Autostart.IsOn && StartupLocks.Count == 1, "the answer was no");
+				w.Answer = MessageBoxResult.Yes;
+				Change(on: false, minimised: false);
+				Assert.IsFalse(w.Autostart.IsOn);
+				Assert.AreEqual(0, StartupLocks.Count);
+			});
+
+			// Something else may have switched it off.
+			StartupLocks[Q.DeviceID] = StartupLockState.On;
+			Run(w => StringAssert.StartsWith(w.Message, "Q: won't be locked at startup until you turn on Run at startup"));
+		}
+
+		[TestMethod]
+		public void TheServiceLocksDrivesWhateverTheSettings() => WindowDriver.Run(() =>
+		{
+			Lib.EditionCanAddPasswords = false;
+			Q.DisableAutoUnlockResult = OperationResults.EditionNotSupported;
+			var autostart = new FakeAutostart();
+			var w = new WindowDriver(new MainWindow(new DriveService(needsProof: true), autostart)) { Confirm = true, Answer = MessageBoxResult.No };
+			w.Select("Q:");
+			w.Click(w.Window.buttonDisableAutoUnlock);
+			StringAssert.StartsWith(w.Message, "Q: is set to be locked each time Windows starts");
+			Assert.IsFalse(autostart.IsOn, "the app isn't needed");
+			w.Click(w.Window.buttonRefresh);
+			Assert.AreEqual("", w.Message);
+
+			w.Asked.Clear();
+			foreach (bool on in new[] { true, false })
+			{
+				w.Settings = s =>
+				{
+					s.checkStartup.IsChecked = s.checkMinimised.IsChecked = on;
+					return true;
+				};
+				w.Click(w.Window.buttonSettings);
+				Assert.IsTrue(autostart.IsOn == on && autostart.IsMinimised == on);
+			}
+			Assert.AreEqual(0, w.Asked.Count);
+			Assert.AreEqual(1, StartupLocks.Count);
+			w.Window.Close();
+		});
+
+		[TestMethod]
+		[DataRow(false)]
+		[DataRow(true)]
+		public void DrivesAreLockedWhenRunMinimised(bool inUse) => WindowDriver.Run(() =>
+		{
+			StartupLocks[Q.DeviceID] = StartupLockState.On;
+			var window = new MainWindow(new DriveService(), new FakeAutostart { IsOn = true }, () =>
+			{
+				if (inUse)
+					StartupLocks[Q.DeviceID] = StartupLockState.Failed;
+				else
+					Q.IsLocked = true;
+			}) { WindowState = WindowState.Minimized };
+			var w = new WindowDriver(window);
+			WindowDriver.WaitUntil(() => window.listDrives.Items.Count > 0);
+			Assert.AreEqual(!inUse, Q.IsLocked);
+			Assert.AreEqual(inUse ? WindowState.Normal : WindowState.Minimized, window.WindowState, "it should only appear for a problem");
+			window.Close();
+		});
+
+		[TestMethod]
+		public void TheServiceAsksWhoOwnsADrive() => WindowDriver.Run(() =>
+		{
+			Lib.EditionCanAddPasswords = false;
+			var driver = new WindowDriver(new MainWindow(new DriveService(needsProof: true), new FakeAutostart())) { NewPassword = "a password for R" };
+			driver.Select("R:");
+			driver.Proofs.Enqueue("wrong");
+			driver.Proofs.Enqueue(RecoveryKeyOfR);
+			driver.Click(driver.Window.buttonSetPassword);
+			StringAssert.StartsWith(driver.Message, "R: now has a password");
+			Assert.AreEqual(2, driver.PasswordErrors.Count, "a mistake can be corrected");
+			StringAssert.StartsWith(driver.PasswordErrors[1], "Use this drive's 48-digit recovery key.");
+
+			StartupLocks[Q.DeviceID] = StartupLocks[R.DeviceID] = StartupLockState.On;
+			driver.Click(driver.Window.buttonRefresh);
+			driver.Select("Q:", "R:");
+			driver.Proofs.Enqueue(RecoveryKeyOfQ);
+			driver.Click(driver.Window.buttonDisableAutoUnlock);
+			Assert.AreEqual(2, StartupLocks.Count, "cancelled at the second drive");
+			CollectionAssert.AreEqual(new[] { "owner Q:", "owner R:" }, driver.Asked);
+
+			driver.Proofs.Enqueue(RecoveryKeyOfQ);
+			driver.Proofs.Enqueue("not the password");
+			driver.Click(driver.Window.buttonDisableAutoUnlock);
+			StringAssert.StartsWith(driver.Message, "Q: is no longer locked");
+			StringAssert.Contains(driver.Message, "incorrect");
+			CollectionAssert.AreEqual(new[] { R.DeviceID }, StartupLocks.Keys);
+			driver.Window.Close();
+		});
+
+		[TestMethod]
+		[DataRow(true)]
+		[DataRow(false)]
+		public void EnteringTheRecoveryKeyOffersToRemoveThePassword(bool service) => WindowDriver.Run(() =>
+		{
+			Lib.EditionCanAddPasswords = false;
+			var driver = new WindowDriver(new MainWindow(new DriveService(service), new FakeAutostart()));
+			driver.Select("R:");
+			driver.NewPassword = RecoveryKeyOfR;
+			driver.Proofs.Enqueue(RecoveryKeyOfR);
+			driver.Click(driver.Window.buttonSetPassword);
+			StringAssert.StartsWith(driver.Message, "That looks like a recovery key", "there is no saved password to remove yet");
+			Assert.AreEqual(0, driver.Asked.Count);
+			Read(R).SetPassword("a password for R");
+			driver.Click(driver.Window.buttonRefresh);
+
+			driver.Answer = MessageBoxResult.No;
+			driver.Click(driver.Window.buttonSetPassword);
+			StringAssert.Contains(driver.Asked.Single(), "Remove the password this app saved for R:?");
+			Assert.IsTrue(Read(R).HasAppPassword);
+
+			driver.Answer = MessageBoxResult.Yes;
+			driver.NewPassword = RecoveryKeyOfQ;
+			driver.Click(driver.Window.buttonSetPassword);
+			StringAssert.StartsWith(driver.Message, "That recovery key doesn't match");
+			Assert.IsTrue(Read(R).HasAppPassword);
+
+			driver.NewPassword = RecoveryKeyOfR.Replace("-", "");
+			driver.Click(driver.Window.buttonSetPassword);
+			StringAssert.StartsWith(driver.Message, "R: no longer has a password in this app");
+			Assert.AreEqual("No", Read(R).HasPasswordText);
+			Assert.AreEqual(0, System.IO.Directory.GetFiles(ProtectedFolder.Path).Length);
+			driver.Window.Close();
+		});
 
 		[TestMethod]
 		public void ColumnsSort() => Run(w =>

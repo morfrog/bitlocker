@@ -4,8 +4,8 @@
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
     <security>
       <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
-        <!-- The BitLocker WMI provider only accepts administrators. -->
-        <requestedExecutionLevel level="requireAdministrator" uiAccess="false"/>
+        <!-- The service does the work that needs an administrator. Without it, the app restarts itself as one. -->
+        <requestedExecutionLevel level="asInvoker" uiAccess="false"/>
       </requestedPrivileges>
     </security>
   </trustInfo>

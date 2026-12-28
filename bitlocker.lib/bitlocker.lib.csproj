@@ -39,10 +39,24 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Xml" />
+    <Reference Include="System.Runtime.Serialization" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Bitlocker.cs" />
     <Compile Include="BitlockerException.cs" />
+    <Compile Include="SavedKeys.cs" />
+    <Compile Include="Scrypt.cs" />
+    <Compile Include="SecurityChip.cs" />
+    <Compile Include="StartupLock.cs" />
+    <Compile Include="StartupTask.cs" />
+    <Compile Include="Autostart.cs" />
+    <Compile Include="DriveDetails.cs" />
+    <Compile Include="DriveService.cs" />
+    <Compile Include="Handshake.cs" />
+    <Compile Include="InstalledService.cs" />
+    <Compile Include="PipeMessage.cs" />
+    <Compile Include="ProtectedFolder.cs" />
+    <Compile Include="ServiceClient.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
